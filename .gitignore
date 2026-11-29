@@ -102,3 +102,9 @@ logs/
 
 # Local config overrides
 config.local.toml
+
+# Regenerable local IQ intermediates, blind review workspace and SQLite export
+/recordings/processed/
+/recordings/benchmark-bundle/
+!benchmarks/cw/review/nov29/chugging.png
+!benchmarks/cw/review/nov29/literal-copy.png

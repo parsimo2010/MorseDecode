@@ -1,6 +1,6 @@
 # CW recording benchmark
 
-Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The corpus now has 4,185 clips. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
 
 ## Blind transcription audit
 
@@ -8,7 +8,7 @@ Two independent readers copied all 145 earlier WAVs before seeing the catalog. T
 
 ## Gqrx IQ and USB recordings
 
-The Gqrx development clips come from an RTL-SDR and attic EFHW antenna.
+The earlier Gqrx development clips come from an RTL-SDR and attic EFHW antenna.
 Each channel entry records the original capture filename and SHA-256, receiver
 settings, signed IQ or audio offset, extraction bandwidth, mono pitch, and
 peak gain. The exported SQLite database includes this metadata in
@@ -20,6 +20,10 @@ The native 40 m IQ capture now contributes 33 clips from nine carriers. Its chan
 metadata preserves the original 132 MHz filename center, the upconverter
 correction, and the resulting HF center.
 [40 m native IQ results](../../docs/gqrx-recordings.md#40-m-native-iq-capture)
+
+## November 29 RTL-SDR and LibreSDR recordings
+
+The 3,943 new scored passages come from eight Gqrx IQ captures using a Ham It Up upconverter. The blind review used independent timing measurements, several audio pitches and filter widths, and Hann, Hamming and Blackman windows. [Passages and review](review/nov29/README.md) · [RF preparation and coverage](review/nov29/iq-coverage.md) · [Background noise](review/nov29/interference.md)
 
 ## W1AW bulletin and nearby interference
 

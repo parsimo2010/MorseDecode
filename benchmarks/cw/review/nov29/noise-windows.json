@@ -1,0 +1,466 @@
+[
+  {
+    "file": "gqrx_20261129_144544_139052680_125000_fc.raw",
+    "seconds": 252.968656,
+    "windows": [
+      {
+        "start": 12.648432,
+        "common_swing_db": 5.2553547024726885,
+        "interband_r": 0.2624098009700291,
+        "peak_hz": [
+          120.0,
+          42.5,
+          14.0,
+          240.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 75.890592,
+        "common_swing_db": 5.073545968532562,
+        "interband_r": 0.28797251522002076,
+        "peak_hz": [
+          120.0,
+          42.5,
+          240.0,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 139.13276,
+        "common_swing_db": 5.199086201190949,
+        "interband_r": 0.2989645687057479,
+        "peak_hz": [
+          120.0,
+          42.0,
+          240.0,
+          14.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 202.37492,
+        "common_swing_db": 5.302282774448395,
+        "interband_r": 0.3153573501264578,
+        "peak_hz": [
+          120.0,
+          42.0,
+          240.0,
+          14.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_145019_132055620_125000_fc.raw",
+    "seconds": 374.013648,
+    "windows": [
+      {
+        "start": 18.70068,
+        "common_swing_db": 4.983968043327333,
+        "interband_r": 0.22314844020834707,
+        "peak_hz": [
+          120.0,
+          240.0,
+          360.0,
+          10.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 112.204088,
+        "common_swing_db": 4.8406682252883915,
+        "interband_r": 0.1889231487394874,
+        "peak_hz": [
+          120.0,
+          240.0,
+          360.0,
+          1.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 205.707504,
+        "common_swing_db": 4.660948646068572,
+        "interband_r": 0.20444261582013618,
+        "peak_hz": [
+          120.0,
+          240.0,
+          1.0,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 299.210912,
+        "common_swing_db": 4.5733118772506725,
+        "interband_r": 0.17640846916578035,
+        "peak_hz": [
+          120.0,
+          240.0,
+          1.0,
+          5.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_170436_139052660_125000_fc.raw",
+    "seconds": 686.882512,
+    "windows": [
+      {
+        "start": 34.34412,
+        "common_swing_db": 6.279194009304048,
+        "interband_r": 0.34191154742624164,
+        "peak_hz": [
+          120.0,
+          6.0,
+          240.0,
+          2.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 206.064752,
+        "common_swing_db": 4.937414240837097,
+        "interband_r": 0.21159784986719804,
+        "peak_hz": [
+          120.0,
+          42.5,
+          240.0,
+          14.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 377.785376,
+        "common_swing_db": 5.102636063098908,
+        "interband_r": 0.21487237129357728,
+        "peak_hz": [
+          120.0,
+          42.5,
+          240.0,
+          14.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 549.506008,
+        "common_swing_db": 5.030154728889466,
+        "interband_r": 0.24165205118447847,
+        "peak_hz": [
+          120.0,
+          42.5,
+          240.0,
+          14.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_173639_135725860_10000000_fc.raw",
+    "seconds": 310.0682281,
+    "windows": [
+      {
+        "start": 15.5034114,
+        "common_swing_db": 4.873940110206604,
+        "interband_r": 0.8393464931583416,
+        "peak_hz": [
+          120.5,
+          7.0,
+          13.5,
+          78.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 93.0204684,
+        "common_swing_db": 6.271232986450196,
+        "interband_r": 0.8681282660175258,
+        "peak_hz": [
+          120.5,
+          7.0,
+          74.5,
+          76.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 170.5375254,
+        "common_swing_db": 4.752708387374879,
+        "interband_r": 0.8365336946083088,
+        "peak_hz": [
+          120.0,
+          7.0,
+          13.5,
+          87.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 248.0545824,
+        "common_swing_db": 5.606104922294617,
+        "interband_r": 0.8512771225407824,
+        "peak_hz": [
+          120.0,
+          7.0,
+          112.5,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_174213_143656460_10000000_fc.raw",
+    "seconds": 303.9113346,
+    "windows": [
+      {
+        "start": 15.1955667,
+        "common_swing_db": 3.7081252098083493,
+        "interband_r": 0.5978457896708602,
+        "peak_hz": [
+          120.0,
+          7.0,
+          302.5,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 91.1734003,
+        "common_swing_db": 3.7299587726593018,
+        "interband_r": 0.6017194303677427,
+        "peak_hz": [
+          120.0,
+          7.0,
+          302.5,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 167.151234,
+        "common_swing_db": 3.631083059310914,
+        "interband_r": 0.5873868331896416,
+        "peak_hz": [
+          120.0,
+          7.0,
+          302.5,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 243.1290676,
+        "common_swing_db": 3.7552803039550784,
+        "interband_r": 0.5939983077345883,
+        "peak_hz": [
+          120.0,
+          7.0,
+          13.5,
+          302.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_175146_146224260_625000_fc.raw",
+    "seconds": 307.7522944,
+    "windows": [
+      {
+        "start": 15.3876144,
+        "common_swing_db": 5.50523386001587,
+        "interband_r": 0.6928943699184931,
+        "peak_hz": [
+          7.0,
+          13.5,
+          120.0,
+          20.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 92.325688,
+        "common_swing_db": 5.595982766151429,
+        "interband_r": 0.686424271750868,
+        "peak_hz": [
+          7.0,
+          13.5,
+          120.0,
+          20.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 169.2637616,
+        "common_swing_db": 5.51701991558075,
+        "interband_r": 0.6633384002611642,
+        "peak_hz": [
+          7.0,
+          13.5,
+          120.0,
+          20.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 246.2018352,
+        "common_swing_db": 5.535647583007813,
+        "interband_r": 0.7022608679981692,
+        "peak_hz": [
+          6.5,
+          13.5,
+          120.0,
+          20.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_180053_139270160_625000_fc.raw",
+    "seconds": 304.6325936,
+    "windows": [
+      {
+        "start": 15.2316288,
+        "common_swing_db": 6.465387153625489,
+        "interband_r": 0.7856667954293043,
+        "peak_hz": [
+          120.0,
+          240.0,
+          42.5,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 91.3897776,
+        "common_swing_db": 6.522399723529816,
+        "interband_r": 0.8211161465726287,
+        "peak_hz": [
+          120.0,
+          240.0,
+          42.5,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 167.5479264,
+        "common_swing_db": 6.562762296199799,
+        "interband_r": 0.8179719788643943,
+        "peak_hz": [
+          120.0,
+          240.0,
+          42.0,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 243.7060736,
+        "common_swing_db": 6.5036276340484624,
+        "interband_r": 0.8230635225826202,
+        "peak_hz": [
+          120.0,
+          240.0,
+          42.5,
+          360.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  },
+  {
+    "file": "gqrx_20261129_180648_146245460_625000_fc.raw",
+    "seconds": 366.1847648,
+    "windows": [
+      {
+        "start": 18.3092368,
+        "common_swing_db": 5.531542336940767,
+        "interband_r": 0.6488546688371795,
+        "peak_hz": [
+          60.0,
+          7.0,
+          13.5,
+          180.0
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 109.8554288,
+        "common_swing_db": 5.586217474937439,
+        "interband_r": 0.575848241445146,
+        "peak_hz": [
+          60.0,
+          7.0,
+          180.0,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 201.4016192,
+        "common_swing_db": 6.007763183116913,
+        "interband_r": 0.6367534252433409,
+        "peak_hz": [
+          60.0,
+          7.0,
+          180.0,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      },
+      {
+        "start": 292.9478112,
+        "common_swing_db": 5.419723248481751,
+        "interband_r": 0.6307285047246969,
+        "peak_hz": [
+          60.0,
+          6.5,
+          180.0,
+          13.5
+        ],
+        "longest_zero_samples": 0,
+        "exact_repeated_256": 0
+      }
+    ]
+  }
+]
