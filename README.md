@@ -13,8 +13,10 @@ audio arrives, so an ambiguous mark can be resolved by later timing evidence.
 - **Carrier acquisition and tracking.** A bank of Goertzel filters measures
   overlapping Hann-windowed frames. The default search uses 50 ms windows and
   5 ms hops. The decoder ranks tones by how much their power changes as the
-  key goes up and down, relative to the noise floor. That helps it reject
-  steady tones. It follows pitch drift and can acquire a reply at a different
+  key goes up and down, relative to the noise floor. When two distinct
+  carriers compete, it limits how much a quiet noise floor can boost a weak
+  carrier's rank. Within a single spectral peak it uses the full contrast
+  to locate the tone. It follows pitch drift and can acquire a reply at a different
   pitch in filtered receiver audio, checking for overlap to avoid switching
   to a competing station. It downsamples with an anti-alias filter when the
   passband allows.
@@ -284,11 +286,12 @@ downloads public W1AW practice recordings and their transcripts. See the
 [benchmark results and methodology](docs/decoder-benchmarks.md) for accuracy,
 real-time costs, and how to repeat the browser measurement.
 
-The repository includes 236 reviewed WAV clips: 95 from WebSDR recordings and
-141 from isolated Gqrx channels. Run
-`python tests/recordings.py --utah --baseline f5f635e` to compare the shared
-decoder with the pre-audit decoder on the same clips and references. Despite
-its name, `--utah` runs the entire field corpus. The public corpus
+The repository includes 4,185 reviewed WAV clips. Of these, 3,943 come from
+the November 29 RTL-SDR and LibreSDR captures. The earlier 242 include WebSDR,
+Gqrx and CC0 recordings. Run
+`python tests/recordings.py --utah --baseline 847d486` to compare the current
+decoder with the previous decoder on the same audio and labels. The historical
+`--utah` option runs the entire field corpus. The public corpus
 also has a standalone scorer for other CW decoders, an importer for reviewed
 recordings and a portable SQLite export.
 [Benchmark another decoder](benchmarks/cw/README.md) · [Morning transcripts and results](docs/utah-morning.md) · [Earlier transcripts](docs/utah-websdr.md)

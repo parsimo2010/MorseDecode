@@ -895,16 +895,30 @@ class CWDecoder {
     const background = Math.max(1e-13, quantile(typical, 0.45));
     const contrast = ({floor, peak}) => peak - floor;
     const score = level => contrast(level) / (level.floor + 2 * background);
-    // Among plausible keyed carriers, prefer a stronger peak as well as a
-    // larger normalized contrast. A steady tone has little contrast.
-    const strength = level => {
-      const ratio = score(level);
-      return ratio > minCarrierScore ? Math.sqrt(ratio * (level.crest - level.floor) / background) : ratio;
-    };
+    // Within a single spectral lobe, contrast helps locate the keyed tone.
+    // Across distinct carriers, an exceptionally quiet bin can make a weak
+    // interferer outrank a much stronger station. Cap the contrast contribution
+    // to the between-carrier rank once the keyed power is well above noise.
     let best = 0;
+    let carrier = 0;
+    let bestRank = -Infinity;
+    let carrierRank = -Infinity;
     for (let i = 0; i < this.bandSize; i++) {
-      if (strength(levels[i]) > strength(levels[best])) best = i;
+      const level = levels[i];
+      const ratio = score(level);
+      const power = (level.crest - level.floor) / background;
+      const rank = ratio > minCarrierScore ? Math.sqrt(ratio * power) : ratio;
+      const bounded = ratio > minCarrierScore ? Math.sqrt(Math.min(30, ratio) * power) : ratio;
+      if (rank > bestRank) {
+        bestRank = rank;
+        best = i;
+      }
+      if (bounded > carrierRank) {
+        carrierRank = bounded;
+        carrier = i;
+      }
     }
+    if (Math.abs(this.tones[carrier].hz - this.tones[best].hz) > this.lobeWidth * 2) best = carrier;
     const inBand = index => {
       if (!this.guard) return true;
       const contrast = levels[index].peak - levels[index].floor;
@@ -1276,8 +1290,11 @@ class CWDecoder {
         keyThreshold = Math.max(keyThreshold, Math.max(0.5 * range, localContrast) * (this.state ? 0.21 : 0.29));
         if (flanks.length >= 3) {
           const sideNoise = noiseScale * this.flankNoise(flanks, i, flankPowers);
-          let multiple = 5;
-          if (envelope[i] > floor + Math.max(gain * noise, keyThreshold, 5 * sideNoise) &&
+          // On a high-contrast carrier the narrower filter can
+          // distinguish a faded mark from broadband noise. During a noisy
+          // handoff, keep the stronger sideband rejection.
+          let multiple = carrierScore > 100 ? 2.3 : 5;
+          if (envelope[i] > floor + Math.max(gain * noise, keyThreshold, multiple * sideNoise) &&
               envelope[i] <= floor + 30 * sideNoise) {
             // Broadband noise loses more power than a keyed tone in a
             // narrower filter. Check ambiguous frames at both bandwidths.

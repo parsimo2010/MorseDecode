@@ -1,5 +1,100 @@
 # Decoder accuracy and real-time benchmarks
 
+## November 29 field recordings and carrier selection
+
+On the same 4,185 reference clips, the decoder reduced character edits from
+594 to 494 relative to `847d486`, reducing character error rate from 1.84%
+to 1.53%. Spaces and expanded prosigns count toward
+the 32,307 reference characters. A fresh decoder received each WAV in 20 ms
+chunks with the default 400–1000 Hz search band and no supplied pitch.
+
+| Field audio | Clips | Characters | Previous edits | Current edits | Exact copies, before → after |
+|---|---:|---:|---:|---:|---:|
+| November 29 SDR development batch | 3,943 | 27,819 | 388 | 270 | 3,794 → 3,815 |
+| Earlier development recordings | 236 | 4,434 | 196 | 209 | 147 → 144 |
+| Earlier holdout recordings | 6 | 54 | 10 | 15 | 5 → 4 |
+| Full corpus | 4,185 | 32,307 | 594 | 494 | 3,946 → 3,963 |
+
+In the previous decoder, very low noise in one frequency bin could give a
+weak interferer a higher rank than the station. The revised receiver compares
+two rankings when candidate peaks are more than two spectral lobe widths apart.
+It caps the normalized power contrast at 30 for the comparison between
+carriers. It uses the original contrast within one lobe. In filtered receiver
+audio, the minimum keying threshold relative to simultaneous sideband noise
+falls from 5 to 2.3 in power when the carrier contrast ratio exceeds 100
+(about 20 dB). Lower-contrast signals keep the stronger noise rejection.
+Ambiguous frames still receive the narrower spectral check. Both changes use measurements the streaming decoder already
+computes. One field excerpt that previously produced 21 E characters now
+decodes exactly as `N2LBR`.
+
+Candidate screening used the 238 development clips with baseline errors and
+210 reproducibly sampled exact copies. Full development replay included all
+4,179 clips. The 448-clip screening set deliberately overrepresents errors.
+Its results supported a shorter acquisition time in isolation, while a narrower
+analysis window barely changed its total. Estimating a sender's key weight
+from onset intervals gave 585 edits versus 584 before. Forcing mark decisions
+onto an estimated dot clock gave 640. Both timing methods increased development-screen error.
+
+| Full development replay | Character edits |
+|---|---:|
+| Previous decoder | 584 |
+| Sideband multiplier 3.5 | 562 |
+| Sideband multiplier 2.3 | 556 |
+| Multiplier 2.3 plus contrast cap 10 applied at every frequency | 477 |
+| Multiplier 2.3 plus contrast cap 30 applied at every frequency | 474 |
+| Multiplier 2.3 plus contrast cap 30 only between separated peaks | 472 |
+| Same separated-peak ranking, multiplier 2.3 above 20 dB contrast | 479 |
+
+Applying the lower noise threshold to every filtered carrier produced 35
+errors in the synthetic station-handoff test, exceeding its existing limit of
+29. Limiting the change to carriers above 20 dB brought that test to 29 and
+reduced the number of development clips that worsened from 11 to seven.
+A variant blending the 86th and 94th percentile powers also reached 472
+development edits before the handoff safeguard, with 17 clips worsening.
+The separate six-clip holdout lost one previously exact
+hand-keyed copy of `GLMYK`. The largest development regression added six edits
+at the start of a bulletin. Much of the gain comes from the November contest
+recordings, where calls and exchanges recur. Another independent off-air
+session would provide a stronger measure of generalization. The per-clip regression
+budgets tightened for 26 improved clips and increased for eight regressions.
+
+The frozen decoder passed the existing synthetic regression limits. On the
+synthetic validation messages, errors moved from 435 to 438 over 3,460
+characters. The fresh messages gave 346/2,900 in both revisions. Both copied
+the original 15 and 20 WPM W1AW excerpts exactly, and both made two errors
+in each excerpt after adding the standard fade and noise.
+
+### Browser and terminal cost on Linux
+
+On an Intel Core i5-9600K running Ubuntu 26.04, Node 24.11.1 measured 2.5%
+of real time for both revisions on the default passband. Chrome 158 measured
+the production worker at 48 kHz. The Chrome and Node timing processes had
+two CPU cores available during the run.
+
+| Workload | Chrome worker load | Worker p99 per 20 ms | Chrome at 6× slowdown, load | Throttled p99 |
+|---|---:|---:|---:|---:|
+| Default 400–1000 Hz | 2.8% | 5.4 ms | 14.2% | 21.5 ms |
+| Weak CW | 2.7% | 3.9 ms | 14.4% | 22.5 ms |
+| Wide 100–3000 Hz | 11.9% | 10.3 ms | 65.7% | 63.0 ms |
+| NA5B field WAV | 2.5% | 4.0 ms | 12.2% | 20.2 ms |
+
+The 6× stress test runs the same decoder on the throttled page thread as a
+proxy for slower hardware. All four workloads kept up on average. Slow blocks
+can queue, particularly on the widest passband. Physical phone latency and
+battery life require a device measurement. Chrome also started and stopped its
+microphone worklet and decoder worker from the local HTML file and after an
+offline reload of the installed service worker.
+
+```bash
+python -m pytest
+python tests/recordings.py --utah --baseline 847d486
+node tests/performance.mjs
+node tests/accuracy.mjs --holdout --baseline=847d486 --check
+node tests/accuracy.mjs --fresh --baseline=847d486
+python tests/recordings.py --baseline 847d486
+node tests/realtime.mjs --baseline=847d486 --browser=/usr/bin/google-chrome --wav=benchmarks/cw/audio/na5b-20261120-010303-1667120.wav
+```
+
 ## Fast CW and carrier phase resets
 
 A shorter window preserves fast elements once the decoder has learned the
