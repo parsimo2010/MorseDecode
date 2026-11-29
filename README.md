@@ -274,8 +274,13 @@ node --test tests/browser.test.mjs
 node web/build.mjs
 ```
 
-[GitHub Actions](.github/workflows/checks.yml) runs these checks on pushes and
-pull requests using Windows and Linux, Python 3.10 and 3.14, and Node.js 24.
+Pushes and pull requests run the functionality suite, including four short
+off-air passages from one recording, the browser tests and the web build.
+Run `python -m pytest -m "not accuracy"` locally for the same Python checks.
+For the full field and synthetic regressions, run the commands above or select
+**Actions → Regression checks → Run workflow** on GitHub. Both paths cover
+Windows and Linux, Python 3.10 and 3.14, and Node.js 24 in CI.
+[Workflow](.github/workflows/checks.yml)
 
 The terminal integration tests exercise file and stdin input, multiple
 simultaneous carriers, final transcript logging, and exact parity with the

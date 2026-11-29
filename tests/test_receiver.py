@@ -217,17 +217,27 @@ def test_invalid_pcm_is_silence_and_does_not_poison_following_copy(rate, agc):
     assert "".join(chunks) == MESSAGE
 
 
+@pytest.mark.accuracy
 def test_filtered_receiver_noise_and_replies():
     subprocess.run(["node", "tests/accuracy.mjs", "--match=receiver", "--holdout", "--check"],
                    cwd=ROOT, check=True)
 
 
+@pytest.mark.accuracy
 def test_noisy_carrier_phase_resets():
     subprocess.run(["node", "tests/accuracy.mjs", "--match=each mark", "--holdout", "--seed=405731", "--check"],
                    cwd=ROOT, check=True)
 
 
-@pytest.mark.parametrize("recording", utah_labels(), ids=lambda recording: recording["file"])
+# Four short off-air passages exercise acquisition and decoding on every push.
+FIELD_SMOKE_RECORDING = "gqrx-20261129-170436-087133fe64d1"
+
+
+@pytest.mark.parametrize("recording", [
+    pytest.param(recording, id=recording["file"],
+                 marks=() if recording["id"] == FIELD_SMOKE_RECORDING else pytest.mark.accuracy)
+    for recording in utah_labels()
+])
 def test_utah_recording(recording, tmp_path):
     limits = json.loads((ROOT / "tests/fixtures/field-limits.json").read_text(encoding="utf-8"))
     missing = {clip["id"] for clip in recording["clips"]} - limits.keys()

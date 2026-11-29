@@ -41,4 +41,5 @@ morse_decode = ["core/*.mjs"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["accuracy: extended synthetic or field accuracy regression"]
 addopts = "-v --tb=short"
