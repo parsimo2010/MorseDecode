@@ -1,0 +1,362 @@
+[
+  {
+    "id": "w790726",
+    "recording_id": "utah-20261119-044640",
+    "first": 0,
+    "end": 11360,
+    "pitch": 750.0,
+    "duration": 1.42,
+    "dynamic": 25.1,
+    "wav_sha256": "a1fe862addadd733b8e70f6f14751c8129a8c9d3d31492306525ebcd839079a9"
+  },
+  {
+    "id": "w582594",
+    "recording_id": "utah-20261119-044640",
+    "first": 224000,
+    "end": 256960,
+    "pitch": 796.9,
+    "duration": 4.12,
+    "dynamic": 9.2,
+    "wav_sha256": "db0528c3e1ba8766dcce1ca424f93cf6da4f77cc4e3bc906066f3032e682380e"
+  },
+  {
+    "id": "w526380",
+    "recording_id": "utah-20261119-044640",
+    "first": 286880,
+    "end": 316416,
+    "pitch": 796.9,
+    "duration": 3.692,
+    "dynamic": 13.3,
+    "wav_sha256": "3e9047ca257cff01f73d6bd19440b25f4cb41c610ca34fb3533d4eb98a20179a"
+  },
+  {
+    "id": "w493290",
+    "recording_id": "utah-20261119-044904",
+    "first": 262960,
+    "end": 274960,
+    "pitch": 703.1,
+    "duration": 1.5,
+    "dynamic": 10.0,
+    "wav_sha256": "30166bf2b629aad7ef1477aa10f125968bc67633f5ba21c0b9f233e33e69762b"
+  },
+  {
+    "id": "w392915",
+    "recording_id": "utah-20261119-123710",
+    "first": 190400,
+    "end": 227464,
+    "pitch": 742.2,
+    "duration": 4.633,
+    "dynamic": 26.2,
+    "wav_sha256": "2c31ec7d244ff88ffcfe31c91f5c88c1bc5009331aba3a229138db67817cbe4b"
+  },
+  {
+    "id": "w988767",
+    "recording_id": "utah-20261119-123710",
+    "first": 370880,
+    "end": 379040,
+    "pitch": 742.2,
+    "duration": 1.02,
+    "dynamic": 16.0,
+    "wav_sha256": "52b7e4b0324b3459546a200a50e3eb54c30519240d35d81dd0730382b33f4000"
+  },
+  {
+    "id": "w529819",
+    "recording_id": "utah-20261119-123710",
+    "first": 634240,
+    "end": 656720,
+    "pitch": 742.2,
+    "duration": 2.81,
+    "dynamic": 23.4,
+    "wav_sha256": "e80e18d1e1165c37588c7d7adcedf43794949c783e69c9a35f88cfbab23d703a"
+  },
+  {
+    "id": "w296441",
+    "recording_id": "utah-20261119-123710",
+    "first": 688000,
+    "end": 702248,
+    "pitch": 796.9,
+    "duration": 1.781,
+    "dynamic": 9.5,
+    "wav_sha256": "a54f18b40efb55631873ba49e8c2f779a45bb685cfb1ca8ab9c9e0e29de6330a"
+  },
+  {
+    "id": "w949180",
+    "recording_id": "utah-20261119-123710",
+    "first": 1056920,
+    "end": 1068080,
+    "pitch": 742.2,
+    "duration": 1.395,
+    "dynamic": 29.0,
+    "wav_sha256": "a4219a1d634244e08f10834936c9e5ca487257e42ce3d562405fa6575afb4b5a"
+  },
+  {
+    "id": "w365228",
+    "recording_id": "utah-20261119-123710",
+    "first": 1218320,
+    "end": 1243984,
+    "pitch": 742.2,
+    "duration": 3.208,
+    "dynamic": 27.4,
+    "wav_sha256": "b691ef320dea636d824f9d773363574542ad8fbd53702a2ad62277b86963a7d1"
+  },
+  {
+    "id": "w335914",
+    "recording_id": "utah-20261119-123710",
+    "first": 1278672,
+    "end": 1291200,
+    "pitch": 742.2,
+    "duration": 1.566,
+    "dynamic": 28.3,
+    "wav_sha256": "240a34fd88e00201d62d6ae1ebdc2d0768c3c9e7adc412f554b567bda4102605"
+  },
+  {
+    "id": "w125602",
+    "recording_id": "utah-20261119-124156",
+    "first": 660160,
+    "end": 678400,
+    "pitch": 742.2,
+    "duration": 2.28,
+    "dynamic": 10.8,
+    "wav_sha256": "2ab94105e7252ae85b62c4d4b3345e33475c9b4041f1d1694f66f8b9025e7c54"
+  },
+  {
+    "id": "w569514",
+    "recording_id": "utah-20261119-124156",
+    "first": 1210800,
+    "end": 1219840,
+    "pitch": 742.2,
+    "duration": 1.13,
+    "dynamic": 10.6,
+    "wav_sha256": "800b3d36253e8ea0380ee9ff27a27bcd5bf87d4e87d956cf499472d5c0fc0550"
+  },
+  {
+    "id": "w273956",
+    "recording_id": "utah-20261119-124156",
+    "first": 1285520,
+    "end": 1300000,
+    "pitch": 742.2,
+    "duration": 1.81,
+    "dynamic": 26.3,
+    "wav_sha256": "af8c73750ae871c5962ad8bab37b8d1b30fbf9f5144b4aea90d178089364f263"
+  },
+  {
+    "id": "w423121",
+    "recording_id": "utah-20261119-124156",
+    "first": 1622640,
+    "end": 1649672,
+    "pitch": 742.2,
+    "duration": 3.379,
+    "dynamic": 13.8,
+    "wav_sha256": "f444e0fc818c9929305b00009ba79ba855465628be4707a886203cf67f9a9d5d"
+  },
+  {
+    "id": "w732258",
+    "recording_id": "utah-20261119-124156",
+    "first": 1689784,
+    "end": 1726080,
+    "pitch": 742.2,
+    "duration": 4.537,
+    "dynamic": 18.3,
+    "wav_sha256": "fc0f072d3ece85dc505b9222a3b9c482dd6653a3ae15ef49923cc01fbfe47886"
+  },
+  {
+    "id": "w222447",
+    "recording_id": "utah-20261119-124156",
+    "first": 2117040,
+    "end": 2124672,
+    "pitch": 742.2,
+    "duration": 0.954,
+    "dynamic": 18.7,
+    "wav_sha256": "6fdb2a565e05b296f956adade23cdb35c5494bb5045b291d7d0440ab283c0479"
+  },
+  {
+    "id": "w339821",
+    "recording_id": "utah-20261119-124625",
+    "first": 0,
+    "end": 13680,
+    "pitch": 742.2,
+    "duration": 1.71,
+    "dynamic": 24.7,
+    "wav_sha256": "5a9071eb3a22acc67d2163bb117beb2ff733b3e6b8495b2c56d7d4a95e317484"
+  },
+  {
+    "id": "w642395",
+    "recording_id": "utah-20261119-124625",
+    "first": 249200,
+    "end": 274376,
+    "pitch": 742.2,
+    "duration": 3.147,
+    "dynamic": 26.3,
+    "wav_sha256": "f779ad908be7b33974a8e1507ec8d84b435ba3c17b352fb884e89ad8c5fdd85d"
+  },
+  {
+    "id": "w288625",
+    "recording_id": "utah-20261119-124625",
+    "first": 498880,
+    "end": 511280,
+    "pitch": 742.2,
+    "duration": 1.55,
+    "dynamic": 27.5,
+    "wav_sha256": "f670e1589fff44905b474ef6839173e029374fb9552b5cb7f49933db82e0f526"
+  },
+  {
+    "id": "w802248",
+    "recording_id": "utah-20261119-124625",
+    "first": 587760,
+    "end": 603328,
+    "pitch": 742.2,
+    "duration": 1.946,
+    "dynamic": 22.3,
+    "wav_sha256": "3b69aa4b34554a46f5859a79bb8c7f99265bede54858efefab1dd3d2ff2c8145"
+  },
+  {
+    "id": "w518573",
+    "recording_id": "utah-20261119-124625",
+    "first": 787280,
+    "end": 809280,
+    "pitch": 742.2,
+    "duration": 2.75,
+    "dynamic": 24.6,
+    "wav_sha256": "d0b10871e4dc6411a5fedfeee0d2f6cb9cf96ea0280755613410ff495ba3797a"
+  },
+  {
+    "id": "w431788",
+    "recording_id": "utah-20261119-124625",
+    "first": 830168,
+    "end": 840480,
+    "pitch": 742.2,
+    "duration": 1.289,
+    "dynamic": 24.0,
+    "wav_sha256": "6c9ef0be4d6449b547da80eab710b6100d14980e905b48f32d53733cbea4814f"
+  },
+  {
+    "id": "w223717",
+    "recording_id": "utah-20261119-124625",
+    "first": 942000,
+    "end": 964240,
+    "pitch": 742.2,
+    "duration": 2.78,
+    "dynamic": 21.9,
+    "wav_sha256": "b538c82ce4370d600875302d87fe26dfa849ea42d6d87e74a1d57f3ab8f713f1"
+  },
+  {
+    "id": "w352037",
+    "recording_id": "utah-20261119-124625",
+    "first": 1081280,
+    "end": 1096000,
+    "pitch": 742.2,
+    "duration": 1.84,
+    "dynamic": 30.7,
+    "wav_sha256": "2acc6bc7fe0faf40a64b4ebf5bb8afa505b966171e5220a892c1a8abaaaaf31f"
+  },
+  {
+    "id": "w291111",
+    "recording_id": "utah-20261119-124625",
+    "first": 1210808,
+    "end": 1225120,
+    "pitch": 742.2,
+    "duration": 1.789,
+    "dynamic": 24.8,
+    "wav_sha256": "eff1ce3b2632ffb88eaa1521bf2ff72e6aa4d3d63a4b3f2fe01f5d63d1882de3"
+  },
+  {
+    "id": "w669377",
+    "recording_id": "na5b-20261120-010303",
+    "first": 430880,
+    "end": 448080,
+    "pitch": 750.0,
+    "duration": 2.15,
+    "dynamic": 19.7,
+    "wav_sha256": "1c47fa3c7418d8d1f052915c819ae5633efdae64f5ef6a14b64de0680408334d"
+  },
+  {
+    "id": "w778609",
+    "recording_id": "na5b-20261120-010303",
+    "first": 965200,
+    "end": 999440,
+    "pitch": 757.8,
+    "duration": 4.28,
+    "dynamic": 15.3,
+    "wav_sha256": "77d01d6a387a71bc4685cb2a67822ebd9fb4f362d50827c15e901ab95b287291"
+  },
+  {
+    "id": "w691544",
+    "recording_id": "na5b-20261120-010303",
+    "first": 1835680,
+    "end": 1848000,
+    "pitch": 750.0,
+    "duration": 1.54,
+    "dynamic": 17.1,
+    "wav_sha256": "0bfb4940142013b55017ccd159dc6f622d003558bd74d8ee3295ea0b5eba66d0"
+  },
+  {
+    "id": "w739717",
+    "recording_id": "na5b-20261120-010303",
+    "first": 1982720,
+    "end": 2069360,
+    "pitch": 757.8,
+    "duration": 10.83,
+    "dynamic": 17.2,
+    "wav_sha256": "5b5d0957ef1b1771e4d5e026634af97bc34c3c74435aabd9ca9bdac9ed45789f"
+  },
+  {
+    "id": "w121119",
+    "recording_id": "na5b-20261120-010303",
+    "first": 2461760,
+    "end": 2469504,
+    "pitch": 757.8,
+    "duration": 0.968,
+    "dynamic": 15.5,
+    "wav_sha256": "e6b94b86ad527cc4d845441bbb2f5650f3114e85fc1eacaa6011bc383a7fa07e"
+  },
+  {
+    "id": "w299924",
+    "recording_id": "w2db-20261120-011544",
+    "first": 0,
+    "end": 8160,
+    "pitch": 656.2,
+    "duration": 1.02,
+    "dynamic": 15.2,
+    "wav_sha256": "23e074f458744df1ab3d9908b49ad0a9d64b798c7cdd16f02d6eb42cfc304b25"
+  },
+  {
+    "id": "w171564",
+    "recording_id": "w2db-20261120-011544",
+    "first": 537200,
+    "end": 554080,
+    "pitch": 601.6,
+    "duration": 2.11,
+    "dynamic": 30.4,
+    "wav_sha256": "880de9b4a8a280b8fa5eb0f5fbf7e4d5f58a869b371ad4ec2e7c4d93fcdb8613"
+  },
+  {
+    "id": "w462801",
+    "recording_id": "w2db-20261120-011544",
+    "first": 953360,
+    "end": 988000,
+    "pitch": 601.6,
+    "duration": 4.33,
+    "dynamic": 11.4,
+    "wav_sha256": "0a5c93e3316703ae093f6b25741aca9b04121d24e437dcf4bd7c3cf31f59e384"
+  },
+  {
+    "id": "w523415",
+    "recording_id": "w2db-20261120-011544",
+    "first": 1370640,
+    "end": 1382480,
+    "pitch": 601.6,
+    "duration": 1.48,
+    "dynamic": 33.0,
+    "wav_sha256": "026646c76ab8e55f7e5d1666e4f7bd3329c125f3b506ebbf593b00d2d1a67691"
+  },
+  {
+    "id": "w142007",
+    "recording_id": "w2db-20261120-011544",
+    "first": 1742000,
+    "end": 1752960,
+    "pitch": 601.6,
+    "duration": 1.37,
+    "dynamic": 24.5,
+    "wav_sha256": "d290ca3826d677986aa8bdbdd2e29d8df958979314e53796f18d2008df487535"
+  }
+]

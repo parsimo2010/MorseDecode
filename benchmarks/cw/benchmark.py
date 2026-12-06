@@ -70,6 +70,15 @@ def validate(data):
             raise ValueError(f"Invalid recording: {filename}")
         if not recording["clips"] or not recording["source"] or recording["usage"] not in {"development", "holdout"}:
             raise ValueError(f"Missing clips, source or dataset split: {filename}")
+        if "derivation" in recording or recording.get("synthetic"):
+            origin = recording.get("derivation")
+            if (recording.get("synthetic") is not True
+                    or not isinstance(origin, dict)
+                    or not all(isinstance(origin.get(k), str) and origin[k]
+                               for k in ("parent_recording_id", "parent_clip_id", "parent_pcm_sha256", "transform"))
+                    or not re.fullmatch(r"[a-f0-9]{64}", origin["parent_pcm_sha256"])
+                    or not isinstance(origin.get("parameters"), dict)):
+                raise ValueError(f"Invalid synthetic provenance: {filename}")
         channel = recording.get("channel")
         if channel is not None:
             capture_file = channel["capture_file"]
@@ -201,6 +210,10 @@ def export(catalog, data, target):
                                    start_frame INTEGER, end_frame INTEGER, pcm_sha256 TEXT, audio TEXT, text TEXT,
                                    activity TEXT, activity_basis TEXT, activity_evidence TEXT,
                                    sending_style TEXT, conditions_json TEXT);
+                CREATE TABLE synthetic_derivations(recording_id TEXT PRIMARY KEY REFERENCES recordings(id),
+                                    parent_recording_id TEXT, parent_clip_id TEXT, parent_pcm_sha256 TEXT,
+                                    transform TEXT, derivation_json TEXT);
+                CREATE TABLE synthetic_clip_qa(clip_id TEXT PRIMARY KEY REFERENCES clips(id), qa_json TEXT);
             """)
             fields = ", ".join(f"{key} {kind}" for key, kind in MEASURE_FIELDS.items())
             db.execute(f"CREATE TABLE clip_measurements(clip_id TEXT PRIMARY KEY REFERENCES clips(id), {fields})")
@@ -212,6 +225,11 @@ def export(catalog, data, target):
                                dict(r, channel_json=json.dumps(r["channel"]) if "channel" in r else None,
                                     context=r.get("activity_context", {}).get("type"),
                                     context_source=r.get("activity_context", {}).get("source")))
+                    if r.get("synthetic"):
+                        origin = r["derivation"]
+                        db.execute("INSERT INTO synthetic_derivations VALUES (:recording_id,:parent_recording_id,"
+                                   ":parent_clip_id,:parent_pcm_sha256,:transform,:derivation_json)",
+                                   dict(origin, recording_id=r["id"], derivation_json=json.dumps(origin)))
                     for c in r["clips"]:
                         clip_audio(catalog.parent, r, c)
                         audio = audio_path(c).as_posix()
@@ -228,6 +246,8 @@ def export(catalog, data, target):
                             values = {key: c["measurements"].get(key) for key in MEASURE_FIELDS}
                             db.execute(f"INSERT INTO clip_measurements VALUES (:clip_id, {parameters})",
                                        dict(values, clip_id=c["id"]))
+                        if r.get("synthetic") and "qa" in c:
+                            db.execute("INSERT INTO synthetic_clip_qa VALUES (?,?)", (c["id"], json.dumps(c["qa"])))
             db.commit()
         finally:
             db.close()

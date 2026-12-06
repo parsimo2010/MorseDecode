@@ -1,6 +1,6 @@
 # CW clip measurements and operating activity
 
-The 5,465 scored clips have 3,105 parent recording or channel-render entries. Measurements use the released mono WAV and reviewed transcript. The same metadata is available in the catalog and portable SQLite database. All 5,465 clips were processed, including short callsigns, handoffs and masked passages. The catalog omits unsupported values and SQLite returns NULL for them.
+The 5,563 scored field clips have 3,169 parent recording or channel-render entries. Measurements use the released mono WAV and reviewed transcript. The same metadata is available in the catalog and portable SQLite database. All 5,563 field clips were processed, including short callsigns, handoffs and masked passages. The catalog omits unsupported values and SQLite returns NULL for them.
 
 | Field | What it measures |
 | --- | --- |

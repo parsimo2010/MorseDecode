@@ -1,6 +1,10 @@
 # CW recording benchmark
 
-Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The corpus now has 5,465 clips. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The field catalog has 5,563 clips. A separate synthetic catalog contains 516 controlled derivatives. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+
+## Targeted recovery and paired stress tests
+
+The December 6 rescan added 98 previously unscored on-air excerpts from 12 original recordings, including 13 at or below 5 dB SNR and five above 50 WPM. The paired suite adds weak signals, in-band competing CW, pitch-preserving speed changes and uneven timing to 43 field controls. All 516 derived WAVs are marked synthetic and carry their parent and split provenance. Both catalogs use the same scorer, with separate denominators. [New off-air passages and search tool](review/targeted-rescan/README.md) · [Synthetic WAVs, controls, replay and results](synthetic/README.md)
 
 ## Blind transcription audit
 

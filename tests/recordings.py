@@ -48,14 +48,14 @@ def field_runner(versions=()):
             raise subprocess.CalledProcessError(worker.returncode, command)
 
 
-def measure_utah(path, recording, measure, gain_fade=False):
+def measure_utah(path, recording, measure, gain_fade=False, clip_directory=benchmark.HERE):
     rate = recording["sample_rate"]
     if path is not None:
         benchmark.checked(path.read_bytes(), recording["sha256"], path)
     for clip in recording["clips"]:
         first = clip["start_frame"]
         if path is None:
-            pcm = benchmark.clip_audio(benchmark.HERE, recording, clip)
+            pcm = benchmark.clip_audio(clip_directory, recording, clip)
         else:
             pcm = benchmark.pcm(path, rate, recording["frames"], first, clip["end_frame"])
             benchmark.checked(pcm, clip["pcm_sha256"], clip["id"])
@@ -70,14 +70,14 @@ def measure_utah(path, recording, measure, gain_fade=False):
         yield clip, measurements
 
 
-def score_utah(directory, versions, verbose, gain_fade=False, predictions=None):
+def score_utah(directory, versions, verbose, gain_fade=False, predictions=None, catalog=benchmark.CATALOG):
     totals = {}
     outputs = []
     with field_runner(versions) as measure:
-        for recording in utah_labels():
+        for recording in benchmark.corpus(catalog)["recordings"]:
             path = directory / recording["file"] if directory else None
             print(recording["file"], flush=True)
-            for clip, results in measure_utah(path, recording, measure, gain_fade):
+            for clip, results in measure_utah(path, recording, measure, gain_fade, catalog.parent):
                 outputs.append({"id": clip["id"], "text": results["current"]["text"]})
                 if verbose:
                     print(f"  reference  {clip['text']}")
@@ -133,16 +133,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", help="Git revision of the reference JavaScript decoder")
     parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir()) / "morsedecode-w1aw")
-    parser.add_argument("--utah", action="store_true", help="Score all reviewed field excerpts")
+    collections = parser.add_mutually_exclusive_group()
+    collections.add_argument("--utah", action="store_true", help="Score all reviewed field excerpts")
+    collections.add_argument("--catalog", type=Path, help="Replay a specific benchmark catalog and its adjacent audio/")
     parser.add_argument("--gain-fade", action="store_true", help="Vary receiver output gain on the field benchmark")
     parser.add_argument("--directory", type=Path, help="Use the original full WAVs in this directory instead of the bundled clips")
     parser.add_argument("--predictions", type=Path, help="Write current decoder JSONL for the public corpus scorer")
     parser.add_argument("--verbose", action="store_true", help="Print the reference and decoded text")
     args = parser.parse_args()
-    if (args.gain_fade or args.predictions or args.directory) and not args.utah:
-        parser.error("--directory, --predictions and --gain-fade require --utah")
+    if (args.gain_fade or args.predictions or args.directory) and not (args.utah or args.catalog):
+        parser.error("--directory, --predictions and --gain-fade require --utah or --catalog")
     versions = [f"--baseline={args.baseline}"] if args.baseline else []
-    if args.utah:
-        score_utah(args.directory, versions, args.verbose, args.gain_fade, args.predictions)
+    if args.utah or args.catalog:
+        score_utah(args.directory, versions, args.verbose, args.gain_fade, args.predictions,
+                   args.catalog or benchmark.CATALOG)
     else:
         score_recordings(args.cache, versions + (["--verbose"] if args.verbose else []))

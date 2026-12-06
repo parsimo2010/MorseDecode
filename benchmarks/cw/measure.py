@@ -129,6 +129,10 @@ def load_guides(directory):
                     )
                 if hand:
                     hand_index[key] += len(ranges)
+    with gzip.open(directory / "targeted-rescan" / "decisions.jsonl.gz", "rt", encoding="utf8") as stream:
+        for trial in map(json.loads, stream):
+            for cut in trial["clips"]:
+                guides[cut["id"]] = dict(pitch=cut["pitch_hz"], edges=cut["edges"], relative=True)
     return guides
 
 
@@ -166,8 +170,9 @@ def get_edges(env, codes, guide, offset):
     if "edges" in guide:
         edges = guide["edges"]
         if ["".join(m[2] for m in group) for group in edges] == codes:
+            origin = 0 if guide.get("relative") else offset
             return [
-                np.array([[round((m[0] - offset) * 1000), round((m[1] - offset) * 1000)] for m in group])
+                np.array([[round((m[0] - origin) * 1000), round((m[1] - origin) * 1000)] for m in group])
                 for group in edges
             ], "reviewed-marks"
     # Prefer complete copies. Partial alignment needs a matching sequence of
@@ -338,12 +343,29 @@ def measure(samples, rate, text, guide, nominal=None, offset=0):
     return result
 
 
+def synthetic_guide(recording, clip):
+    # A stronger interferer can hide the target completely. Follow the known
+    # target edges saved before adding noise or QRM, including any time warp.
+    codes, _ = patterns(clip["text"])
+    runs = clip["qa"]["mark_edges_ms"]
+    if len(runs) != sum(map(len, codes)):
+        raise ValueError(f"Synthetic mark count differs from reference for {clip['id']}")
+    start = 0
+    edges = []
+    for code in codes:
+        group = runs[start:start + len(code)]
+        edges.append([(a / 1000, b / 1000, mark) for (a, b), mark in zip(group, code)])
+        start += len(code)
+    return dict(edges=edges, relative=True, pitch=recording["derivation"]["parameters"]["parent_pitch_hz"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=benchmark.CATALOG)
     args = parser.parse_args()
     data = benchmark.corpus(args.catalog)
-    guides = load_guides(benchmark.HERE / "review")
+    guides = (load_guides(benchmark.HERE / "review")
+              if any(not r.get("synthetic") for r in data["recordings"]) else {})
     for recording in data["recordings"]:
         # Pitches documented in public-audio.md for the three prepared CC0 sources.
         pitch = recording.get("channel", {}).get("tone_hz")
@@ -353,14 +375,20 @@ def main():
             pitch = 702 if "paddle" in recording["id"] else 631
         for clip in recording["clips"]:
             raw = benchmark.clip_audio(args.catalog.parent, recording, clip)
+            guide = guides.get(clip["id"], {})
+            if recording.get("synthetic"):
+                guide = synthetic_guide(recording, clip)
+            alignment = clip.get("measurements", {}).get("alignment")
             clip["measurements"] = measure(
                 np.frombuffer(raw, "<i2"),
                 recording["sample_rate"],
                 clip["text"],
-                guides.get(clip["id"], {}),
+                guide,
                 pitch,
                 clip["start_frame"] / recording["sample_rate"],
             )
+            if recording.get("synthetic") and alignment:
+                clip["measurements"]["alignment"] = alignment
     benchmark.validate(data)
     with TemporaryDirectory(dir=args.catalog.parent) as temp:
         staged = Path(temp) / "catalog"

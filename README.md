@@ -258,6 +258,12 @@ python -m morse_decode.wideband "recordings/gqrx*.wav" --output decode-output --
 Each capture gets a JSON report and a mono WAV per candidate. The pipeline
 also accepts native Gqrx IQ `.raw` files. [Capture settings, results and benchmark workflow](docs/gqrx-recordings.md)
 
+To collect new benchmark passages from the checkout, run the targeted search on an original capture. It masks previously scored time/frequency intervals, retries weak carriers with longer coherent averages, and writes anonymous WAVs spanning weak, uneven, slow and fast keying for independent transcription. [Survey results and review workflow](benchmarks/cw/review/targeted-rescan/README.md)
+
+```sh
+python -m benchmarks.cw.find_candidates path/to/capture.wav --weak --pack-size 40 --output candidate-survey
+```
+
 ## Shared decoder
 
 [`morse_decode/core/decoder.mjs`](morse_decode/core/decoder.mjs) is the
@@ -296,12 +302,13 @@ downloads public W1AW practice recordings and their transcripts. See the
 [benchmark results and methodology](docs/decoder-benchmarks.md) for accuracy,
 real-time costs, and how to repeat the browser measurement.
 
-The repository includes 5,465 reviewed WAV clips. The two Xiegu G7250 recordings
-contribute 1,280 passages, the November 29 RTL-SDR and LibreSDR captures
-contribute 3,943, and the earlier 242 include WebSDR, Gqrx and CC0 recordings.
-The shared decoder copied 5,236 clips exactly and made 489 character edits
-across 40,690 reference characters (1.20% CER).
-[Xiegu audio examples and review](benchmarks/cw/review/hdsdr-dec05/README.md)
+The repository includes **5,563 reviewed field WAVs**. The latest rescan of 24
+originals added 98 previously unscored passages, including readable weak CW
+at 1.7 dB and fast sending at 60 WPM. The shared decoder copied 5,309 field
+clips exactly and made 548 edits in 41,121 reference characters (1.33% CER).
+A separate **516-clip synthetic suite** pairs 12 receiver-matched interventions
+with 43 field controls to measure the effects of noise, QRM, speed and timing.
+[New field passages and coverage](benchmarks/cw/review/targeted-rescan/README.md) · [Synthetic audio and results](benchmarks/cw/synthetic/README.md)
 
 Run
 `python tests/recordings.py --utah --baseline 89ca669` to compare the current

@@ -5,7 +5,9 @@ import sqlite3
 import subprocess
 import sys
 
+import numpy as np
 import pytest
+from scipy import signal
 
 from benchmarks.cw import benchmark
 
@@ -54,6 +56,56 @@ def test_empty_copy_and_spacing_metrics():
     assert result["groups"]["sending_style"]["paddle"]["edits"] == 3
     assert result["groups"]["condition"]["qrm"]["clips"] == 2
     assert result["groups"]["condition"]["qsb"]["clips"] == 1
+
+def test_synthetic_lineage_audio_and_export(tmp_path):
+    catalog = benchmark.HERE / "synthetic" / "corpus.json"
+    derivatives = benchmark.corpus(catalog)
+    parents = {clip["id"]: (r, clip) for r in benchmark.corpus()["recordings"] for clip in r["clips"]}
+    for r in derivatives["recordings"]:
+        assert r["synthetic"] is True
+        origin = r["derivation"]
+        parent, clip = parents[origin["parent_clip_id"]]
+        assert (r["usage"], origin["parent_recording_id"], origin["parent_pcm_sha256"]) == (
+            parent["usage"], parent["id"], clip["pcm_sha256"])
+        for child in r["clips"]:
+            assert child["text"] == clip["text"]
+            assert child["id"] not in parents
+
+    # Export verifies every child's PCM and copies its WAV into a standalone bundle.
+    bundle = tmp_path / "derivatives"
+    benchmark.export(catalog, derivatives, bundle)
+    with sqlite3.connect(bundle / "corpus.sqlite3") as db:
+        rows = dict(db.execute("SELECT recording_id, derivation_json FROM synthetic_derivations"))
+    assert rows == {r["id"]: json.dumps(r["derivation"]) for r in derivatives["recordings"]}
+    assert benchmark.corpus(bundle / "corpus.json") == derivatives
+
+
+def test_added_stations_are_audible_inside_the_parent_receiver_passband():
+    directory = benchmark.HERE / "synthetic"
+    parents = {c["id"]: (r, c) for r in benchmark.corpus()["recordings"] for c in r["clips"]}
+    variants = {(r["derivation"]["parent_clip_id"], r["derivation"]["transform"]): r
+                for r in benchmark.corpus(directory / "corpus.json")["recordings"]}
+
+    def unscaled_mix(recording):
+        clip = recording["clips"][0]
+        pcm = benchmark.clip_audio(directory, recording, clip)
+        return np.frombuffer(pcm, "<i2") / clip["qa"]["common_pcm_gain"]
+
+    for (parent_id, transform), recording in variants.items():
+        if not transform.startswith("qrm-"):
+            continue
+        parent, clip = parents[parent_id]
+        control = (unscaled_mix(variants[parent_id, "noise-4db"]) if transform == "qrm-weak"
+                   else np.frombuffer(benchmark.clip_audio(benchmark.HERE, parent, clip), "<i2"))
+        added = unscaled_mix(recording) - control
+        frequency, density = signal.welch(added, recording["sample_rate"], nperseg=2048, nfft=8192)
+        channel = parent["channel"]
+        center = channel.get("filter_center_audio_hz", channel["tone_hz"])
+        in_band = (abs(frequency - center) <= channel["filter_hz"] / 2) & (frequency >= 400) & (frequency <= 1000)
+        assert density[in_band].sum() > 0.99 * density.sum(), recording["id"]
+        expected = recording["derivation"]["parameters"]["competitor_hz"]
+        assert abs(frequency[np.argmax(density)] - expected) < 2, recording["id"]
+
 
 def test_add_extract_and_run_external_command(tmp_path):
     catalog = tmp_path / "corpus.json"

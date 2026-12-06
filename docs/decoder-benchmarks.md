@@ -1,5 +1,7 @@
 # Decoder accuracy and real-time benchmarks
 
+The collection rescan adds measured field examples at the slow and fast extremes and in weak reception. A separate paired benchmark measures twelve controlled changes to the same 43 field passages. The original passages copied exactly, while equal-level competing CW produced 192 edits in 390 characters and 0 dB receiver noise produced 313. [New field recordings and recovery method](../benchmarks/cw/review/targeted-rescan/README.md) · [Paired synthetic results](../benchmarks/cw/synthetic/README.md#decoder-results)
+
 ## December field corpus and real-time decoding
 
 On the same 5,465 WAVs, character edits fell from 765 to 489 relative to `89ca669`, a **36.1% reduction**. Character error rate fell from 1.88% to 1.20%, including spaces and expanded prosigns. Each clip started with a fresh decoder, 20 ms PCM blocks, the default passband, and no supplied pitch or speed. The scorer verified the WAVs against their PCM hashes. It joined SNR and timing measurements to the predictions after decoding.

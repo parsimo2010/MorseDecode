@@ -1,0 +1,362 @@
+[
+  {
+    "file": "gqrx_20261122_235106_14030500.wav",
+    "sha256": "1fa471d01121b875b7e319e342b01f37762392174bfd3ecf962767f73ffed7a1",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 1207152,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 3,
+    "windows": 3,
+    "peaks": 14,
+    "candidates": 2
+  },
+  {
+    "file": "gqrx_20261122_235137_14030500.wav",
+    "sha256": "8ed3b2faf8a86fe18633a06d88e99cc9f1fe96ba574ef4ba2f9d945811c2c757",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 568176,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 2,
+    "windows": 1,
+    "peaks": 1,
+    "candidates": 0
+  },
+  {
+    "file": "gqrx_20261122_235226_14030700.wav",
+    "sha256": "822d51ceefa5ceeddf87c3ee1ddfb831281e3e1b604518483e85fb767d2ef68a",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 361328,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 1,
+    "peaks": 1,
+    "candidates": 0
+  },
+  {
+    "file": "gqrx_20261122_235235_14030700.wav",
+    "sha256": "a9ac46a4d3a89e8c5212e0ff51666ef75c3ee26bfea7f9ec3bca61f2206e4a0c",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 2177904,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 4,
+    "peaks": 2,
+    "candidates": 0
+  },
+  {
+    "file": "gqrx_20261123_000356_14029600.wav",
+    "sha256": "ed8241c8035a71441c3d6dd2ccdff59f79cbbee837f6b57af875b47ed2064993",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 1731440,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 3,
+    "peaks": 5,
+    "candidates": 1
+  },
+  {
+    "file": "gqrx_20261123_000455_14030500.wav",
+    "sha256": "7f53db6b2534f5158ef8e91c2c097c9cb126090d2300d721d500a1e4dcf04f96",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 1225584,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 3,
+    "peaks": 8,
+    "candidates": 2
+  },
+  {
+    "file": "gqrx_20261123_000603_14122600.wav",
+    "sha256": "18d859cd22e5ebe80a9e4dc9ec6623fe28e91abf6a63209ca625b1b07dc8a275",
+    "sample_rate": 48000,
+    "mode": "audio",
+    "frames": 2836254,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 0,
+    "windows": 5,
+    "peaks": 0,
+    "candidates": 0
+  },
+  {
+    "file": "gqrx_20261123_000841_14033600-IQ-80k.wav",
+    "sha256": "8e86914e6c7b4fabaa05481e23fb9f350e37e6667c75d6a78fb5fc13402ec7d0",
+    "sample_rate": 48000,
+    "mode": "iq",
+    "frames": 8024045,
+    "search_hz": [
+      -24000.0,
+      24000.0
+    ],
+    "masked_excerpts": 38,
+    "windows": 14,
+    "peaks": 429,
+    "candidates": 17
+  },
+  {
+    "file": "gqrx_20261123_001221_14026400-USB-39_9k.wav",
+    "sha256": "641a6d55b290e6a68b0317b134e3cfc23183b9d98fe4fdf25bbdfe7da456dc2f",
+    "sample_rate": 48000,
+    "mode": "usb",
+    "frames": 7481318,
+    "search_hz": [
+      0,
+      24000.0
+    ],
+    "masked_excerpts": 18,
+    "windows": 13,
+    "peaks": 225,
+    "candidates": 27
+  },
+  {
+    "file": "gqrx_20261123_001614_14026400-USB-39_9k-noagc.wav",
+    "sha256": "1d213476de29cd5485ece961608aa35b47f26c6488f1a9d4aa07b8a9ccfb9285",
+    "sample_rate": 48000,
+    "mode": "usb",
+    "frames": 3563494,
+    "search_hz": [
+      0,
+      24000.0
+    ],
+    "masked_excerpts": 15,
+    "windows": 7,
+    "peaks": 120,
+    "candidates": 10
+  },
+  {
+    "file": "gqrx_20261123_001827_14033400-IQ-80k-noagc.wav",
+    "sha256": "2127534b588722e4b9c1be1eea470774ea8c22afd717aae9694ada5183e87cb8",
+    "sample_rate": 48000,
+    "mode": "iq",
+    "frames": 5842918,
+    "search_hz": [
+      -24000.0,
+      24000.0
+    ],
+    "masked_excerpts": 28,
+    "windows": 11,
+    "peaks": 352,
+    "candidates": 22
+  },
+  {
+    "file": "gqrx_20261123_014653_132062140_125000_fc.raw",
+    "sha256": "2f23e0560d6424f92e44539a26f1fef7c8b09f51276f7827f4e0fdea8015f2a6",
+    "sample_rate": 125000,
+    "mode": "iq",
+    "frames": 26468314,
+    "search_hz": [
+      -62500.0,
+      62500.0
+    ],
+    "masked_excerpts": 33,
+    "windows": 18,
+    "peaks": 576,
+    "candidates": 17
+  },
+  {
+    "file": "HDSDR_20261205_231914Z_7040kHz_RF.wav",
+    "sha256": "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd",
+    "sample_rate": 48000,
+    "mode": "iq",
+    "frames": 103096320,
+    "search_hz": [
+      -24000.0,
+      24000.0
+    ],
+    "masked_excerpts": 230,
+    "windows": 179,
+    "peaks": 3076,
+    "candidates": 414
+  },
+  {
+    "file": "HDSDR_20261206_000459Z_7040kHz_RF.wav",
+    "sha256": "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4",
+    "sample_rate": 48000,
+    "mode": "iq",
+    "frames": 414552064,
+    "search_hz": [
+      -24000.0,
+      24000.0
+    ],
+    "masked_excerpts": 1050,
+    "windows": 720,
+    "peaks": 15551,
+    "candidates": 1543
+  },
+  {
+    "file": "websdr_recording_2026-11-19T04_44_53Z_7031.0kHz.wav",
+    "sha256": "6b4a0b6c43f3fbc40ac6ad338956bcb083e01970f3606c0022d5f35aa6468745",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 609408,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 7,
+    "peaks": 7,
+    "candidates": 0
+  },
+  {
+    "file": "websdr_recording_2026-11-19T04_46_40Z_7034.0kHz.wav",
+    "sha256": "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 316416,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 2,
+    "windows": 4,
+    "peaks": 5,
+    "candidates": 0
+  },
+  {
+    "file": "websdr_recording_2026-11-19T04_47_27Z_7031.0kHz.wav",
+    "sha256": "ca93763ce1eb787b173a46ec82ee739b138bf68a728501d85774868bfdcd5425",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 301824,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 1,
+    "windows": 4,
+    "peaks": 4,
+    "candidates": 0
+  },
+  {
+    "file": "websdr_recording_2026-11-19T04_49_04Z_7029.0kHz.wav",
+    "sha256": "68fce7a702ee1b1bad6b825aadc06d1fcf09419eefb6f5b7e85909d638cd7700",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 688896,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 2,
+    "windows": 8,
+    "peaks": 9,
+    "candidates": 2
+  },
+  {
+    "file": "websdr_recording_2026-11-19T12_37_10Z_7115.0kHz.wav",
+    "sha256": "41e981996c309c8215552d889191e71ecf202ea7f3dffa06758661e1203d2383",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 1436544,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 15,
+    "windows": 15,
+    "peaks": 15,
+    "candidates": 0
+  },
+  {
+    "file": "websdr_recording_2026-11-19T12_41_56Z_7116.0kHz.wav",
+    "sha256": "d9ee40380d4675193b3010f9effb2461da96e605f285d01a87b67b782357d66f",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 2124672,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 10,
+    "windows": 23,
+    "peaks": 23,
+    "candidates": 2
+  },
+  {
+    "file": "websdr_recording_2026-11-19T12_46_25Z_7031.0kHz.wav",
+    "sha256": "46fe5fcd963a6aa6f02db5a50db6e4949b80073343c624d4ffabcfd9eb2f80ed",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 1504128,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 16,
+    "windows": 16,
+    "peaks": 16,
+    "candidates": 3
+  },
+  {
+    "file": "websdr_recording_2026-11-20T01_03_03Z_7047.5kHz.wav",
+    "sha256": "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 2469504,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 24,
+    "windows": 26,
+    "peaks": 36,
+    "candidates": 1
+  },
+  {
+    "file": "websdr_recording_2026-11-20T01_09_28Z_7047.5kHz.wav",
+    "sha256": "4f53e4a2ec045b1141f863f6b9b4862b071c6d4c879fc35fef918ea785876e8d",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 2177280,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 10,
+    "windows": 23,
+    "peaks": 30,
+    "candidates": 0
+  },
+  {
+    "file": "websdr_recording_2026-11-20T01_15_44Z_7025.5kHz.wav",
+    "sha256": "4a41dceee7c767a0511b058dd3b17ce5ecc793e3ca14aac926da2a284a9be058",
+    "sample_rate": 8000,
+    "mode": "audio",
+    "frames": 1752960,
+    "search_hz": [
+      100,
+      3000
+    ],
+    "masked_excerpts": 14,
+    "windows": 19,
+    "peaks": 22,
+    "candidates": 2
+  }
+]

@@ -95,6 +95,7 @@ Thumbs.db
 *.ogg
 !tests/fixtures/*.wav
 !benchmarks/cw/audio/*.wav
+!benchmarks/cw/synthetic/audio/*.wav
 
 # Logs
 *.log
