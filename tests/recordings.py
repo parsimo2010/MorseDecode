@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -26,7 +27,28 @@ def utah_labels():
     return benchmark.corpus()["recordings"]
 
 
-def measure_utah(path, recording, fixture, versions=(), gain_fade=False):
+@contextmanager
+def field_runner(versions=()):
+    """Reuse the Node runtime. measureFixture constructs fresh decoders for each WAV."""
+    command = ["node", "tests/accuracy.mjs", "--fixture-stream", *versions]
+    with subprocess.Popen(command, cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          text=True, encoding="utf-8") as worker:
+        def measure(rate, pcm, reference):
+            fixture = {"rate": rate, "reference": reference, "pcm": base64.b64encode(pcm).decode("ascii")}
+            worker.stdin.write(json.dumps(fixture) + "\n")
+            worker.stdin.flush()
+            response = worker.stdout.readline()
+            if not response:
+                raise RuntimeError(f"Field decoder exited before returning a result (status {worker.wait()})")
+            return dict(json.loads(response))
+
+        yield measure
+        worker.stdin.close()
+        if worker.wait():
+            raise subprocess.CalledProcessError(worker.returncode, command)
+
+
+def measure_utah(path, recording, measure, gain_fade=False):
     rate = recording["sample_rate"]
     if path is not None:
         benchmark.checked(path.read_bytes(), recording["sha256"], path)
@@ -42,11 +64,7 @@ def measure_utah(path, recording, fixture, versions=(), gain_fade=False):
             t = (first + np.arange(len(samples))) / rate
             gain = 0.7 * (0.23 + 0.77 * (1 + np.cos(2 * np.pi * 0.23 * t)) / 2)
             pcm = np.rint(samples * gain).astype("<i2").tobytes()
-        fixture.write_text(json.dumps({"rate": rate, "reference": clip["text"],
-                                       "pcm": base64.b64encode(pcm).decode("ascii")}), encoding="utf-8")
-        result = subprocess.run(["node", "tests/accuracy.mjs", f"--fixture={fixture}", "--json", *versions],
-                                cwd=ROOT, capture_output=True, text=True, check=True)
-        measurements = dict(json.loads(result.stdout))
+        measurements = measure(rate, pcm, clip["text"])
         for measurement in measurements.values():
             measurement.update(benchmark.score_text(clip["text"], measurement["text"]))
         yield clip, measurements
@@ -55,12 +73,11 @@ def measure_utah(path, recording, fixture, versions=(), gain_fade=False):
 def score_utah(directory, versions, verbose, gain_fade=False, predictions=None):
     totals = {}
     outputs = []
-    with tempfile.TemporaryDirectory() as scratch:
-        fixture = Path(scratch) / "utah.json"
+    with field_runner(versions) as measure:
         for recording in utah_labels():
             path = directory / recording["file"] if directory else None
             print(recording["file"], flush=True)
-            for clip, results in measure_utah(path, recording, fixture, versions, gain_fade):
+            for clip, results in measure_utah(path, recording, measure, gain_fade):
                 outputs.append({"id": clip["id"], "text": results["current"]["text"]})
                 if verbose:
                     print(f"  reference  {clip['text']}")

@@ -1,5 +1,66 @@
 # Decoder accuracy and real-time benchmarks
 
+## December field corpus and real-time decoding
+
+On the same 5,465 WAVs, character edits fell from 765 to 489 relative to `89ca669`, a **36.1% reduction**. Character error rate fell from 1.88% to 1.20%, including spaces and expanded prosigns. Each clip started with a fresh decoder, 20 ms PCM blocks, the default passband, and no supplied pitch or speed. The scorer verified the WAVs against their PCM hashes. It joined SNR and timing measurements to the predictions after decoding.
+
+| Recording group | Clips | Characters | Edits before → after | Exact before → after |
+|---|---:|---:|---:|---:|
+| December 5 Xiegu | 230 | 1,334 | 51 → 9 | 216 → 224 |
+| December 6 Xiegu | 1,050 | 7,049 | 220 → 109 | 955 → 984 |
+| November 29 contest | 3,943 | 27,819 | 270 → 137 | 3,815 → 3,878 |
+| Earlier development recordings | 236 | 4,434 | 209 → 219 | 144 → 146 |
+| Earlier holdout recordings | 6 | 54 | 15 → 15 | 4 → 4 |
+| **Full corpus** | **5,465** | **40,690** | **765 → 489** | **5,134 → 5,236** |
+
+136 clips improved and 29 worsened. The largest regression added four edits on `na5b-20261120-010303-2336640`. Both December captures belong to the same development split. Rerendering their 1,280 clips from the two original IQ files reproduced every PCM hash. The independent field holdout contains only 54 characters. These figures measure progress on this corpus.
+
+### What the measurements revealed
+
+Between 5 and 10 dB SNR in 250 Hz, edits fell from 120 to 69 across 1,770 characters. From 10 to 15 dB they fell from 298 to 148 across 8,688 characters. Above 20 dB they fell from 138 to 115 across 17,305 characters. The 21 clips at or below 5 dB went from three to six edits. For senders above 30 through 40 WPM, edits fell from 211 to 77 over 15,102 characters. At 5–10% element jitter the count fell from 175 to 93 over 3,210 characters. Each comparison includes clips with a measurement for that metric.
+
+The detector now fits separate key-up and key-down amplitude levels every 80 ms within its available audio history. It checks whether the resulting complete pulses fit dit and dah durations and whether the short spaces fit an element gap. Simultaneous off-frequency power sets a lower bound on trustworthy amplitude. During large receiver gain changes, the local model can supply positive evidence while the gain-aware detector can retain a weak mark.
+
+The timing estimator uses the interval from one rising edge to the next to distinguish a biased mark length from a change of speed. Two lengths of keyed cycle, or repeated letter spaces after a run of dots, can resolve the ambiguity. When short-window measurements establish faster keying, automatic speed acquisition uses an 18 ms measurement window and accepts evidence up to 65 WPM. Configured speed bounds still apply. A synthetic message beginning with the all-dot group `HH5` now copies exactly at 18, 27 and 36 WPM with 30% extra key-down time and correspondingly shorter gaps.
+
+Development experiments also tested rigid clock reconstruction, paired complex edge scores, duration-constrained segmentation, competing-carrier rankings and lexical splitting of uncertain word spaces. The rigid-clock alternative could turn a local fade into several incorrect letters. Competing keyed stations produced inconsistent gains from reranking. Lexical splitting saved only one net development edit against the same acoustic candidate. The released character decisions use signal and timing evidence.
+
+### Blind spot checks
+
+Two readers received five anonymous WAVs. They used the target pitch when supplied and froze their copies before seeing production output or the reference.
+
+| Clip | Acoustic finding |
+|---|---|
+| `hdsdr-dec05-a00854-23824` | Both found H followed by two isolated marks and then UR RS. The marks lasted about 64 and 66 ms with 126–129 ms between them. The new decoder copies the reference `HEE UR RS`. |
+| `hdsdr-dec06-b01122-32` | Both found `.. / ..-. / -...` on a 20 ms dit clock, with 251–252 ms and 88 ms between the groups. Both ends have little crop margin. The new decoder copies `I FB`, previously `T RK`. |
+| `gqrx-20261129-170436-c05decb73cbb-41104` | Both copied `W9OD` near 697 Hz. Automatic acquisition follows another keyed station at 940 Hz and outputs `5CW`. |
+| `gqrx-20261129-180053-e93c0111c1f6-21072` | Both copied the letters `W7GES`. All four separating pauses were about 267 ms. Scoring the reference `W 7 G E S` charges four space edits. |
+| `na5b-20261120-010303-1848000` | Both heard QST and A3 followed by a comma. A nearby continuous carrier and deep fades left parts of the callsign and final word uncertain. The decoder still makes clear errors. |
+
+All original references were retained. As an additional interference check, both versions ran on all 46 unscored December trials previously classified as a persistent unkeyed narrow line. Both emitted text on the same one trial, with identical output. This check measures a change in behavior on candidate audio. [Open field-decoding follow-up](https://github.com/parsimo2010/MorseDecode/issues/20)
+
+### Processing cost
+
+Windows measurements used an AMD Ryzen AI Max+ 395 and Node 24.14.1. Wall time includes decoder work and periodic snapshots. The browser ran the production worker at 48 kHz. The throttled measurement ran the same code on Chrome's page thread.
+
+| Workload | Node before → after, % of real time | Chrome worker load | Worker p99 per 20 ms block | Chrome 6× slowdown, load / p99 |
+|---|---:|---:|---:|---:|
+| Default passband | 1.3% → 1.6% | 1.4% | 2.0 ms | 10.4% / 15.5 ms |
+| Weak CW | 1.4% → 1.9% | 1.7% | 2.9 ms | 14.1% / 22.5 ms |
+| Wide passband | 6.3% → 6.7% | 7.2% | 6.9 ms | 53.5% / 51.6 ms |
+| Three guarded terminal passbands | 1.7% → 1.9% | — | — | — |
+| NA5B bulletin WAV | — | 1.5% | 2.4 ms | 12.6% / 19.5 ms |
+
+All workloads kept up on average on this machine. The widest passband can queue multiple audio blocks under throttling. Synthetic validation changed from 438 to 430 edits over 3,460 characters. The separately seeded fresh messages changed from 346 to 347 over 2,900. Both versions copied the original 15 and 20 WPM W1AW practice excerpts exactly. With the standard added fade and noise, edits stayed at two for 15 WPM and rose from two to three for 20 WPM.
+
+```bash
+python tests/recordings.py --utah --baseline 89ca669
+node tests/accuracy.mjs --holdout --baseline=89ca669 --check
+node tests/accuracy.mjs --fresh --baseline=89ca669 --check
+node tests/performance.mjs
+node tests/realtime.mjs --baseline=89ca669
+```
+
 ## November 29 field recordings and carrier selection
 
 On the same 4,185 reference clips, the decoder reduced character edits from

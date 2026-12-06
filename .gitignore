@@ -106,5 +106,8 @@ config.local.toml
 # Regenerable local IQ intermediates, blind review workspace and SQLite export
 /recordings/processed/
 /recordings/benchmark-bundle/
+/recordings/work-dec5/
+!benchmarks/cw/review/hdsdr-dec05/rf-survey.png
+!benchmarks/cw/review/hdsdr-dec05/keying-and-interference.png
 !benchmarks/cw/review/nov29/chugging.png
 !benchmarks/cw/review/nov29/literal-copy.png

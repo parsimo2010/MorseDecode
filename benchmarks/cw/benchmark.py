@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 import sqlite3
@@ -14,6 +15,39 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CATALOG = HERE / "corpus.json"
+MEASURE_FIELDS = {
+    "method": "TEXT", "alignment": "TEXT", "expected_marks": "INTEGER", "measured_marks": "INTEGER",
+    "letter_gaps": "INTEGER", "word_gaps": "INTEGER", "tone_hz": "REAL", "snr_250hz_db": "REAL",
+    "dit_ms": "REAL", "character_wpm": "REAL", "element_jitter_pct": "REAL",
+    "letter_gap_ms": "REAL", "word_gap_ms": "REAL", "letter_jitter_pct": "REAL",
+    "word_jitter_pct": "REAL", "letter_spacing_ratio": "REAL", "word_spacing_ratio": "REAL",
+    "farnsworth_ratio": "REAL", "effective_wpm": "REAL", "mark_level_span_db": "REAL",
+    "dit_marks": "INTEGER", "dah_marks": "INTEGER", "element_gaps": "INTEGER",
+    "dit_mark_ms": "REAL", "dah_mark_ms": "REAL", "element_gap_ms": "REAL", "dah_dit_ratio": "REAL",
+}
+
+
+def validate_annotations(entry):
+    for key, fields in (("activity_context", ("type", "source")), ("activity", ("type", "basis", "evidence"))):
+        if key in entry and not all(isinstance(entry[key].get(f), str) and entry[key][f].strip() for f in fields):
+            raise ValueError(f"Invalid {key} for {entry['id']}")
+    m = entry.get("measurements")
+    if m is None:
+        return
+    required = ("method", "alignment", "expected_marks", "measured_marks", "letter_gaps", "word_gaps")
+    if not all(k in m for k in required) or m.keys() - MEASURE_FIELDS.keys():
+        raise ValueError(f"Invalid measurement fields for {entry['id']}")
+    for key, value in m.items():
+        kind = MEASURE_FIELDS[key]
+        valid = ((kind == "TEXT" and isinstance(value, str) and bool(value.strip()))
+                 or (kind == "INTEGER" and type(value) is int and value >= 0)
+                 or (kind == "REAL" and type(value) in (int, float) and math.isfinite(value)
+                     and (key == "snr_250hz_db" or value >= 0)))
+        if not valid:
+            raise ValueError(f"Invalid {key} for {entry['id']}")
+    if (m["measured_marks"] > m["expected_marks"] or
+            ("farnsworth_ratio" in m and (m["letter_gaps"] < 3 or m["word_gaps"] < 2))):
+        raise ValueError(f"Inconsistent measurement support for {entry['id']}")
 
 
 def digest(data):
@@ -46,6 +80,7 @@ def validate(data):
                 raise ValueError(f"Invalid channel provenance: {filename}")
         end = 0
         for entry in [recording, *recording["clips"]]:
+            validate_annotations(entry)
             key = entry["id"]
             if not re.fullmatch(r"[a-z0-9-]+", key) or key in seen:
                 raise ValueError(f"Invalid or duplicate ID: {key}")
@@ -116,7 +151,7 @@ def add(catalog, original, review):
     r = {key: review[key] for key in ("id", "source", "recorded_utc", "frequency_khz", "usage")}
     if "channel" in review:
         r["channel"] = review["channel"]
-    for key in ("license", "source_url", "sending_style", "conditions", "audio_notes"):
+    for key in ("license", "source_url", "sending_style", "conditions", "audio_notes", "activity_context"):
         if key in review:
             r[key] = review[key]
     r.update(file=original.name, sha256=digest(original.read_bytes()), sample_rate=rate, frames=frames, clips=[])
@@ -127,7 +162,7 @@ def add(catalog, original, review):
         samples = pcm(original, rate, frames, first, end)
         clip = dict(id=f"{r['id']}-{first}", start_frame=first, end_frame=end,
                     pcm_sha256=digest(samples), text=label["text"])
-        for key in ("sending_style", "conditions"):
+        for key in ("sending_style", "conditions", "activity", "measurements"):
             if key in label:
                 clip[key] = label[key]
         r["clips"].append(clip)
@@ -161,22 +196,38 @@ def export(catalog, data, target):
             db.executescript("""
                 CREATE TABLE recordings(id TEXT PRIMARY KEY, file TEXT, sha256 TEXT, recorded_utc TEXT,
                                         frequency_khz REAL, sample_rate INTEGER, frames INTEGER, source TEXT,
-                                        usage TEXT, channel_json TEXT);
+                                        usage TEXT, channel_json TEXT, activity_context TEXT, context_source TEXT);
                 CREATE TABLE clips(id TEXT PRIMARY KEY, recording_id TEXT REFERENCES recordings(id),
-                                   start_frame INTEGER, end_frame INTEGER, pcm_sha256 TEXT, audio TEXT, text TEXT);
+                                   start_frame INTEGER, end_frame INTEGER, pcm_sha256 TEXT, audio TEXT, text TEXT,
+                                   activity TEXT, activity_basis TEXT, activity_evidence TEXT,
+                                   sending_style TEXT, conditions_json TEXT);
             """)
+            fields = ", ".join(f"{key} {kind}" for key, kind in MEASURE_FIELDS.items())
+            db.execute(f"CREATE TABLE clip_measurements(clip_id TEXT PRIMARY KEY REFERENCES clips(id), {fields})")
+            parameters = ", ".join(":" + key for key in MEASURE_FIELDS)
             with (stage / "inputs.jsonl").open("w", encoding="utf-8", newline="\n") as inputs:
                 for r in data["recordings"]:
                     db.execute("INSERT INTO recordings VALUES (:id,:file,:sha256,:recorded_utc,"
-                               ":frequency_khz,:sample_rate,:frames,:source,:usage,:channel_json)",
-                               dict(r, channel_json=json.dumps(r["channel"]) if "channel" in r else None))
+                               ":frequency_khz,:sample_rate,:frames,:source,:usage,:channel_json,:context,:context_source)",
+                               dict(r, channel_json=json.dumps(r["channel"]) if "channel" in r else None,
+                                    context=r.get("activity_context", {}).get("type"),
+                                    context_source=r.get("activity_context", {}).get("source")))
                     for c in r["clips"]:
                         clip_audio(catalog.parent, r, c)
                         audio = audio_path(c).as_posix()
                         shutil.copyfile(catalog.parent / audio, stage / audio)
                         inputs.write(json.dumps({"id": c["id"], "audio": audio}) + "\n")
+                        activity = c.get("activity", {})
                         db.execute("INSERT INTO clips VALUES (:id,:recording_id,:start_frame,:end_frame,"
-                                   ":pcm_sha256,:audio,:text)", dict(c, recording_id=r["id"], audio=audio))
+                                   ":pcm_sha256,:audio,:text,:activity_type,:basis,:evidence,:style,:tags)",
+                                   dict(c, recording_id=r["id"], audio=audio, activity_type=activity.get("type"),
+                                        basis=activity.get("basis"), evidence=activity.get("evidence"),
+                                        style=c.get("sending_style", r.get("sending_style", "unclassified")),
+                                        tags=json.dumps(c.get("conditions", r.get("conditions", ["unclassified"])))))
+                        if "measurements" in c:
+                            values = {key: c["measurements"].get(key) for key in MEASURE_FIELDS}
+                            db.execute(f"INSERT INTO clip_measurements VALUES (:clip_id, {parameters})",
+                                       dict(values, clip_id=c["id"]))
             db.commit()
         finally:
             db.close()
@@ -245,7 +296,7 @@ def score(data, guesses):
         extra = sorted(guesses.keys() - expected)
         raise ValueError(f"Prediction IDs differ. Missing {missing}. Unexpected {extra}")
     totals = dict(edits=0, characters=0, symbol_edits=0, symbols=0)
-    groups = {"sending_style": {}, "condition": {}}
+    groups = {"sending_style": {}, "condition": {}, "activity": {}}
     rows = []
     for r in data["recordings"]:
         for c in r["clips"]:
@@ -254,7 +305,8 @@ def score(data, guesses):
                 totals[metric] += value
             style = c.get("sending_style", r.get("sending_style", "unclassified"))
             conditions = c.get("conditions", r.get("conditions", ["unclassified"]))
-            for category, tags in (("sending_style", [style]), ("condition", set(conditions))):
+            activity = c.get("activity", {}).get("type", "unknown")
+            for category, tags in (("sending_style", [style]), ("condition", set(conditions)), ("activity", [activity])):
                 for tag in sorted(tags):
                     group = groups[category].setdefault(tag, dict(clips=0, **dict.fromkeys(totals, 0)))
                     group["clips"] += 1
@@ -285,7 +337,7 @@ def main():
     scoring = commands.add_parser("score", help="Evaluate a decoder's JSONL transcripts")
     scoring.add_argument("predictions", type=Path)
     scoring.add_argument("--json", action="store_true")
-    scoring.add_argument("--groups", action="store_true", help="Print scores by sending style and condition")
+    scoring.add_argument("--groups", action="store_true", help="Print scores by activity, sending style and condition")
     args = parser.parse_args()
     try:
         data = corpus(args.catalog)

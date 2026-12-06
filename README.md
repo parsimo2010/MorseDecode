@@ -25,7 +25,9 @@ audio arrives, so an ambiguous mark can be resolved by later timing evidence.
   windows to resolve fast dits and longer ones to isolate weak tones. On
   filtered receiver audio it measures noise on both sides of the carrier
   and can recheck ambiguous bursts with a longer window for finer frequency
-  resolution to tell broadband hiss from a keyed tone.
+  resolution to tell broadband hiss from a keyed tone. A second detector
+  estimates the local key-up and key-down amplitudes and checks that the
+  resulting pulse lengths and gaps fit Morse timing.
 - **Carrier phase tracking and fade recovery.** The decoder can fit the
   carrier's residual frequency and phase from the complex Goertzel output.
   When that fit holds, it can use energy aligned with the carrier phase as
@@ -37,7 +39,10 @@ audio arrives, so an ambiguous mark can be resolved by later timing evidence.
   evidence over each dit to recover a mark that falls below the ordinary
   threshold, such as the middle dit of an S.
 - **Adaptive timing.** The decoder tracks sending speed from recent marks
-  and gaps. It estimates dit, dah, and intra-character gap durations, and
+  and gaps. It compares rising-edge intervals to distinguish long key-downs
+  from a faster sender. For rapid keying, an 18 ms window can resolve
+  independently measured dot and dash cycles up to 65 WPM in automatic mode.
+  It estimates dit, dah, and intra-character gap durations, and
   learns letter spacing separately to handle longer Farnsworth gaps. In
   noise it gives extra weight to the time from one mark's start to the next.
   That measurement is less sensitive to a threshold shift that lengthens a
@@ -291,10 +296,15 @@ downloads public W1AW practice recordings and their transcripts. See the
 [benchmark results and methodology](docs/decoder-benchmarks.md) for accuracy,
 real-time costs, and how to repeat the browser measurement.
 
-The repository includes 4,185 reviewed WAV clips. Of these, 3,943 come from
-the November 29 RTL-SDR and LibreSDR captures. The earlier 242 include WebSDR,
-Gqrx and CC0 recordings. Run
-`python tests/recordings.py --utah --baseline 847d486` to compare the current
+The repository includes 5,465 reviewed WAV clips. The two Xiegu G7250 recordings
+contribute 1,280 passages, the November 29 RTL-SDR and LibreSDR captures
+contribute 3,943, and the earlier 242 include WebSDR, Gqrx and CC0 recordings.
+The shared decoder copied 5,236 clips exactly and made 489 character edits
+across 40,690 reference characters (1.20% CER).
+[Xiegu audio examples and review](benchmarks/cw/review/hdsdr-dec05/README.md)
+
+Run
+`python tests/recordings.py --utah --baseline 89ca669` to compare the current
 decoder with the previous decoder on the same audio and labels. The historical
 `--utah` option runs the entire field corpus. The public corpus
 also has a standalone scorer for other CW decoders, an importer for reviewed

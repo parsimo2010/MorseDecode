@@ -17,7 +17,7 @@ function random(seed) {
 
 function synth(text, {
   rate = 8000, wpm = 22, speedChange = 0, hz = 673, snr = Infinity,
-  jitter = 0, fade = 0, blocker = 0, seed = 1, silence = false
+  keyWeight = 0, jitter = 0, fade = 0, blocker = 0, seed = 1, silence = false
 } = {}) {
   const rng = random(seed);
   const samples = [];
@@ -34,7 +34,10 @@ function synth(text, {
         + noise * gaussian + blocker * Math.sin(2 * Math.PI * 817 * t));
     }
   };
-  const run = (n, keyed) => add(unit * n * (1 + jitter * (2 * rng() - 1)), keyed);
+  const run = (n, keyed) => {
+    const weighted = n + (keyed ? keyWeight : -keyWeight);
+    add(unit * weighted * (1 + jitter * (2 * rng() - 1)), keyed);
+  };
   add(0.28, false);
   const words = text.split(' ');
   words.forEach((word, w) => {
@@ -121,3 +124,12 @@ assert.equal(afterContact.finish().text, 'CQ TEST 599 I');
 const cut = new CWDecoder(8000);
 cut.push(synth(messages[2], {wpm: 40}).subarray(0, -7999));
 assert.equal(cut.finish().text, messages[2]);
+
+// Identical initial dots can fit a faster all-dash clock until a letter gap
+// or the first mixed character supplies independent timing evidence.
+for (const wpm of [18, 27, 36]) {
+  const message = 'HH5 B39 A7Q DR2';
+  assert.equal(decode(message, {wpm, keyWeight: 0.30, snr: 14}).text, message);
+}
+
+assert.equal(decode('HH5 B39 A7Q DR2', {wpm: 60, snr: 14}).text, 'HH5 B39 A7Q DR2');

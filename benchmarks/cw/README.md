@@ -1,6 +1,6 @@
 # CW recording benchmark
 
-Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The corpus now has 4,185 clips. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The corpus now has 5,465 clips. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
 
 ## Blind transcription audit
 
@@ -20,6 +20,10 @@ The native 40 m IQ capture now contributes 33 clips from nine carriers. Its chan
 metadata preserves the original 132 MHz filename center, the upconverter
 correction, and the resulting HF center.
 [40 m native IQ results](../../docs/gqrx-recordings.md#40-m-native-iq-capture)
+
+## December 5–6 Xiegu G7250 recordings
+
+Two HDSDR captures from an attic 40 m EFHW contribute 1,280 independently reviewed CW passages. The recordings include rapid and unevenly spaced sending, fading and a nearby interfering carrier. [Audio examples, full-band coverage and blind review](review/hdsdr-dec05/README.md)
 
 ## November 29 RTL-SDR and LibreSDR recordings
 
@@ -42,6 +46,10 @@ The DC bulletin has a second interference example at 279.47–292.08 s. The refe
 
 For the Crowley conversation, mark lengths and gaps support literal groups such as `2T17` and `5EE`. The clips omit the clipped opening word, an unclear exchange around 119–123 s and the unfinished final word. [All transcripts and exact sample bounds](corpus.json)
 
+## Signal, timing and activity annotations
+
+Every scored WAV has a `measurements` object and an `activity` object in the catalog. In a portable SQLite export, join `clip_measurements.clip_id` to `clips.id`. Each recording also has an `activity_context` and a source for that context. The measurements describe the audio presented to the decoder, including the receiver and extraction filters. Use them for analysis after blind decoding. [Measurement and activity definitions](measurements.md)
+
 ## Compare a decoder
 
 Use the same Git revision of the corpus for both decoders. Start a fresh decoder for each clip, feed the WAV at its declared sample rate, flush at EOF and capture its final text. For comparison with MorseDecode, use a 400–1000 Hz passband, automatic pitch and speed, and chronological 20 ms blocks. Report any hints, manual tuning, preprocessing or offline lookahead used by the other decoder. The reference transcripts guided MorseDecode development.
@@ -63,7 +71,7 @@ For a GUI, web service or streaming API, produce UTF-8 JSON Lines with one entry
 
 The primary metric is the total Levenshtein edits divided by the total number of reference characters. Scoring uppercases text, collapses whitespace, and accepts `=` for `<BT>` and `+` for `<AR>`. Spaces, punctuation and the printed prosign characters count. A second metric ignores spaces and treats each prosign as one keyed symbol. This lets you distinguish spacing errors from errors in the letters themselves. The JSON report includes the corpus fingerprint, denominators and per-clip counts.
 
-The group report uses the catalog's sending style and reception tags. A clip
+The group report uses the catalog's activity, sending style and reception tags. A clip
 can belong to several reception groups, so those rows overlap. Untagged
 material appears as unclassified. The `qrn-added` group contains a controlled
 static test on genuine off-air audio. QRM and QSB tags identify observed
@@ -111,5 +119,7 @@ ORDER BY r.recorded_utc, c.start_frame;
   ]
 }
 ```
+
+Include `activity_context` on the recording and `activity` on each clip when adding reviewed material. Supply the evidence document or clip ID and use `unknown` for an unidentified activity. Run `python benchmarks/cw/measure.py` from the repository root after adding the WAVs, then export the catalog. [Field definitions and evidence](measurements.md)
 
 The sample index and parent ID form the stable clip ID. Record a new Git revision and corpus fingerprint after any reference correction. MorseDecode's regression budgets are maintained separately in [field-limits.json](../../tests/fixtures/field-limits.json).

@@ -16,6 +16,15 @@ def test_portable_export_and_external_predictions(tmp_path):
     benchmark.export(benchmark.CATALOG, data, bundle)
     with sqlite3.connect(bundle / "corpus.sqlite3") as db:
         labels = dict(db.execute("SELECT id, text FROM clips"))
+        db.row_factory = sqlite3.Row
+        measured = {row["clip_id"]: row for row in db.execute("SELECT * FROM clip_measurements")}
+        activity = dict(db.execute("SELECT id, activity FROM clips"))
+        for recording in data["recordings"]:
+            for clip in recording["clips"]:
+                row = measured[clip["id"]]
+                assert {k: row[k] for k in benchmark.MEASURE_FIELDS if row[k] is not None} == clip["measurements"]
+                assert activity[clip["id"]] == clip["activity"]["type"]
+        assert not db.execute("PRAGMA foreign_key_check").fetchall()
     inputs = [json.loads(line) for line in (bundle / "inputs.jsonl").read_text().splitlines()]
     assert {row["id"] for row in inputs} == labels.keys()
     assert all(set(row) == {"id", "audio"} and (bundle / row["audio"]).is_file() for row in inputs)

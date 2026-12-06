@@ -1,5 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
+import {createInterface} from 'node:readline';
 import {pathToFileURL} from 'node:url';
 import {CWDecoder, MORSE} from '../morse_decode/core/decoder.mjs';
 
@@ -237,16 +238,24 @@ function measure(Decoder, {samples, rate, reference}) {
   return {edits: edits(reference, text), ms: performance.now() - started, text, frequency, wpm};
 }
 
-const fixture = flag('fixture');
-if (fixture) {
-  const {rate, pcm, reference} = JSON.parse(readFileSync(fixture, 'utf8'));
+function measureFixture({rate, pcm, reference}) {
   const bytes = Buffer.from(pcm, 'base64');
   const samples = Float32Array.from({length: bytes.length / 2}, (_, i) => bytes.readInt16LE(2 * i) / 32768);
-  const results = versions.map(([label, Decoder]) => [label, measure(Decoder, {samples, rate, reference})]);
+  return versions.map(([label, Decoder]) => [label, measure(Decoder, {samples, rate, reference})]);
+}
+
+const fixture = flag('fixture');
+if (args.includes('--fixture-stream')) {
+  for await (const line of createInterface({input: process.stdin, crlfDelay: Infinity})) {
+    console.log(JSON.stringify(measureFixture(JSON.parse(line))));
+  }
+} else if (fixture) {
+  const input = JSON.parse(readFileSync(fixture, 'utf8'));
+  const results = measureFixture(input);
   if (args.includes('--json')) console.log(JSON.stringify(results));
   else {
     for (const [label, result] of results) {
-      console.log(label, `${result.edits}/${reference.length} edits`);
+      console.log(label, `${result.edits}/${input.reference.length} edits`);
       if (args.includes('--verbose')) console.log(result.text);
     }
   }

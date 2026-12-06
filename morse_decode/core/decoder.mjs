@@ -195,6 +195,96 @@ function estimateTiming(runs, unit, signalDb) {
   return {...timing, letter: (extended ? best : 3) * unit, ready: extended || standard};
 }
 
+function onsetClusters(periods, fraction) {
+  const short = select(periods, fraction);
+  const dots = periods.filter(period => Math.abs(period / short - 1) <= 0.16);
+  const dashes = periods.filter(period => Math.abs(period / short - 2) <= 0.25);
+  const unit = select(dots.concat(dashes.map(period => period / 2)), 0.5);
+  return {short, unit, dots: dots.length, dashes: dashes.length};
+}
+
+function weightedTiming(runs, minUnit, maxUnit) {
+  // Changing key weight moves a falling edge without moving the next onset.
+  // A dit followed by its element gap takes two units, a dah takes four.
+  const cycles = [];
+  for (let i = 1; i < runs.length; i++) {
+    if (!runs[i].on) cycles.push({period: runs[i - 1].length + runs[i].length, gap: runs[i].length});
+  }
+  if (cycles.length < 4) return null;
+  const shortGap = select(cycles.map(cycle => cycle.gap), 0.25);
+  const elements = cycles.filter(cycle => cycle.gap < 1.60 * shortGap);
+  if (elements.length < 3) return null;
+  const {short, unit, dots, dashes} = onsetClusters(elements.map(cycle => cycle.period / 2), 0.30);
+  if (dots < 2 || dots + dashes < 0.85 * elements.length) return null;
+  if (!dashes) {
+    // A first word of dots can look like dashes sent twice as fast. Letter
+    // gaps provide a second ruler: subtracting an element gap removes the
+    // key weight and leaves two units in a regularly spaced transmission.
+    const letters = cycles.filter(cycle => Math.abs((cycle.gap - shortGap) / short - 2) < 0.28);
+    if (dots < 4 || letters.length < 2) return null;
+  }
+  if (unit < minUnit || unit > maxUnit) return null;
+  const bias = unit - select(elements.map(cycle => cycle.gap), 0.5);
+  if (Math.abs(bias) < 0.17 * unit || Math.abs(bias) > 0.65 * unit) return null;
+  return {unit, bias};
+}
+
+function fitKeyLevels(values, dt) {
+  // Fit two amplitude populations locally. Medians within each population
+  // limit the influence of a single impulsive peak or a long keyed dash.
+  const radius = Math.round(0.30 / dt);
+  const stride = Math.max(1, Math.round(0.08 / dt));
+  const threshold = new Float64Array(values.length);
+  const separation = new Float64Array(values.length);
+  let previous = 0;
+  for (let center = 0; ; center = Math.min(center + stride, values.length - 1)) {
+    const sample = values.slice(Math.max(0, center - radius), center + radius + 1).sort();
+    let low = quantile(sample, 0.16);
+    let high = quantile(sample, 0.86);
+    for (let iteration = 0; iteration < 3; iteration++) {
+      const middle = (low + high) / 2;
+      let split = 0;
+      while (split < sample.length && sample[split] < middle) split++;
+      low = sample[Math.floor(split / 2)];
+      high = sample[Math.floor((split + sample.length - 1) / 2)];
+    }
+    threshold[center] = low + 0.48 * (high - low);
+    separation[center] = (high - low) / Math.max(1e-10, low);
+    for (let i = previous + 1; i < center; i++) {
+      const fraction = (i - previous) / (center - previous);
+      threshold[i] = threshold[previous] + fraction * (threshold[center] - threshold[previous]);
+      separation[i] = separation[previous] + fraction * (separation[center] - separation[previous]);
+    }
+    if (center === values.length - 1) break;
+    previous = center;
+  }
+  return {threshold, separation};
+}
+
+function fitsMorseTiming(values, threshold, grid) {
+  // Use only complete runs. At the edges of the analysis window the sender
+  // may already be in the middle of a mark, letter gap or word space.
+  const runs = [];
+  let begin = 0;
+  for (let i = 1; i < values.length; i++) {
+    const keyed = values[i - 1] > threshold[i - 1];
+    if ((values[i] > threshold[i]) === keyed) continue;
+    const length = i - begin;
+    if (begin) runs.push({on: keyed, length, logLength: Math.log(length)});
+    begin = i;
+  }
+  if (runs.length < 5) return false;
+  const unit = bestUnit(runs, grid, null, null, true);
+  if (!unit) return false;
+  const marks = runs.filter(run => run.on);
+  const cost = marks.reduce((sum, {length}) => sum +
+    Math.min(1, durationCost(length, unit), durationCost(length, 3 * unit)), 0);
+  if (cost > 0.11 * marks.length) return false;
+  const gaps = runs.filter(run => !run.on && run.length < 1.85 * unit);
+  const irregular = gaps.filter(run => Math.abs(run.length / unit - 1) > 0.42);
+  return gaps.length >= 2 && irregular.length <= 0.25 * gaps.length;
+}
+
 function regularKeying(runs, unit) {
   if (!unit || runs.length < 10) return false;
   // Consecutive onsets in a machine-keyed word are an even number of
@@ -608,11 +698,13 @@ function decodeWords(marks, timing) {
 
 class CWDecoder {
   constructor(sampleRate, {
-    low = 400, high = 1000, minWpm = 5, maxWpm = 50, binWidth = 12,
+    low = 400, high = 1000, minWpm = 5, maxWpm, binWidth = 12,
     windowMs = 50, hopMs = 5, debounceMs = 2, onDb = 24, offDb = 20,
     agcEnabled = false, agcWindowS = 10, agcTargetRms = 0.1,
     guard = false, includeHigh = true
   } = {}) {
+    const autoSpeed = maxWpm === undefined;
+    if (autoSpeed) maxWpm = 65;
     if (!(Number.isFinite(sampleRate) && low >= 0 && high > low && high < sampleRate / 2 &&
         minWpm >= 1 && maxWpm <= 120 && minWpm < maxWpm &&
         Number.isFinite(binWidth) && binWidth >= 1)) {
@@ -644,7 +736,9 @@ class CWDecoder {
     // applying both thresholds to the same adaptive noise reference.
     this.onGain = 4 * (4 / 2.8) ** ((onDb - 24) / 4);
     this.offGain = 2.8 * (4 / 2.8) ** ((offDb - 20) / 4);
-    this.minUnit = 1.2 / maxWpm / this.dt;
+    // Preserve the ordinary acquisition grid. Resolve faster sending only
+    // when the short-window dot and dash cycles independently agree on speed.
+    this.minUnit = 1.2 / (autoSpeed && minWpm < 50 ? 50 : maxWpm) / this.dt;
     this.maxUnit = 1.2 / minWpm / this.dt;
     const bins = Math.ceil((high - low) / binWidth);
     if (bins >= 512) throw new RangeError('Too many search tones. Narrow the passband or increase the bin width.');
@@ -673,6 +767,11 @@ class CWDecoder {
     }
     // A 50 ms Hann window gives weak carriers more separation from noise.
     this.window = hann(windowLength);
+    if (maxWpm > 50 && this.dt <= 0.006) {
+      this.fastWindow = hann(Math.max(3, Math.round(0.018 * analysisRate)));
+      this.fastLimit = 1.2 / maxWpm / this.dt;
+      this.fastCeiling = 1.2 / Math.max(50, minWpm) / this.dt;
+    }
     this.shortWindow = hann(Math.max(3, Math.round(windowLength * 0.64)));
     this.longWindow = hann(Math.round(windowLength * 1.38));
     this.recording = new Float64Array((this.historyFrames + this.updateFrames) * this.hop + 3 * this.longWindow.length);
@@ -1124,6 +1223,72 @@ class CWDecoder {
     return i => marks(i - from);
   }
 
+  fastKeying(tone, startFrame, start, length) {
+    // The first full search window is centered about 25 ms into the input.
+    // Include the available leading audio when a dit can end before then.
+    const first = startFrame === 0 && start === 0 ? -Math.floor(this.window.length / (2 * this.hop))
+      : Math.max(0, start - Math.ceil(1.2 / this.dt), this.tunedAt - startFrame);
+    if (first > start || length - first < 8) return null;
+    const amplitude = Float64Array.from({length: length - first}, (_, i) =>
+      Math.sqrt(this.tonePower(startFrame + first + i, tone.coeff, this.fastWindow)));
+    const sorted = amplitude.slice().sort();
+    const low = quantile(sorted, 0.16);
+    const high = quantile(sorted, 0.86);
+    if (high < 3.5 * low || high < 1e-7) return null;
+    const threshold = low + 0.47 * (high - low);
+    const periods = [];
+    let onset = null;
+    let end = null;
+    for (let i = 0; i < amplitude.length; i++) {
+      const on = amplitude[i] > threshold;
+      if (i > 0 && on === (amplitude[i - 1] > threshold)) continue;
+      if (on) {
+        const gap = i - end;
+        if (onset !== null && gap >= 0.45 * this.fastLimit && gap < 1.40 * this.fastCeiling) {
+          periods.push((i - onset) / 2);
+        }
+        onset = i;
+      } else end = i;
+    }
+    if (periods.length < 4) return null;
+    const {unit, dots, dashes} = onsetClusters(periods, 0.35);
+    if (dots < 3 || !dashes || dots + dashes < 0.9 * periods.length ||
+        unit < this.fastLimit || unit >= this.fastCeiling) return null;
+    const on = threshold * Math.sqrt(this.onGain / 4);
+    const off = threshold * Math.sqrt(this.offGain / 2.8);
+    return {unit, first, keyed: i => amplitude[i - first] > (this.state ? off : on)};
+  }
+
+  localKeyLevels(tone, startFrame, start, length, background, flanks, carrierPeak) {
+    const from = Math.max(0, start - Math.round(0.64 / this.dt), this.tunedAt - startFrame);
+    if (from > start || from >= length) return null;
+    const scratch = new Float64Array(flanks.length);
+    const sideLevels = [];
+    for (let i = from; i < length; i += 4) sideLevels.push(this.flankNoise(flanks, i, scratch));
+    sideLevels.sort((a, b) => a - b);
+    // Receiver AGC raises the noise between marks and during fades. In
+    // varying noise, positive evidence can recover a mark. A low fitted
+    // amplitude alone cannot veto the gain-aware detector's key-down.
+    const varyingNoise = quantile(sideLevels, 0.85) > 8 * Math.max(1e-13, quantile(sideLevels, 0.15));
+    const amplitude = Float64Array.from({length: length - from}, (_, i) =>
+      Math.sqrt(this.tonePower(startFrame + from + i, tone.coeff, this.shortWindow)));
+    const {threshold, separation} = fitKeyLevels(amplitude, this.dt);
+    if (!fitsMorseTiming(amplitude, threshold, this.unitGrid)) return null;
+
+    const noiseScale = this.shortWindow.length / this.window.length;
+    const minimum = Math.max(0.23 * select(amplitude.slice(), 0.86), 0.17 * noiseScale * Math.sqrt(carrierPeak));
+    const on = 1.03 * Math.sqrt(this.onGain / 4);
+    const off = 0.97 * Math.sqrt(this.offGain / 2.8);
+    return i => {
+      const j = i - from;
+      if (threshold[j] < minimum || separation[j] < 2) return null;
+      const noise = noiseScale * Math.max(background, this.flankNoise(flanks, i, scratch));
+      if (threshold[j] ** 2 < 3.8 * noise) return null;
+      const keyed = amplitude[j] > threshold[j] * (this.state ? off : on);
+      return varyingNoise && !keyed ? null : keyed;
+    };
+  }
+
   processKeying(levels, background, carrierScore, withinBand, startFrame, endFrame, filtered) {
     let {floor, peak} = levels[this.selected];
     const tone = this.tones[this.selected];
@@ -1261,6 +1426,18 @@ class CWDecoder {
       ? this.receiverClock(tone, flanks, levels, startFrame, start, length) : null;
     const coherentMarks = !filtered && withinBand && carrierScore > 2.8 && (carrierScore < 16 || fading)
       ? this.coherentKeying(tone, startFrame, start, length, fading) : null;
+    const fastFit = this.fastWindow && strong && carrierScore > 35 && (!this.unit || this.unit < 1.65 * this.fastCeiling)
+      ? this.fastKeying(tone, startFrame, start, length) : null;
+    const sides = !filtered && strong ? this.flankIndices(this.selected) : flanks;
+    const coherentFrom = Math.max(startFrame, this.frame - this.acquisitionFrames);
+    const localLevels = !fastFit && strong && sides.length >= 3 &&
+      (filtered || carrierScore > 25 || this.carrierCoherence(coherentFrom, tone) > 0.65)
+      ? this.localKeyLevels(tone, startFrame, start, length, background, sides, levels[this.selected].peak) : null;
+    this.fastClock = fastFit?.unit;
+    if (fastFit) this.unit = fastFit.unit;
+    if (fastFit && startFrame === 0 && start === 0) {
+      for (let i = fastFit.first; i < 0; i++) this.keyFrame(fastFit.keyed(i), 4, false, false);
+    }
     if (coherentMarks) this.active = true;
     // A carrier can disappear while its earlier marks still dominate the history.
     let recentCarrier = true;
@@ -1350,6 +1527,8 @@ class CWDecoder {
         const hysteresis = this.state ? 0.92 * Math.sqrt(this.offGain / 2.8) : 1.04 * Math.sqrt(this.onGain / 4);
         on = localFit.amplitude[i - localFrom] > localFit.threshold * hysteresis;
       }
+      if (fastFit) on = fastFit.keyed(i);
+      else if (localLevels && (!on || !(fading || coherentMarks))) on = localLevels(i) ?? on;
       if (on && !recentCarrier && !this.state &&
           this.keyClock - this.markEnd > Math.max(9 * this.unit, this.acquisitionFrames)) {
         // A single returning dit can be too brief to lift the recent percentile.
@@ -1397,8 +1576,14 @@ class CWDecoder {
 
   storeMark(length, end, rejectSpikes, weak) {
     if (weak && length * this.dt < 0.031 && this.markPeak < 2.10) return;
-    const minimum = rejectSpikes && this.markPeak < 1.65 ? 0.80 : 0.40;
-    if (length < Math.max(this.minUnit * 0.65, (this.unit || 0) * minimum)) return;
+    let minimum = rejectSpikes && this.markPeak < 1.65 ? 0.80 : 0.40;
+    if (this.unit && length < this.unit * minimum && !weak && this.markPeak > 3) {
+      const recent = this.runs.filter(run => run.on).slice(-12);
+      // Equally long initial marks may all be dashes. Keep a strong first
+      // dot as timing evidence until both mark lengths have been observed.
+      if (recent.length && recent.every(run => run.length < 1.8 * this.unit)) minimum = 0.22;
+    }
+    if (length < Math.max((this.fastClock || this.minUnit) * 0.65, (this.unit || 0) * minimum)) return;
     if (this.marks.length) {
       // Measure silence between accepted marks so a rejected click cannot
       // split a letter or word gap into two shorter pieces.
@@ -1422,9 +1607,21 @@ class CWDecoder {
   }
 
   updateTiming() {
-    this.unit = bestUnit(this.runs, this.unitGrid, this.unit, this.clockUnit, this.isolatedReceiver);
+    this.unit = this.fastClock || bestUnit(this.runs, this.unitGrid, this.unit, this.clockUnit, this.isolatedReceiver);
+    const weighted = !this.fastClock && weightedTiming(this.runs, this.minUnit, this.maxUnit);
+    // Keep the smoother clock for small corrections. A substantially different
+    // onset period can resolve a dot/dash ambiguity during acquisition.
+    if (weighted && (!this.unit || Math.abs(Math.log(weighted.unit / this.unit)) >= 0.14)) {
+      this.unit = weighted.unit;
+    }
     if (this.unit) {
       this.timing = estimateTiming(this.runs.slice(-48), this.unit, this.signalDb);
+      if (weighted) {
+        this.timing.dot = this.unit + weighted.bias;
+        this.timing.dash = 3 * this.unit + weighted.bias;
+        this.timing.element = this.unit - weighted.bias;
+        this.timing.letter -= 0.5 * weighted.bias;
+      }
       this.timing.word = this.filtered ? wordBoundary(this.runs, this.unit, this.timing.letter) : 1.57 * this.timing.letter;
     }
   }

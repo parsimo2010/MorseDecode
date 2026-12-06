@@ -14,7 +14,7 @@ from click.testing import CliRunner
 from morse_decode.cli import main
 from morse_decode.config import Config
 from morse_decode.receiver import DecoderError, Receiver
-from tests.recordings import measure_utah, utah_labels
+from tests.recordings import field_runner, measure_utah, utah_labels
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -233,15 +233,21 @@ def test_noisy_carrier_phase_resets():
 FIELD_SMOKE_RECORDING = "gqrx-20261129-170436-087133fe64d1"
 
 
+@pytest.fixture(scope="session")
+def field_measure():
+    with field_runner() as measure:
+        yield measure
+
+
 @pytest.mark.parametrize("recording", [
     pytest.param(recording, id=recording["file"],
                  marks=() if recording["id"] == FIELD_SMOKE_RECORDING else pytest.mark.accuracy)
     for recording in utah_labels()
 ])
-def test_utah_recording(recording, tmp_path):
+def test_utah_recording(recording, field_measure):
     limits = json.loads((ROOT / "tests/fixtures/field-limits.json").read_text(encoding="utf-8"))
     missing = {clip["id"] for clip in recording["clips"]} - limits.keys()
     assert not missing, f"Missing field regression budgets: {sorted(missing)}"
-    for clip, results in measure_utah(None, recording, tmp_path / "field.json"):
+    for clip, results in measure_utah(None, recording, field_measure):
         measured = results["current"]
         assert measured["edits"] <= limits[clip["id"]], measured["text"]
