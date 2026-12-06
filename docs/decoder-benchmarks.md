@@ -4,6 +4,8 @@
 
 On the same 5,465 WAVs, character edits fell from 765 to 489 relative to `89ca669`, a **36.1% reduction**. Character error rate fell from 1.88% to 1.20%, including spaces and expanded prosigns. Each clip started with a fresh decoder, 20 ms PCM blocks, the default passband, and no supplied pitch or speed. The scorer verified the WAVs against their PCM hashes. It joined SNR and timing measurements to the predictions after decoding.
 
+The field breakdown gives clip counts, character accuracy and exact copies by speed, SNR and timing, with a QRM audit and a paired competing-station test. [Accuracy by recording characteristics](corpus-regimes.md)
+
 | Recording group | Clips | Characters | Edits before → after | Exact before → after |
 |---|---:|---:|---:|---:|
 | December 5 Xiegu | 230 | 1,334 | 51 → 9 | 216 → 224 |

@@ -1,0 +1,232 @@
+dimension,regime,speed,snr,timing,clips,sources,reference_characters,edits,exact_clips,character_accuracy_pct,exact_clip_pct
+Corpus,All,,,,5465,34,40690,489,5236,98.798231,95.809698
+"Character speed, WPM",≤15,,,,90,7,679,24,76,96.46539,84.444444
+"Character speed, WPM",>15–20,,,,474,26,4517,128,410,97.166261,86.49789
+"Character speed, WPM",>20–30,,,,2872,21,19831,200,2781,98.991478,96.831476
+"Character speed, WPM",>30–40,,,,1973,12,15102,77,1930,99.490134,97.820578
+"Character speed, WPM",>40–50,,,,37,4,288,5,33,98.263889,89.189189
+"Character speed, WPM",>50,,,,3,2,9,1,2,88.888889,66.666667
+"Character speed, WPM",Unknown,,,,16,7,264,54,4,79.545455,25.0
+"Element jitter, %",≤2,,,,2735,31,21014,192,2653,99.086323,97.001828
+"Element jitter, %",>2–5,,,,2167,18,15761,125,2094,99.206903,96.631287
+"Element jitter, %",>5–10,,,,465,16,3210,93,415,97.102804,89.247312
+"Element jitter, %",>10,,,,55,10,349,15,47,95.702006,85.454545
+"Element jitter, %",Unknown,,,,43,15,356,64,27,82.022472,62.790698
+"SNR in 250 Hz, dB",≤5,,,,21,6,108,6,18,94.444444,85.714286
+"SNR in 250 Hz, dB",>5–10,,,,319,15,1770,69,278,96.101695,87.147335
+"SNR in 250 Hz, dB",>10–15,,,,1355,21,8688,148,1283,98.296501,94.686347
+"SNR in 250 Hz, dB",>15–20,,,,1637,24,12551,93,1586,99.259023,96.884545
+"SNR in 250 Hz, dB",>20,,,,2115,23,17305,115,2066,99.335452,97.683215
+"SNR in 250 Hz, dB",Unknown,,,,18,7,268,58,5,78.358209,27.777778
+"Mark level span, dB",≤3,,,,2854,32,21438,212,2751,99.011102,96.39103
+"Mark level span, dB",>3–6,,,,1977,19,14247,146,1904,98.975223,96.307537
+"Mark level span, dB",>6–10,,,,479,16,4059,51,448,98.743533,93.528184
+"Mark level span, dB",>10,,,,33,5,381,4,31,98.950131,93.939394
+"Mark level span, dB",Unknown,,,,122,18,565,76,102,86.548673,83.606557
+Letter spacing / standard,≤0.8,,,,12,5,65,0,12,100.0,100.0
+Letter spacing / standard,>0.8–1.2,,,,4765,32,36607,254,4642,99.306144,97.418678
+Letter spacing / standard,>1.2–1.5,,,,279,19,2100,99,224,95.285714,80.286738
+Letter spacing / standard,>1.5,,,,19,10,153,21,6,86.27451,31.578947
+Letter spacing / standard,Unknown,,,,390,22,1765,115,352,93.484419,90.25641
+Word spacing / standard,≤0.8,,,,12,6,340,35,3,89.705882,25.0
+Word spacing / standard,>0.8–1.2,,,,1118,25,15271,107,1069,99.299326,95.617174
+Word spacing / standard,>1.2–1.5,,,,112,16,1384,23,100,98.33815,89.285714
+Word spacing / standard,>1.5,,,,85,8,1033,25,71,97.579864,83.529412
+Word spacing / standard,Unknown,,,,4138,29,22662,299,3993,98.680611,96.495892
+Combined spacing / standard,≤1.2,,,,1112,25,15844,119,1063,99.248927,95.593525
+Combined spacing / standard,>1.2–1.5,,,,67,12,1026,33,50,96.783626,74.626866
+Combined spacing / standard,>1.5,,,,23,4,255,14,16,94.509804,69.565217
+Combined spacing / standard,Unknown,,,,4263,29,23565,323,4107,98.629323,96.340605
+"Effective speed, WPM",≤15,,,,22,8,341,18,13,94.721408,59.090909
+"Effective speed, WPM",>15–20,,,,125,20,2562,60,102,97.65808,81.6
+"Effective speed, WPM",>20–30,,,,479,16,6977,57,451,99.18303,94.154489
+"Effective speed, WPM",>30–40,,,,569,10,7126,30,557,99.579006,97.891037
+"Effective speed, WPM",>40,,,,7,2,119,1,6,99.159664,85.714286
+"Effective speed, WPM",Unknown,,,,4263,29,23565,323,4107,98.629323,96.340605
+"Letter-gap jitter, %",≤5,,,,3659,24,29257,144,3590,99.50781,98.114239
+"Letter-gap jitter, %",>5–10,,,,307,19,3142,67,270,97.8676,87.947883
+"Letter-gap jitter, %",>10–20,,,,190,18,2178,65,158,97.015611,83.157895
+"Letter-gap jitter, %",>20,,,,28,10,386,46,12,88.082902,42.857143
+"Letter-gap jitter, %",Unknown,,,,1281,26,5727,167,1206,97.083988,94.145199
+"Word-gap jitter, %",≤5,,,,233,19,4779,51,212,98.932831,90.987124
+"Word-gap jitter, %",>5–10,,,,29,7,770,11,24,98.571429,82.758621
+"Word-gap jitter, %",>10–20,,,,35,11,979,48,20,95.097038,57.142857
+"Word-gap jitter, %",>20,,,,16,9,542,26,6,95.202952,37.5
+"Word-gap jitter, %",Unknown,,,,5152,30,33620,353,4974,98.95003,96.545031
+Dah / dit mark duration,≤2.7,,,,89,13,800,38,72,95.25,80.898876
+Dah / dit mark duration,>2.7–3.3,,,,4654,31,34940,325,4489,99.069834,96.454663
+Dah / dit mark duration,>3.3,,,,660,16,4522,67,627,98.518355,95.0
+Dah / dit mark duration,Unknown,,,,62,16,428,59,48,86.214953,77.419355
+"Target audio pitch, Hz",≤500,,,,847,10,5888,28,829,99.524457,97.874852
+"Target audio pitch, Hz",>500–650,,,,1722,12,12607,144,1660,98.857777,96.399535
+"Target audio pitch, Hz",>650–800,,,,1641,30,13115,204,1535,98.444529,93.540524
+"Target audio pitch, Hz",>800–900,,,,1038,10,7196,38,1016,99.471929,97.880539
+"Target audio pitch, Hz",>900,,,,201,2,1620,21,192,98.703704,95.522388
+"Target audio pitch, Hz",Unknown,,,,16,7,264,54,4,79.545455,25.0
+speed,Slow,,,,564,27,5196,152,486,97.074673,86.170213
+speed,Medium,,,,2872,21,19831,200,2781,98.991478,96.831476
+speed,Fast,,,,1973,12,15102,77,1930,99.490134,97.820578
+speed,Very fast,,,,40,5,297,6,35,97.979798,87.5
+speed,Unknown,,,,16,7,264,54,4,79.545455,25.0
+snr,Low,,,,340,15,1878,75,296,96.00639,87.058824
+snr,Medium,,,,2992,28,21239,241,2869,98.865295,95.889037
+snr,High,,,,2115,23,17305,115,2066,99.335452,97.683215
+snr,Unknown,,,,18,7,268,58,5,78.358209,27.777778
+timing,Tight,,,,4902,33,36775,317,4747,99.138001,96.838025
+timing,Moderate,,,,465,16,3210,93,415,97.102804,89.247312
+timing,Loose,,,,55,10,349,15,47,95.702006,85.454545
+timing,Unknown,,,,43,15,356,64,27,82.022472,62.790698
+usage,development,,,,5459,31,40636,474,5232,98.833547,95.841729
+usage,holdout,,,,6,3,54,15,4,72.222222,66.666667
+activity,bulletin,,,,34,2,877,77,12,91.220068,35.294118
+activity,club-calling,,,,2,1,30,4,1,86.666667,50.0
+activity,contest,,,,2442,13,20402,62,2405,99.696108,98.484848
+activity,general-calling,,,,218,10,1811,13,213,99.282165,97.706422
+activity,pota,,,,74,6,562,45,55,91.992883,74.324324
+activity,practice,,,,4,2,22,15,2,31.818182,50.0
+activity,ragchew,,,,511,12,5703,114,453,98.001052,88.649706
+activity,unknown,,,,2180,18,11283,159,2095,98.5908,96.100917
+context,bulletin,,,,34,2,877,77,12,91.220068,35.294118
+context,contest-session,,,,3943,8,27819,137,3878,99.507531,98.351509
+context,conversation,,,,63,9,2227,64,37,97.126179,58.730159
+context,mixed-band-activity,,,,1412,7,9669,192,1301,98.014272,92.13881
+context,practice,,,,4,2,22,15,2,31.818182,50.0
+context,unspecified,,,,9,6,76,4,6,94.736842,66.666667
+style,machine,,,,3,2,74,5,1,93.243243,33.333333
+style,paddle,,,,1,1,11,10,0,9.090909,0.0
+style,straight-key,,,,3,1,11,5,2,54.545455,66.666667
+style,unclassified,,,,5458,32,40594,469,5233,98.844657,95.877611
+alignment,reviewed-character-windows,,,,4141,29,31907,308,4000,99.034695,96.595025
+alignment,reviewed-marks,,,,1280,2,8383,118,1208,98.592389,94.375
+alignment,unresolved,,,,16,7,264,54,4,79.545455,25.0
+alignment,whole-clip-alignment,,,,28,11,136,9,24,93.382353,85.714286
+condition,chirp,,,,1,1,16,0,1,100.0,100.0
+condition,high-speed,,,,161,2,1273,11,153,99.135899,95.031056
+condition,irregular-spacing,,,,1,1,12,4,0,66.666667,0.0
+condition,low-speed,,,,5,1,27,4,4,85.185185,80.0
+condition,off-air,,,,4,3,90,5,2,94.444444,50.0
+condition,qrm,,,,5,3,84,3,4,96.428571,80.0
+condition,qrn-added,,,,1,1,16,0,1,100.0,100.0
+condition,qsb,,,,2,2,76,5,0,93.421053,0.0
+condition,sidetone,,,,1,1,11,10,0,9.090909,0.0
+condition,training-audio,,,,3,1,11,5,2,54.545455,66.666667
+condition,unclassified,,,,5256,31,38978,454,5040,98.83524,95.890411
+condition,variable-mark-level,,,,33,2,355,3,32,99.15493,96.969697
+words,1,,,,2195,23,9080,156,2126,98.281938,96.856492
+words,2,,,,1911,23,13029,88,1852,99.324584,96.912611
+words,3–4,,,,1215,22,13882,113,1158,99.185996,95.308642
+words,5+,,,,144,22,4699,132,100,97.190892,69.444444
+Speed x SNR,,Slow,Low,,69,11,446,23,54,94.843049,78.26087
+Speed x SNR,,Slow,Medium,,347,22,3028,102,294,96.63144,84.726225
+Speed x SNR,,Slow,High,,146,14,1718,23,137,98.661234,93.835616
+Speed x SNR,,Slow,Unknown,,2,2,4,4,1,0.0,50.0
+Speed x SNR,,Medium,Low,,185,12,946,33,169,96.511628,91.351351
+Speed x SNR,,Medium,Medium,,1626,16,10883,87,1582,99.200588,97.293973
+Speed x SNR,,Medium,High,,1061,15,8002,80,1030,99.00025,97.078228
+Speed x SNR,,Medium,Unknown,,0,0,0,0,0,,
+Speed x SNR,,Fast,Low,,84,9,481,19,71,96.049896,84.52381
+Speed x SNR,,Fast,Medium,,995,10,7137,47,973,99.34146,97.788945
+Speed x SNR,,Fast,High,,894,10,7484,11,886,99.85302,99.105145
+Speed x SNR,,Fast,Unknown,,0,0,0,0,0,,
+Speed x SNR,,Very fast,Low,,2,2,5,0,2,100.0,100.0
+Speed x SNR,,Very fast,Medium,,24,4,191,5,20,97.382199,83.333333
+Speed x SNR,,Very fast,High,,14,3,101,1,13,99.009901,92.857143
+Speed x SNR,,Very fast,Unknown,,0,0,0,0,0,,
+Speed x SNR,,Unknown,Low,,0,0,0,0,0,,
+Speed x SNR,,Unknown,Medium,,0,0,0,0,0,,
+Speed x SNR,,Unknown,High,,0,0,0,0,0,,
+Speed x SNR,,Unknown,Unknown,,16,7,264,54,4,79.545455,25.0
+Speed x SNR x element jitter,,Slow,Low,Tight,54,10,358,19,42,94.692737,77.777778
+Speed x SNR x element jitter,,Slow,Low,Moderate,10,5,65,2,8,96.923077,80.0
+Speed x SNR x element jitter,,Slow,Low,Loose,3,3,16,2,2,87.5,66.666667
+Speed x SNR x element jitter,,Slow,Low,Unknown,2,2,7,0,2,100.0,100.0
+Speed x SNR x element jitter,,Slow,Medium,Tight,285,22,2574,72,246,97.202797,86.315789
+Speed x SNR x element jitter,,Slow,Medium,Moderate,52,5,372,21,41,94.354839,78.846154
+Speed x SNR x element jitter,,Slow,Medium,Loose,9,4,79,9,6,88.607595,66.666667
+Speed x SNR x element jitter,,Slow,Medium,Unknown,1,1,3,0,1,100.0,100.0
+Speed x SNR x element jitter,,Slow,High,Tight,133,11,1626,18,126,98.892989,94.736842
+Speed x SNR x element jitter,,Slow,High,Moderate,10,5,68,4,9,94.117647,90.0
+Speed x SNR x element jitter,,Slow,High,Loose,2,2,22,1,1,95.454545,50.0
+Speed x SNR x element jitter,,Slow,High,Unknown,1,1,2,0,1,100.0,100.0
+Speed x SNR x element jitter,,Slow,Unknown,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Slow,Unknown,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Slow,Unknown,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Slow,Unknown,Unknown,2,2,4,4,1,0.0,50.0
+Speed x SNR x element jitter,,Medium,Low,Tight,133,10,695,20,124,97.122302,93.233083
+Speed x SNR x element jitter,,Medium,Low,Moderate,38,7,190,12,32,93.684211,84.210526
+Speed x SNR x element jitter,,Medium,Low,Loose,8,4,38,0,8,100.0,100.0
+Speed x SNR x element jitter,,Medium,Low,Unknown,6,3,23,1,5,95.652174,83.333333
+Speed x SNR x element jitter,,Medium,Medium,Tight,1466,15,9773,62,1434,99.365599,97.81719
+Speed x SNR x element jitter,,Medium,Medium,Moderate,139,8,1004,20,129,98.007968,92.805755
+Speed x SNR x element jitter,,Medium,Medium,Loose,16,2,88,1,15,98.863636,93.75
+Speed x SNR x element jitter,,Medium,Medium,Unknown,5,4,18,4,4,77.777778,80.0
+Speed x SNR x element jitter,,Medium,High,Tight,1027,15,7800,69,999,99.115385,97.273612
+Speed x SNR x element jitter,,Medium,High,Moderate,31,8,188,11,28,94.148936,90.322581
+Speed x SNR x element jitter,,Medium,High,Loose,2,2,10,0,2,100.0,100.0
+Speed x SNR x element jitter,,Medium,High,Unknown,1,1,4,0,1,100.0,100.0
+Speed x SNR x element jitter,,Medium,Unknown,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Medium,Unknown,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Medium,Unknown,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Medium,Unknown,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Fast,Low,Tight,53,8,306,7,48,97.712418,90.566038
+Speed x SNR x element jitter,,Fast,Low,Moderate,27,6,155,11,20,92.903226,74.074074
+Speed x SNR x element jitter,,Fast,Low,Loose,3,3,15,1,2,93.333333,66.666667
+Speed x SNR x element jitter,,Fast,Low,Unknown,1,1,5,0,1,100.0,100.0
+Speed x SNR x element jitter,,Fast,Medium,Tight,880,9,6414,41,864,99.360773,98.181818
+Speed x SNR x element jitter,,Fast,Medium,Moderate,103,9,647,6,97,99.072643,94.174757
+Speed x SNR x element jitter,,Fast,Medium,Loose,9,3,66,0,9,100.0,100.0
+Speed x SNR x element jitter,,Fast,Medium,Unknown,3,3,10,0,3,100.0,100.0
+Speed x SNR x element jitter,,Fast,High,Tight,854,10,7134,7,848,99.901878,99.297424
+Speed x SNR x element jitter,,Fast,High,Moderate,37,4,336,4,35,98.809524,94.594595
+Speed x SNR x element jitter,,Fast,High,Loose,1,1,6,0,1,100.0,100.0
+Speed x SNR x element jitter,,Fast,High,Unknown,2,1,8,0,2,100.0,100.0
+Speed x SNR x element jitter,,Fast,Unknown,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Fast,Unknown,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Fast,Unknown,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Fast,Unknown,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Low,Tight,1,1,3,0,1,100.0,100.0
+Speed x SNR x element jitter,,Very fast,Low,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Low,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Low,Unknown,1,1,2,0,1,100.0,100.0
+Speed x SNR x element jitter,,Very fast,Medium,Tight,7,3,33,2,6,93.939394,85.714286
+Speed x SNR x element jitter,,Very fast,Medium,Moderate,15,1,151,2,13,98.675497,86.666667
+Speed x SNR x element jitter,,Very fast,Medium,Loose,1,1,3,1,0,66.666667,0.0
+Speed x SNR x element jitter,,Very fast,Medium,Unknown,1,1,4,0,1,100.0,100.0
+Speed x SNR x element jitter,,Very fast,High,Tight,9,3,59,0,9,100.0,100.0
+Speed x SNR x element jitter,,Very fast,High,Moderate,3,1,34,0,3,100.0,100.0
+Speed x SNR x element jitter,,Very fast,High,Loose,1,1,6,0,1,100.0,100.0
+Speed x SNR x element jitter,,Very fast,High,Unknown,1,1,2,1,0,50.0,0.0
+Speed x SNR x element jitter,,Very fast,Unknown,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Unknown,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Unknown,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Very fast,Unknown,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Low,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Low,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Low,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Low,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Medium,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Medium,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Medium,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Medium,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,High,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,High,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,High,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,High,Unknown,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Unknown,Tight,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Unknown,Moderate,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Unknown,Loose,0,0,0,0,0,,
+Speed x SNR x element jitter,,Unknown,Unknown,Unknown,16,7,264,54,4,79.545455,25.0
+QRM audit / all,present,,,,22,11,252,42,13,83.333333,59.090909
+QRM audit / all,none detected,,,,106,17,1123,21,93,98.130009,87.735849
+QRM audit / all,uncertain,,,,24,9,327,18,19,94.495413,79.166667
+QRM audit / sample,present,,,,2,2,46,0,2,100.0,100.0
+QRM audit / sample,none detected,,,,85,17,981,14,77,98.572885,90.588235
+QRM audit / sample,uncertain,,,,9,6,192,10,7,94.791667,77.777778
+QRM audit / spectral shortlist,present,,,,13,8,64,26,7,59.375,53.846154
+QRM audit / spectral shortlist,none detected,,,,20,4,93,7,15,92.473118,75.0
+QRM audit / spectral shortlist,uncertain,,,,15,6,135,8,12,94.074074,80.0
+QRM audit / example,present,,,,7,4,142,16,4,88.732394,57.142857
+QRM audit / example,none detected,,,,1,1,49,0,1,100.0,100.0
+QRM audit / example,uncertain,,,,0,0,0,0,0,,
+Catalog QRM tag,tagged,,,,5,3,84,3,4,96.428571,80.0
+Catalog QRM tag,untagged,,,,5460,34,40606,486,5232,98.803133,95.824176
