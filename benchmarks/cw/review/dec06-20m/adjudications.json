@@ -1,0 +1,72 @@
+[
+  {
+    "trial": "6705f94bc970",
+    "cuts": [
+      3886.193
+    ],
+    "text": "MOBILE WHIP CLAMPED TO WINDOW SILL HW",
+    "reason": "The two manual reads corroborate this passage. The preceding group passes through a fade with disputed opening marks.",
+    "characters": [
+      7,
+      38
+    ]
+  },
+  {
+    "trial": "8cb25876afb4",
+    "cuts": [
+      4320.265
+    ],
+    "text": "TEMPS BUT COOLER WX IN FORECAST FER THIS WEEK <BT> THE",
+    "reason": "The brief opening is a trailing fragment from before this trial. Two reads support the complete words from TEMPS onward.",
+    "characters": [
+      6,
+      47
+    ]
+  },
+  {
+    "trial": "f0b19441089c",
+    "cuts": [
+      4009.071
+    ],
+    "text": "THE SNAKE RIVER <BT>",
+    "reason": "The leading runs of individual long marks lack a stable letter and word cadence. The final words have distinct 245?338 ms letter gaps and longer group gaps.",
+    "characters": [
+      14,
+      28
+    ]
+  },
+  {
+    "trial": "cbf00682d1a3",
+    "cuts": [
+      3735.102625
+    ],
+    "text": "K6YK",
+    "reason": "The 360?389 ms character breaks are one spacing population with no longer interval. The two nearby carriers follow different keying."
+  },
+  {
+    "trial": "daff824f2278",
+    "cuts": [
+      292.156125
+    ],
+    "text": "<BT> CQ CQ CQ WD6V WD6V WD6V K",
+    "reason": "Repeated call interiors are about 360?505 ms. The complete calls are separated by about 0.85?1.0 s."
+  },
+  {
+    "trial": "944cd09c9b9b",
+    "cuts": [
+      219.295875
+    ],
+    "text": "CQ CQ CQ WD6V WD6V WD6V K",
+    "reason": "Repeated call interiors are about 360?505 ms. The complete calls are separated by about 0.85?1.0 s."
+  },
+  {
+    "trial": "16c5e3c0bae7",
+    "cuts": [
+      1160.14825,
+      1177.236875,
+      1178.59925
+    ],
+    "text": "PUTER ENGINEER FER THE CONTY HOSPITAL HR IN SANTA CLARA COUNTY <BT>",
+    "reason": "Independent retuned copy verifies ENGINEER FER THE CONTY HOSPITAL and HR IN SANTA CLARA COUNTY. The 0.271 s FER/THE gap is wider than neighboring letter gaps. T/A connects across a short letter gap. AL/HR is a longer inter-word pause. CONTY is literal. PUTER starts mid-word."
+  }
+]

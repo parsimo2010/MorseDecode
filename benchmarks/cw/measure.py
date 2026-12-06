@@ -133,6 +133,12 @@ def load_guides(directory):
         for trial in map(json.loads, stream):
             for cut in trial["clips"]:
                 guides[cut["id"]] = dict(pitch=cut["pitch_hz"], edges=cut["edges"], relative=True)
+    december = directory / "dec06-20m" / "decisions.jsonl.gz"
+    if december.exists():
+        with gzip.open(december, "rt", encoding="utf8") as stream:
+            for cut in map(json.loads, stream):
+                if cut["status"] == "scored":
+                    guides[cut["clip_id"]] = dict(pitch=cut["pitch_hz"], edges=cut["edges"], relative=True)
     return guides
 
 

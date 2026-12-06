@@ -1,6 +1,10 @@
 # CW recording benchmark
 
-Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The field catalog has 5,563 clips. A separate synthetic catalog contains 516 controlled derivatives. Its original 242 clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The field catalog has 7,740 clips. A separate synthetic catalog contains 516 controlled derivatives. The original 242 field clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
+
+## December 6 Gqrx and 20 m HDSDR review
+
+The Gqrx raw rescan added 1,003 previously unscored passages. The new 73-minute Xiegu G7250 recording added 1,174. The expansion covers weak and slow CW, uneven element timing, extended conversations, and 119 clips with verified in-passband QRM. The release includes the independent copies, sample-accurate receiver recipes and decoder results. [Capture coverage, decisions and reproduction](review/dec06-20m/README.md)
 
 ## Targeted recovery and paired stress tests
 
@@ -20,7 +24,7 @@ peak gain. The exported SQLite database includes this metadata in
 full-duration, resampled channel's 8 kHz grid.
 [Per-capture results and reproduction instructions](../../docs/gqrx-recordings.md) · [Full machine copy](gqrx-decodes.json)
 
-The native 40 m IQ capture now contributes 33 clips from nine carriers. Its channel
+The first native 40 m IQ review scored 33 clips from nine carriers. Its channel
 metadata preserves the original 132 MHz filename center, the upconverter
 correction, and the resulting HF center.
 [40 m native IQ results](../../docs/gqrx-recordings.md#40-m-native-iq-capture)

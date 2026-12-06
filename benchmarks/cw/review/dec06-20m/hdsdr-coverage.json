@@ -1,0 +1,69 @@
+{
+  "source": {
+    "center_hz": 14045536,
+    "start_utc": "2026-12-06T17:04:25.136000+00:00",
+    "end_utc": "2026-12-06T18:17:29.861000+00:00",
+    "file": "HDSDR_20261206_170425Z_14046kHz_RF.wav",
+    "sample_rate": 48000,
+    "frames": 210448384,
+    "sha256": "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73",
+    "format": "signed 16-bit PCM I,Q"
+  },
+  "source_seconds": 4384.341333333334,
+  "search_offset_hz": [
+    -24000,
+    24000
+  ],
+  "passes": [
+    {
+      "pack": "p01",
+      "windows": 28,
+      "first_s": 0,
+      "last_tile_s": 432,
+      "peaks": 1147,
+      "review_trials": 180
+    },
+    {
+      "pack": "p02",
+      "windows": 28,
+      "first_s": 448,
+      "last_tile_s": 880,
+      "peaks": 1172,
+      "review_trials": 163
+    },
+    {
+      "pack": "p03",
+      "windows": 28,
+      "first_s": 896,
+      "last_tile_s": 1328,
+      "peaks": 1117,
+      "review_trials": 173
+    },
+    {
+      "pack": "p04",
+      "windows": 191,
+      "first_s": 1344,
+      "last_tile_s": 4384,
+      "peaks": 9048,
+      "review_trials": 1219
+    },
+    {
+      "pack": "r01",
+      "windows": 33,
+      "first_s": 0,
+      "last_tile_s": 1280,
+      "peaks": 1506,
+      "review_trials": 229
+    },
+    {
+      "pack": "r02",
+      "windows": 77,
+      "first_s": 1320,
+      "last_tile_s": 4360,
+      "peaks": 3985,
+      "review_trials": 437
+    }
+  ],
+  "unique_trial_count": 2401,
+  "additional_retuned_trials": 45
+}

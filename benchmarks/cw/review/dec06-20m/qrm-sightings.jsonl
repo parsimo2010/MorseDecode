@@ -1,0 +1,13 @@
+{"id": "c16a04dc17c0", "start_s": 3734.901875, "delta_hz": -87.47, "search_radius_hz": 7, "basis": "Simultaneous distinct keying. The lower station sends K6YK in the reciprocal trial."}
+{"id": "cbf00682d1a3", "start_s": 3735.102625, "delta_hz": 87.48, "search_radius_hz": 7, "basis": "Simultaneous distinct keying. The upper station sends KI6M."}
+{"id": "0abef5970c37", "start_s": 3888.764875, "delta_hz": -272, "search_radius_hz": 37, "basis": "A wandering narrow line continues during target gaps and target marks."}
+{"id": "a9df78878d05", "start_s": 263.291625, "delta_hz": 222, "search_radius_hz": 28, "basis": "The independent drifting ridge enters near the end and overlaps the keyed callsign."}
+{"id": "0ae3636cca09", "start_s": 3706.732375, "delta_hz": -213.77, "search_radius_hz": 8, "basis": "Distinct simultaneous keyed tones. The lower station includes C and 7."}
+{"id": "de1a97c27b78", "start_s": 2227.95625, "delta_hz": 112.7, "search_radius_hz": 8, "basis": "The rival keyed line enters during the first marks and survives in target pauses."}
+{"id": "c4cbd8224353", "start_s": 2012.684, "delta_hz": 95, "search_radius_hz": 9, "basis": "The other keyed line has different mark times and a similar level."}
+{"id": "b40b0a4a1d48", "start_s": 306.667, "delta_hz": 233.9, "search_radius_hz": 26, "basis": "A distinct sweeping line crosses the wide audio passband and overlaps the scored keying."}
+{"id": "048a2d93fa0a", "start_s": 322.34625, "delta_hz": 139.1, "search_radius_hz": 25, "basis": "Drifting ridge during the last second, including during the final target word."}
+{"id": "602246708775", "start_s": 2226.506875, "delta_hz": -109, "search_radius_hz": 9, "basis": "Two narrow bursts around 1.5?2.1 s at a different pitch from K1L."}
+{"id": "8b0293b0a34d", "start_s": 2394.39625, "delta_hz": 86, "search_radius_hz": 12, "basis": "Sustained secondary line with shallow drift remains visible in the target gaps."}
+{"id": "0e2d609237d0", "start_s": 760.417875, "delta_hz": 186.6, "search_radius_hz": 10, "basis": "A faint continuous stable line is visible during target marks and target gaps."}
+{"id": "16c91c66bd90", "start_s": 275.902875, "delta_hz": 48, "search_radius_hz": 7, "basis": "A nearby keyed tone about 48 Hz above the lower target follows a different cadence."}
