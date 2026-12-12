@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .survey import ROOT, digest
 
-PACKS = ("primary", "deep", "transient", "burst", "legacy", "wide", "public", "external")
+PACKS = ("primary", "deep", "transient", "burst", "legacy", "wide", "public", "external", "noise")
 
 
 def read_pack(path):
