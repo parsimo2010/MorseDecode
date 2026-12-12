@@ -1,0 +1,54 @@
+{
+  "catalog": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7",
+  "files": [
+    {
+      "asset": "hdsdr-audio-001.zip",
+      "count": 10513,
+      "sha256": "dd40e6af5f982cf30b4fbe4611838954aef27a989451bad7f84b6a275a061908",
+      "size": 502823152
+    },
+    {
+      "asset": "hdsdr-audio-002.zip",
+      "count": 10696,
+      "sha256": "5a56e43b3eeb81afd724342d0c1e2fe203fcdf5d37999ed987f052358730d55c",
+      "size": 507228507
+    },
+    {
+      "asset": "hdsdr-audio-003.zip",
+      "count": 13155,
+      "sha256": "695b32bb4b6a658129315e51352821f7fb359ae3c7ead5eb52427b0bbca7abe4",
+      "size": 507526079
+    },
+    {
+      "asset": "hdsdr-audio-004.zip",
+      "count": 9593,
+      "sha256": "87cf22ba935add7f13bf1714268a41c8b4c09e9844b8d2eb82fd6a7afac45452",
+      "size": 509743612
+    },
+    {
+      "asset": "hdsdr-audio-005.zip",
+      "count": 9066,
+      "sha256": "35d64da335164c67e6d4be2c264fa395cbe662e11cac1c7352e819c68706c88e",
+      "size": 507057177
+    },
+    {
+      "asset": "hdsdr-audio-006.zip",
+      "count": 9942,
+      "sha256": "b4e1cbe624f146f5a3f9db6697e17430e009cfb5dcf21701187f3ea81b4a621f",
+      "size": 507693885
+    },
+    {
+      "asset": "hdsdr-audio-007.zip",
+      "count": 8579,
+      "sha256": "267dd91c6d35ee2df131edbd12cf105b6ffd06b2755f8d16bc331c36c4914f6b",
+      "size": 511110532
+    },
+    {
+      "asset": "hdsdr-audio-008.zip",
+      "count": 9336,
+      "sha256": "abf20a48cd1a0d128cf6efe671f4908906f88bcdc4dedf2b3c484d5eead9fd15",
+      "size": 502567389
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

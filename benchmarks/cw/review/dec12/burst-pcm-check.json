@@ -1,0 +1,9 @@
+{
+  "pack": "burst",
+  "unique_windows": 95942,
+  "channel_instances": 95942,
+  "frames_with_controls": 30600092576,
+  "ids_sha256": "3e992f86afc3fc87d863e950e2e3155da4226d33345a8e2aba83e80c8f3e85c1",
+  "survey_ids_sha256": "3e992f86afc3fc87d863e950e2e3155da4226d33345a8e2aba83e80c8f3e85c1",
+  "survey_sha256": "0952d7cec2d2ac3160f81e988b03c5de7328848f3fc15ce6d4c6798c728f15c0"
+}
