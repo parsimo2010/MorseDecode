@@ -1,0 +1,939 @@
+{
+  "archive": "2763457f0f1c4e3fefe68125c56f4ae0bf3221e38dc10ddb25a470cfbe5d08f8",
+  "fourth_threshold": 0.95,
+  "results": {
+    "drift": {
+      "28s/-11dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 6,
+        "primary_deep": 37,
+        "primary_deep_transient": 48
+      },
+      "28s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 26,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-11dB": {
+        "all_four": 41,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 6,
+        "primary_deep_transient": 9
+      },
+      "5s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 46,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 35,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 2,
+        "primary_deep": 35,
+        "primary_deep_transient": 42
+      },
+      "5s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "jitter=0.015": {
+        "all_four": 332,
+        "count": 336,
+        "primary": 249,
+        "primary_deep": 306,
+        "primary_deep_transient": 314
+      },
+      "jitter=0.18": {
+        "all_four": 333,
+        "count": 336,
+        "primary": 247,
+        "primary_deep": 300,
+        "primary_deep_transient": 313
+      },
+      "seconds=28": {
+        "all_four": 336,
+        "count": 336,
+        "primary": 270,
+        "primary_deep": 325,
+        "primary_deep_transient": 336
+      },
+      "seconds=5": {
+        "all_four": 329,
+        "count": 336,
+        "primary": 226,
+        "primary_deep": 281,
+        "primary_deep_transient": 291
+      },
+      "snr=-11": {
+        "all_four": 89,
+        "count": 96,
+        "primary": 6,
+        "primary_deep": 43,
+        "primary_deep_transient": 57
+      },
+      "snr=-2": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 93,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=-5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 82,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=-8": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 28,
+        "primary_deep": 83,
+        "primary_deep_transient": 90
+      },
+      "snr=1": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 95,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=12": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 96,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 96,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "total": {
+        "all_four": 665,
+        "count": 672,
+        "primary": 496,
+        "primary_deep": 606,
+        "primary_deep_transient": 627
+      },
+      "wpm=10": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 84,
+        "primary_deep": 101,
+        "primary_deep_transient": 105
+      },
+      "wpm=18": {
+        "all_four": 110,
+        "count": 112,
+        "primary": 88,
+        "primary_deep": 101,
+        "primary_deep_transient": 104
+      },
+      "wpm=30": {
+        "all_four": 111,
+        "count": 112,
+        "primary": 84,
+        "primary_deep": 96,
+        "primary_deep_transient": 102
+      },
+      "wpm=48": {
+        "all_four": 111,
+        "count": 112,
+        "primary": 80,
+        "primary_deep": 102,
+        "primary_deep_transient": 104
+      },
+      "wpm=5": {
+        "all_four": 111,
+        "count": 112,
+        "primary": 86,
+        "primary_deep": 106,
+        "primary_deep_transient": 109
+      },
+      "wpm=65": {
+        "all_four": 110,
+        "count": 112,
+        "primary": 74,
+        "primary_deep": 100,
+        "primary_deep_transient": 103
+      }
+    },
+    "irregular": {
+      "28s/-11dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 14,
+        "primary_deep": 41,
+        "primary_deep_transient": 47
+      },
+      "28s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 47,
+        "primary_deep_transient": 47
+      },
+      "28s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 47,
+        "primary_deep_transient": 47
+      },
+      "28s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 45,
+        "primary_deep": 47,
+        "primary_deep_transient": 48
+      },
+      "28s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 46,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "8s/-11dB": {
+        "all_four": 44,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 25,
+        "primary_deep_transient": 30
+      },
+      "8s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "8s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 45,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "8s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 27,
+        "primary_deep": 46,
+        "primary_deep_transient": 48
+      },
+      "8s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "8s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "8s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 46,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "seconds=28": {
+        "all_four": 336,
+        "count": 336,
+        "primary": 295,
+        "primary_deep": 326,
+        "primary_deep_transient": 333
+      },
+      "seconds=8": {
+        "all_four": 332,
+        "count": 336,
+        "primary": 262,
+        "primary_deep": 311,
+        "primary_deep_transient": 318
+      },
+      "snr=-11": {
+        "all_four": 92,
+        "count": 96,
+        "primary": 15,
+        "primary_deep": 66,
+        "primary_deep_transient": 77
+      },
+      "snr=-2": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 95,
+        "primary_deep": 95,
+        "primary_deep_transient": 95
+      },
+      "snr=-5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 92,
+        "primary_deep": 95,
+        "primary_deep_transient": 95
+      },
+      "snr=-8": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 72,
+        "primary_deep": 93,
+        "primary_deep_transient": 96
+      },
+      "snr=1": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 93,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=12": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 96,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 94,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "style=bug": {
+        "all_four": 168,
+        "count": 168,
+        "primary": 141,
+        "primary_deep": 165,
+        "primary_deep_transient": 166
+      },
+      "style=erratic": {
+        "all_four": 167,
+        "count": 168,
+        "primary": 138,
+        "primary_deep": 158,
+        "primary_deep_transient": 162
+      },
+      "style=hesitation": {
+        "all_four": 167,
+        "count": 168,
+        "primary": 131,
+        "primary_deep": 152,
+        "primary_deep_transient": 159
+      },
+      "style=swing": {
+        "all_four": 166,
+        "count": 168,
+        "primary": 147,
+        "primary_deep": 162,
+        "primary_deep_transient": 164
+      },
+      "total": {
+        "all_four": 668,
+        "count": 672,
+        "primary": 557,
+        "primary_deep": 637,
+        "primary_deep_transient": 651
+      },
+      "wpm=10": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 99,
+        "primary_deep": 107,
+        "primary_deep_transient": 110
+      },
+      "wpm=16": {
+        "all_four": 111,
+        "count": 112,
+        "primary": 90,
+        "primary_deep": 103,
+        "primary_deep_transient": 108
+      },
+      "wpm=27": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 93,
+        "primary_deep": 107,
+        "primary_deep_transient": 109
+      },
+      "wpm=41": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 91,
+        "primary_deep": 108,
+        "primary_deep_transient": 110
+      },
+      "wpm=6": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 96,
+        "primary_deep": 108,
+        "primary_deep_transient": 110
+      },
+      "wpm=60": {
+        "all_four": 109,
+        "count": 112,
+        "primary": 88,
+        "primary_deep": 104,
+        "primary_deep_transient": 104
+      }
+    },
+    "stationary": {
+      "28s/-11dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 6,
+        "primary_deep": 47,
+        "primary_deep_transient": 48
+      },
+      "28s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 32,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "28s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-11dB": {
+        "all_four": 37,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 25,
+        "primary_deep_transient": 27
+      },
+      "5s/-2dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 46,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 36,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/-8dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 4,
+        "primary_deep": 47,
+        "primary_deep_transient": 48
+      },
+      "5s/12dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/1dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 47,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "5s/5dB": {
+        "all_four": 48,
+        "count": 48,
+        "primary": 48,
+        "primary_deep": 48,
+        "primary_deep_transient": 48
+      },
+      "jitter=0.015": {
+        "all_four": 329,
+        "count": 336,
+        "primary": 253,
+        "primary_deep": 319,
+        "primary_deep_transient": 321
+      },
+      "jitter=0.18": {
+        "all_four": 332,
+        "count": 336,
+        "primary": 253,
+        "primary_deep": 328,
+        "primary_deep_transient": 330
+      },
+      "seconds=28": {
+        "all_four": 336,
+        "count": 336,
+        "primary": 277,
+        "primary_deep": 335,
+        "primary_deep_transient": 336
+      },
+      "seconds=5": {
+        "all_four": 325,
+        "count": 336,
+        "primary": 229,
+        "primary_deep": 312,
+        "primary_deep_transient": 315
+      },
+      "snr=-11": {
+        "all_four": 85,
+        "count": 96,
+        "primary": 6,
+        "primary_deep": 72,
+        "primary_deep_transient": 75
+      },
+      "snr=-2": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 93,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=-5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 84,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=-8": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 36,
+        "primary_deep": 95,
+        "primary_deep_transient": 96
+      },
+      "snr=1": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 95,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=12": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 96,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "snr=5": {
+        "all_four": 96,
+        "count": 96,
+        "primary": 96,
+        "primary_deep": 96,
+        "primary_deep_transient": 96
+      },
+      "total": {
+        "all_four": 661,
+        "count": 672,
+        "primary": 506,
+        "primary_deep": 647,
+        "primary_deep_transient": 651
+      },
+      "wpm=10": {
+        "all_four": 112,
+        "count": 112,
+        "primary": 86,
+        "primary_deep": 109,
+        "primary_deep_transient": 109
+      },
+      "wpm=18": {
+        "all_four": 110,
+        "count": 112,
+        "primary": 90,
+        "primary_deep": 108,
+        "primary_deep_transient": 108
+      },
+      "wpm=30": {
+        "all_four": 109,
+        "count": 112,
+        "primary": 86,
+        "primary_deep": 107,
+        "primary_deep_transient": 108
+      },
+      "wpm=48": {
+        "all_four": 110,
+        "count": 112,
+        "primary": 82,
+        "primary_deep": 109,
+        "primary_deep_transient": 109
+      },
+      "wpm=5": {
+        "all_four": 111,
+        "count": 112,
+        "primary": 87,
+        "primary_deep": 108,
+        "primary_deep_transient": 111
+      },
+      "wpm=65": {
+        "all_four": 109,
+        "count": 112,
+        "primary": 75,
+        "primary_deep": 106,
+        "primary_deep_transient": 106
+      }
+    },
+    "unmodified": {
+      "28s/-11dB": {
+        "all_four": 5,
+        "count": 48,
+        "primary": 2,
+        "primary_deep": 3,
+        "primary_deep_transient": 5
+      },
+      "28s/-2dB": {
+        "all_four": 7,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 2,
+        "primary_deep_transient": 4
+      },
+      "28s/-5dB": {
+        "all_four": 1,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 1,
+        "primary_deep_transient": 1
+      },
+      "28s/-8dB": {
+        "all_four": 6,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 4,
+        "primary_deep_transient": 5
+      },
+      "28s/12dB": {
+        "all_four": 3,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 1,
+        "primary_deep_transient": 1
+      },
+      "28s/1dB": {
+        "all_four": 4,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 2,
+        "primary_deep_transient": 3
+      },
+      "28s/5dB": {
+        "all_four": 0,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 0,
+        "primary_deep_transient": 0
+      },
+      "5s/-11dB": {
+        "all_four": 1,
+        "count": 48,
+        "primary": 0,
+        "primary_deep": 0,
+        "primary_deep_transient": 1
+      },
+      "5s/-2dB": {
+        "all_four": 4,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 3,
+        "primary_deep_transient": 4
+      },
+      "5s/-5dB": {
+        "all_four": 1,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 1,
+        "primary_deep_transient": 1
+      },
+      "5s/-8dB": {
+        "all_four": 4,
+        "count": 48,
+        "primary": 2,
+        "primary_deep": 3,
+        "primary_deep_transient": 3
+      },
+      "5s/12dB": {
+        "all_four": 4,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 3,
+        "primary_deep_transient": 3
+      },
+      "5s/1dB": {
+        "all_four": 3,
+        "count": 48,
+        "primary": 1,
+        "primary_deep": 3,
+        "primary_deep_transient": 3
+      },
+      "5s/5dB": {
+        "all_four": 5,
+        "count": 48,
+        "primary": 3,
+        "primary_deep": 5,
+        "primary_deep_transient": 5
+      },
+      "jitter=0.015": {
+        "all_four": 20,
+        "count": 336,
+        "primary": 9,
+        "primary_deep": 14,
+        "primary_deep_transient": 16
+      },
+      "jitter=0.18": {
+        "all_four": 28,
+        "count": 336,
+        "primary": 5,
+        "primary_deep": 17,
+        "primary_deep_transient": 23
+      },
+      "seconds=28": {
+        "all_four": 26,
+        "count": 336,
+        "primary": 5,
+        "primary_deep": 13,
+        "primary_deep_transient": 19
+      },
+      "seconds=5": {
+        "all_four": 22,
+        "count": 336,
+        "primary": 9,
+        "primary_deep": 18,
+        "primary_deep_transient": 20
+      },
+      "snr=-11": {
+        "all_four": 6,
+        "count": 96,
+        "primary": 2,
+        "primary_deep": 3,
+        "primary_deep_transient": 6
+      },
+      "snr=-2": {
+        "all_four": 11,
+        "count": 96,
+        "primary": 2,
+        "primary_deep": 5,
+        "primary_deep_transient": 8
+      },
+      "snr=-5": {
+        "all_four": 2,
+        "count": 96,
+        "primary": 1,
+        "primary_deep": 2,
+        "primary_deep_transient": 2
+      },
+      "snr=-8": {
+        "all_four": 10,
+        "count": 96,
+        "primary": 3,
+        "primary_deep": 7,
+        "primary_deep_transient": 8
+      },
+      "snr=1": {
+        "all_four": 7,
+        "count": 96,
+        "primary": 2,
+        "primary_deep": 5,
+        "primary_deep_transient": 6
+      },
+      "snr=12": {
+        "all_four": 7,
+        "count": 96,
+        "primary": 1,
+        "primary_deep": 4,
+        "primary_deep_transient": 4
+      },
+      "snr=5": {
+        "all_four": 5,
+        "count": 96,
+        "primary": 3,
+        "primary_deep": 5,
+        "primary_deep_transient": 5
+      },
+      "total": {
+        "all_four": 48,
+        "count": 672,
+        "primary": 14,
+        "primary_deep": 31,
+        "primary_deep_transient": 39
+      },
+      "wpm=10": {
+        "all_four": 5,
+        "count": 112,
+        "primary": 1,
+        "primary_deep": 3,
+        "primary_deep_transient": 3
+      },
+      "wpm=18": {
+        "all_four": 10,
+        "count": 112,
+        "primary": 4,
+        "primary_deep": 7,
+        "primary_deep_transient": 8
+      },
+      "wpm=30": {
+        "all_four": 8,
+        "count": 112,
+        "primary": 3,
+        "primary_deep": 6,
+        "primary_deep_transient": 6
+      },
+      "wpm=48": {
+        "all_four": 5,
+        "count": 112,
+        "primary": 0,
+        "primary_deep": 3,
+        "primary_deep_transient": 4
+      },
+      "wpm=5": {
+        "all_four": 11,
+        "count": 112,
+        "primary": 4,
+        "primary_deep": 6,
+        "primary_deep_transient": 10
+      },
+      "wpm=65": {
+        "all_four": 9,
+        "count": 112,
+        "primary": 2,
+        "primary_deep": 6,
+        "primary_deep_transient": 8
+      }
+    }
+  },
+  "threshold_grid": [
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.15,
+    1.2
+  ],
+  "tolerance_hz": 10
+}

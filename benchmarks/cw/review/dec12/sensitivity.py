@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
+from .burst import bursts, incremental
 from .controls import keying
 from .deep import weak_peaks
 from .survey import (
@@ -72,6 +73,7 @@ def experiment(job):
         x, n, dict(channels=[dict(k=round(f * n)) for f in combined], peaks=tracks), dict(channels=[])
     )
     all_passes = combined + [k / n for k, _, _ in extra]
+    short = incremental(bursts(x, 0.65), [round(k * n) for k in all_passes], n, 0.65)
     return [
         dict(
             wpm=int(w),
@@ -85,6 +87,8 @@ def experiment(job):
             located=bool(any(abs(k / n - hz) <= 10 for k in seen)),
             primary=bool(any(abs(f - hz) <= 10 for f in found)),
             all_passes=bool(any(abs(f - hz) <= 10 for f in all_passes)),
+            burst=max((p for k, p in short if abs(k / n - hz) <= 10), default=0),
+            extra_counts=[sum(p >= q / 100 for k, p in short) for q in range(65, 121, 5)],
             detected=bool(any(abs(f - hz) <= 10 for f in combined)),
         )
         for hz, (w, snr, sec, jitter) in zip(offsets, conditions)
@@ -121,7 +125,7 @@ def main():
     args.out.write_bytes(("".join(json.dumps(r) + "\n" for r in rows)).encode())
     for key in ("mode", "snr", "seconds", "wpm", "jitter"):
         totals = Counter(r[key] for r in rows)
-        hits = Counter(r[key] for r in rows if r["detected"])
+        hits = Counter(r[key] for r in rows if r["all_passes"])
         print(key, [(x, hits[x], totals[x]) for x in sorted(totals)])
 
 

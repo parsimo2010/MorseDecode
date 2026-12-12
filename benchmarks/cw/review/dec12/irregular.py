@@ -11,6 +11,7 @@ import numpy as np
 from scipy import ndimage, signal
 
 from ...measure import CODES
+from .burst import bursts, incremental
 from .deep import weak_peaks
 from .survey import (
     AUDIO,
@@ -143,10 +144,13 @@ def trial(job):
         dict(channels=[dict(k=k) for k in deep]),
     )
     additional = [k for k, score, hz in extra]
+    four = primary + deep + additional
+    four = four + [k for k, _ in incremental(bursts(x, 0.95), four, n, 0.95)]
     for row in rows:
         center = row["hz"]
         for mode, centers in zip(
-            ("primary", "both", "all"), (primary, primary + deep, primary + deep + additional)
+            ("primary", "both", "all", "four"),
+            (primary, primary + deep, primary + deep + additional, four),
         ):
             row[mode] = bool(any(abs(k / n - center) <= 10 for k in centers))
         # Include every seeded example in the read test, whether the detector found it or not.

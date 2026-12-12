@@ -1,0 +1,139 @@
+{
+  "registry": "f1f5c2097f0f282962e230c798be424e224b9bc841bb2ea9b70b57dc85b06187",
+  "survey": "862683e5ce8cbd66d60258d3d3c5cc767e2e013ea5a17b04c4408136267cfe12",
+  "counts": {
+    "HDSDR_20261205_231012Z_14056kHz_RF_pcm16_001.raw": {
+      "frames": 2259968,
+      "tiles": 2,
+      "peaks": 669,
+      "channels": 241,
+      "review_samples": 46671048
+    },
+    "HDSDR_20261205_231402Z_14056kHz_RF.wav": {
+      "frames": 1933312,
+      "tiles": 2,
+      "peaks": 695,
+      "channels": 232,
+      "review_samples": 43662596
+    },
+    "HDSDR_20261206_231422Z_14040kHz_RF.wav": {
+      "frames": 208195584,
+      "tiles": 136,
+      "peaks": 23211,
+      "channels": 4212,
+      "review_samples": 1326890496
+    },
+    "HDSDR_20261207_002720Z_7014kHz_RF.wav": {
+      "frames": 1923072,
+      "tiles": 2,
+      "peaks": 319,
+      "channels": 195,
+      "review_samples": 26096384
+    },
+    "HDSDR_20261207_002831Z_7040kHz_RF.wav": {
+      "frames": 286571520,
+      "tiles": 188,
+      "peaks": 36696,
+      "channels": 11322,
+      "review_samples": 3572941440
+    },
+    "HDSDR_20261207_215346Z_14044kHz_RF.wav": {
+      "frames": 350581760,
+      "tiles": 229,
+      "peaks": 44597,
+      "channels": 7907,
+      "review_samples": 2526347516
+    },
+    "HDSDR_20261207_235733Z_7040kHz_RF.wav": {
+      "frames": 87869440,
+      "tiles": 58,
+      "peaks": 9857,
+      "channels": 2958,
+      "review_samples": 935866428
+    },
+    "HDSDR_20261208_003122Z_7045kHz_RF.wav": {
+      "frames": 499908608,
+      "tiles": 326,
+      "peaks": 59155,
+      "channels": 18377,
+      "review_samples": 5873573535
+    },
+    "HDSDR_20261208_032449Z_7045kHz_RF.wav": {
+      "frames": 120174592,
+      "tiles": 79,
+      "peaks": 8351,
+      "channels": 2342,
+      "review_samples": 743592862
+    },
+    "HDSDR_20261209_015825Z_7044kHz_RF.wav": {
+      "frames": 136946688,
+      "tiles": 90,
+      "peaks": 13532,
+      "channels": 4548,
+      "review_samples": 1408649984
+    },
+    "HDSDR_20261209_024616Z_7044kHz_RF.wav": {
+      "frames": 144535552,
+      "tiles": 95,
+      "peaks": 9895,
+      "channels": 3349,
+      "review_samples": 1038678666
+    },
+    "HDSDR_20261210_010759Z_7044kHz_RF.wav": {
+      "frames": 499908608,
+      "tiles": 326,
+      "peaks": 108850,
+      "channels": 29763,
+      "review_samples": 9516286626
+    },
+    "HDSDR_20261210_040135Z_7044kHz_RF.wav": {
+      "frames": 499908608,
+      "tiles": 326,
+      "peaks": 17412,
+      "channels": 6136,
+      "review_samples": 1960595111
+    },
+    "HDSDR_20261210_065511Z_7044kHz_RF.wav": {
+      "frames": 73651200,
+      "tiles": 48,
+      "peaks": 3104,
+      "channels": 840,
+      "review_samples": 267507200
+    },
+    "HDSDR_20261212_155045Z_14041kHz_RF.wav": {
+      "frames": 39682048,
+      "tiles": 26,
+      "peaks": 5899,
+      "channels": 935,
+      "review_samples": 296209480
+    },
+    "HDSDR_20261212_160450Z_14047kHz_RF.wav": {
+      "frames": 190214144,
+      "tiles": 124,
+      "peaks": 27009,
+      "channels": 5874,
+      "review_samples": 1874602564
+    },
+    "HDSDR_20261212_171109Z_14049kHz_RF.wav": {
+      "frames": 283573248,
+      "tiles": 185,
+      "peaks": 46269,
+      "channels": 10778,
+      "review_samples": 3437497600
+    },
+    "HDSDR_20261212_185001Z_14051kHz_RF.wav": {
+      "frames": 185004032,
+      "tiles": 121,
+      "peaks": 35684,
+      "channels": 8514,
+      "review_samples": 2706786445
+    }
+  },
+  "total": {
+    "frames": 3612841984,
+    "tiles": 2363,
+    "peaks": 451204,
+    "channels": 118523,
+    "review_samples": 37602455981
+  }
+}

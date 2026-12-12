@@ -130,7 +130,7 @@ def build(work, name, verify_pcm=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--name", choices=["primary", "deep", "transient"], required=True)
+    parser.add_argument("--name", choices=["primary", "deep", "transient", "burst"], required=True)
     parser.add_argument("--verify-pcm", action="store_true")
     args = parser.parse_args()
     build(args.out, args.name, args.verify_pcm)

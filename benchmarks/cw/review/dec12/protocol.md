@@ -10,11 +10,12 @@ Keep the two December 5 recordings in development. For the two long previously s
 
 ## Detection before interpretation
 
-Search the full −24 to +24 kHz baseband, including the DC region and receiver skirts. Each 32 s tile retains up to 4 s of context on either side without crossing a partition. The 2,363 tiles have disjoint cores. These three passes use no decoder output or text.
+Search the full −24 to +24 kHz baseband, including the DC region and receiver skirts. Each 32 s tile retains up to 4 s of context on either side without crossing a partition. The 2,363 tiles have disjoint cores. These four passes use no decoder output or text.
 
 1. Search 1, 4, and 16 Hz spectral grids with burst and sustained power statistics. Screen the local peaks using on/off contrast at three envelope bandwidths. Keep every peak and its measurements. Render plausible modulation through a 450 Hz receiver.
 2. Use four-second overlapping coherent integrations and the entire window for faint stable lines. Send all extra lines through a 240 Hz receiver, including lines without a Morse duration fit.
 3. Search both phases of the 2 and 16 Hz short-time spectral grids. Combine instantaneous power and tracks with different slopes over time. Admit short or intermittent events with no dit, word-gap or speed criteria. Also include every original first-pass spectral peak previously rejected by the keying screen unless a trial is already centered within about 9 Hz. Use a 184 Hz receiver. These extra trials can contain noise, digital modes and sidebands.
+4. Search a 1 Hz grid with overlapping one-second Tukey windows. Integrate the central and adjacent bins over 3 to 8 s to find short, drifting carriers. Select 0.95 on a development sweep from 0.65 to 1.20 and use a 168 Hz receiver. In the development injections, reducing this threshold to 0.85 would rescue seven additional signals, with 19 additional coincidences in the unmodified recordings.
 
 The complete-window FFT grid uses duration n seconds with padding. The signed tuning offset in Hz is k/n, followed by a zero-phase fifth-order Butterworth magnitude response and a 700 Hz audio oscillator. Each anonymous PCM is signed 16-bit mono at 8 kHz. The original frame corresponding to review frame j is bounds[0] + 6j. Hash the rate, sample width and PCM bytes in the review-cw convention. Keep the map away from both independent readers. Use the packed ID to join the survey and the original readings. The two readers see only mono WAVs, a target of 700 Hz and the review instructions. No regular clock or particular spelling is required for inclusion.
 
@@ -23,3 +24,22 @@ The complete-window FFT grid uses duration n seconds with padding. The signed tu
 Test detection by adding known Morse to copies of training I/Q. Measure nearby candidate centers with and without injection. A hit within 10 Hz measures search coverage. Transcription accuracy requires a separate check. Supplement regular and moderately jittered probes with weighted, hesitant, oscillating and highly erratic keying. Give the readers separate anonymized positive and negative examples. Keep all controls out of the off-air catalog and training.
 
 Freeze both independent passes before matching. Require the identical dot/dash pattern on the intended carrier with agreeing character boundaries and constituent pulse edges. Use physical gap evidence or split around disputed spaces. Review off-frequency interference, very short coincidences, possible digital modulation, clock changes and duplicate sidebands. Publish only corroborated intervals. Keep unresolved observations in the review ledger. A rejected or blank region can still contain CW. Freeze the references before any production decoder measurements. The prior corpus and historical error budgets remain intact.
+
+## How many planted signals reach a review channel?
+
+The same 672 locations were used for steady-frequency keying, drifting keying and unmodified I/Q. A separate 672 were used for irregular sending. All injection carriers are in copies of training captures. SNR refers to power while keyed against a locally estimated 250 Hz noise band, before fading. The detector sees whole-passband data. Count a hit within 10 Hz of the nominal injection center, irrespective of the shape of the keying or whether a reader can copy it. Coincidences with other transmissions are possible. The unmodified positions estimate that effect. These are development checks because burst thresholds were chosen here. The irregular set uses independent timing and noise locations.
+
+| Condition | First pass | Through coherent | Through transient | All four | All four at −11 dB | All four at −8 dB |
+|---|---:|---:|---:|---:|---:|---:|
+| Steady frequency | 506/672 | 647/672 | 651/672 | 661/672 | 85/96 | 96/96 |
+| Frequency drift | 496/672 | 606/672 | 627/672 | 665/672 | 89/96 | 96/96 |
+| Irregular sending | 557/672 | 637/672 | 651/672 | 668/672 | 92/96 | 96/96 |
+| Same locations without the first two injections | 14/672 | 31/672 | 39/672 | 48/672 | 6/96 | 10/96 |
+
+Every missed signal was a short exposure at −11 dB. The irregular group includes bug-style (168/168), highly uneven (167/168), hesitation (167/168) and swinging (166/168) keying. See [counts by condition](detection-results.json) and [individual trials](detection-controls.jsonl.gz). The separate blind reading controls measure the cost of requiring two literal mark witnesses.
+
+## Earlier recordings
+
+The reusable [find-cw skill](../../../../.agents/skills/find-cw/SKILL.md) combines these searches and prepares a separate anonymous directory for [review-cw](../../../../.agents/skills/review-cw/SKILL.md). It rendered exactly the same PCM hashes on three initial source windows containing 437, 232 and 274 candidate channels. The earlier local archive contains [31 audio and RF files](legacy-captures.json) and [two 10 MHz I/Q files](wide-captures.json) spanning 20,689.122 s of source time. Survey both complex-frequency halves in full. Retain only one channel of duplicated stereo after confirming equality at every sample. Preserve the earlier Gqrx upconverter offsets and the nominal uncertainty. Resample using overlapping one-second sections with 100 ms guard on both sides and carry absolute phase across sections. Adjacent 48 kHz working bands have disjoint cores up to 44 kHz wide.
+
+Assign all new readings of a previously used original to its prior CWformer split, including the historical 20 m test. Keep the established comparison manifest and all old clip identities unchanged. Suppress duplicate keyed spans on the same source clock. The one previously unrepresented 14.1226 MHz recording from November 23 uses the training split of that day.

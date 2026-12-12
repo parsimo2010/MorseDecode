@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find CW"
+  short_description: "Find weak and irregular Morse before blind review"
+  default_prompt: "Use $find-cw to scan these recordings and prepare anonymous channels for $review-cw."

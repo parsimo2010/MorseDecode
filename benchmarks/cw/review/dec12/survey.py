@@ -327,7 +327,7 @@ def main():
         if REGISTRY.exists():
             raise FileExistsError(REGISTRY)
         rows = register(args.input)
-        REGISTRY.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf8")
+        REGISTRY.write_bytes((json.dumps(rows, indent=2) + "\n").encode())
     else:
         rows = json.loads(REGISTRY.read_bytes())
         for r in rows:
