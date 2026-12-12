@@ -1,0 +1,5 @@
+benchmarks/cw/review/dec12/*.json text eol=lf
+benchmarks/cw/review/dec12/*.md text eol=lf
+benchmarks/cw/review/dec12/**/*.gz binary
+benchmarks/cw/review/dec12/*.gz binary
+benchmarks/cw/audio/*.wav binary
