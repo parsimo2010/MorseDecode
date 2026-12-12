@@ -1,0 +1,73 @@
+{
+  "catalog": "8427e9b559d2cbebc425164e8be1d67c111ff271c6b9a34349cebed1b53d3401",
+  "choices": "7424673f6f1c22a0129e86c344d2b76a76a9f34302e51f201102ff5d79516c2f",
+  "evidence": "72400f374eb9f9d14b89b5d8962fcc66411d35c73f7b16f71d2faeae88bb9ca4",
+  "pcm": "d34a8a9ca2745298dafb33ec45e1d5b6a0ea357f4646f92c02b95c3e1c2df8d6",
+  "split": {
+    "original_holdout": {
+      "accepted_keys": 67,
+      "channels": 8,
+      "characters": 82,
+      "clips": 16,
+      "frames": 357068
+    },
+    "test": {
+      "accepted_keys": 1781,
+      "channels": 404,
+      "characters": 2186,
+      "clips": 592,
+      "frames": 12062286
+    },
+    "train": {
+      "accepted_keys": 70105,
+      "channels": 7520,
+      "characters": 81064,
+      "clips": 17357,
+      "frames": 291137015
+    },
+    "valid": {
+      "accepted_keys": 5446,
+      "channels": 501,
+      "characters": 6754,
+      "clips": 1367,
+      "frames": 32718858
+    }
+  },
+  "tags": {
+    "original_holdout": {
+      "nearby-carrier": 3,
+      "stronger-neighbour": 3,
+      "unclassified": 13
+    },
+    "test": {
+      "low-snr": 284,
+      "nearby-carrier": 5,
+      "slow": 11,
+      "stronger-neighbour": 1,
+      "unclassified": 269,
+      "uneven-elements": 17,
+      "varying-level": 20
+    },
+    "train": {
+      "competing-peak": 7,
+      "fast": 277,
+      "low-snr": 4530,
+      "nearby-carrier": 784,
+      "slow": 51,
+      "stronger-neighbour": 212,
+      "unclassified": 11468,
+      "uneven-elements": 164,
+      "varying-level": 495
+    },
+    "valid": {
+      "fast": 2,
+      "low-snr": 284,
+      "nearby-carrier": 4,
+      "slow": 1,
+      "stronger-neighbour": 1,
+      "unclassified": 965,
+      "uneven-elements": 11,
+      "varying-level": 105
+    }
+  }
+}

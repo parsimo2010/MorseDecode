@@ -13,6 +13,13 @@
       "path": "review/dec12/accepted/hdsdr-catalog.jsonl.gz",
       "recordings": 29882,
       "sha256": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7"
+    },
+    {
+      "clips": 19332,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/previous-catalog.jsonl.gz",
+      "recordings": 8433,
+      "sha256": "8427e9b559d2cbebc425164e8be1d67c111ff271c6b9a34349cebed1b53d3401"
     }
   ],
   "version": 1

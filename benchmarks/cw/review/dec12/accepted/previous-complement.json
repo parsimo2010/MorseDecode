@@ -1,0 +1,55 @@
+{
+  "flagged": [
+    {
+      "id": "r12-27128a76a0c867f93bec",
+      "overall": 0.317,
+      "strongest": 0.0362
+    },
+    {
+      "id": "r12-aaba4ccd00407d65015f",
+      "overall": 0.1138,
+      "strongest": -0.1073
+    },
+    {
+      "id": "r12-68fca14db05f90a623d6",
+      "overall": 0.0214,
+      "strongest": -0.0411
+    },
+    {
+      "id": "r12-cba2fbce125664aba26d",
+      "overall": 0.335,
+      "strongest": 0.149
+    },
+    {
+      "id": "r12-27f5f630b655f7476fee",
+      "overall": 0.2647,
+      "strongest": 0.1466
+    },
+    {
+      "id": "r12-cff5cbee30a5bfb729ac",
+      "overall": 0.0348,
+      "strongest": -0.0579
+    },
+    {
+      "id": "r12-53c4d86d7fa12133bb3c",
+      "overall": 0.0235,
+      "strongest": -0.1309
+    },
+    {
+      "id": "r12-c314579de7a74c4dd096",
+      "overall": -0.0069,
+      "strongest": -0.1562
+    },
+    {
+      "id": "r12-85f0b1d2a290e0b49b8a",
+      "overall": 0.0895,
+      "strongest": -0.0148
+    },
+    {
+      "id": "r12-51fc44eb692973bde9c3",
+      "overall": 0.0879,
+      "strongest": -0.0457
+    }
+  ],
+  "screen": "78f2468b547d0a182e0d41bee348a4d2565f7dc29133f85c6dcfe6eecd77232c"
+}
