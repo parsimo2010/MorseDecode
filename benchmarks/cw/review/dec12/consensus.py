@@ -360,7 +360,7 @@ def decision(keys, s):
     return "supported"
 
 
-def examine(a, b, duration, path):
+def examine(a, b, duration, path, *, signal=None):
     if a["id"] != b["id"]:
         raise ValueError("Readers did not receive the same waveform")
     matched, reasons, rejected = matching(a, b, duration)
@@ -382,7 +382,7 @@ def examine(a, b, duration, path):
             defer(keys, "isolated")
             continue
         if y is None:
-            y = Evidence(samples(path, a["id"]))
+            y = signal() if signal is not None else Evidence(samples(path, a["id"]))
         interruptions = y.interruptions(keys)
         pos = 0
         for i in interruptions + [len(keys) - 1]:

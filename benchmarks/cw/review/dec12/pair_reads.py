@@ -21,9 +21,9 @@ def read_pack(path):
             yield json.loads(line), line
 
 
-def inputs(source, pack):
+def inputs(source, pack, pair="ab"):
     prefix = "" if pack == "primary" else pack + "-"
-    return [source / ("reader-" + name) / (prefix + "reads.jsonl.gz") for name in "ab"]
+    return [source / ("reader-" + name) / (prefix + "reads.jsonl.gz") for name in pair]
 
 
 def verify(row, duration):
@@ -45,15 +45,21 @@ def verify(row, duration):
 def readers(args):
     name = args.name
     folder = args.out if name == "primary" else args.out / name
-    refs = inputs(args.out, name)
+    pair = getattr(args, "pair", "ab")
+    suffix = "" if pair == "ab" else "-" + pair
+    refs = inputs(args.out, name, pair)
     paths = [Path(x) for x in args.reads] if args.reads else refs
     report = {"survey": name, "passes": [digest(path) for path in paths]}
-    lock = ROOT / (name + "-read-lock.json")
+    if len(set(report["passes"])) != 2:
+        raise ValueError("Matching reader file hashes")
+    if suffix:
+        report["readers"] = pair
+    lock = ROOT / (name + suffix + "-read-lock.json")
     if lock.exists() and json.loads(lock.read_bytes())["passes"] != report["passes"]:
         raise ValueError("Readers differ from prior freeze")
     stats = []
-    archive = folder / "frozen.sqlite3"
-    partial = folder / "frozen.partial"
+    archive = folder / ("frozen" + suffix + ".sqlite3")
+    partial = folder / ("frozen" + suffix + ".partial")
     if archive.exists():
         with closing(sqlite3.connect(archive)) as db:
             recorded = json.loads(db.execute("SELECT data FROM metadata").fetchone()[0])
@@ -131,6 +137,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--name", choices=PACKS, required=True)
+    p.add_argument("--pair", choices=("ab", "cd"), default="ab")
     p.add_argument("--reads", nargs=2, type=Path)
     readers(p.parse_args())
 

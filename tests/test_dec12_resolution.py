@@ -2,7 +2,18 @@
 
 from copy import deepcopy
 
-from benchmarks.cw.review.dec12.resolve import Timeline, crop, fragments, history, stamps
+import numpy as np
+
+from benchmarks.cw.review.dec12.interference import assess
+from benchmarks.cw.review.dec12.resolve import (
+    Timeline,
+    ambiguous_boundaries,
+    crop,
+    fragments,
+    history,
+    split_gaps,
+    stamps,
+)
 
 
 def points():
@@ -10,6 +21,34 @@ def points():
         dict(t0=i + 0.1, t1=i + 0.66, hz=4822.36, pattern=pattern, id="a", index=i)
         for i, pattern in enumerate(["--.-", "-.-.", "-...-", "-..-", ".-.-."])
     ]
+
+
+def test_strong_interference_separate_from_target():
+    t = np.arange(16000) / 8000
+    target = np.sin(2 * np.pi * 700 * t)
+    near = np.sin(2 * np.pi * 590 * t)
+    clean = assess(target, 700, 450)
+    mixed = assess(target + 2 * near, 700, 450)
+    assert clean["status"] == "below-threshold"
+    assert mixed["status"] == "peak" and abs(mixed["offset_hz"] + 110) < 1.5
+    assert 4.4 < mixed["db_relative"] < 7.5
+    assert assess(target[:400], 700, 450)["status"] == "short"
+
+
+def test_literal_copy_abstains_at_unknown_spacing():
+    def sender(gaps):
+        start = 0.3
+        keys = []
+        for gap in [*gaps, 0]:
+            keys.append(dict(marks=[[start, start + 0.05]], unit=0.05, space=gap >= 5, gap="joint"))
+            start += 0.05 * (1 + gap)
+        return keys
+
+    gaps = dict(ambiguous_boundaries(sender([3, 7, 3, 5, 3])))
+    assert list(gaps) == [3]
+    assert list(split_gaps(list(range(6)), gaps)) == [[0, 1, 2, 3], [4, 5]]
+    assert not dict(ambiguous_boundaries(sender([3, 5.1, 3, 5, 3])))
+    assert not dict(ambiguous_boundaries(sender([3, 7, 3, 7, 3])))
 
 
 def test_only_same_keys_and_origin_are_duplicates():

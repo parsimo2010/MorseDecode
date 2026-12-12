@@ -65,15 +65,21 @@ def history(path):
     return table
 
 
-def index_groups(db, work, pack, stats):
+def index_groups(db, work, pack, stats, supplementary=False):
     """Join the blind decisions to physical locations after the reader locks exist."""
     directory = folder(work, pack)
     lock = ROOT / (pack + "-read-lock.json")
-    decisions = directory / "decisions.jsonl.gz"
-    report = load_json(directory / "decisions.json")
+    stem = "supplement" if supplementary else "decisions"
+    decisions = directory / (stem + ".jsonl.gz")
+    report = load_json(directory / (stem + ".json"))
     if report["reader_lock"] != digest(lock) or report["ledger_sha256"] != digest(decisions):
         raise ValueError("Unsealed observations or decisions")
     stats[pack] = dict(reader_lock=digest(lock), ledger=report["ledger_sha256"])
+    if supplementary:
+        additional = digest(ROOT / (pack + "-cd-read-lock.json"))
+        if report["extra_lock"] != additional:
+            raise ValueError("Changed additional readings")
+        stats[pack]["extra_lock"] = additional
     count = Counter()
     with closing(open_db(directory / "index.sqlite3")) as mapping:
         mapping.row_factory = sqlite3.Row
@@ -90,10 +96,14 @@ def index_groups(db, work, pack, stats):
                 c.setdefault("stream", 0)
                 c.setdefault("center", 0)
                 c["pack"] = pack
+                if supplementary:
+                    c["supplement"] = True
                 c["tuning"] = c["center"] + c["k"] / c["n"]
                 for i, group in enumerate(row["agreed"]):
                     keys = group["keys"]
                     key = f"{pack}/{row['id']}/{i}/{c['stream']}/{c['first']}/{c['center']}/{c['k']}"
+                    if supplementary:
+                        key = key + "/supplement/" + group["readers"]
                     datum = dict(ref=key, channel=c, group=group)
                     t0 = c["first"] / RATE + start(keys[0])
                     t1 = c["first"] / RATE + end(keys[-1])
@@ -264,6 +274,45 @@ def crop(keys, indices, frames):
     return max(0, round((a - before) * AUDIO)), min(frames, round((b + after) * AUDIO))
 
 
+def ambiguous_boundaries(keys):
+    """Abstain when even jointly classified gaps sit between a sender's two modes.
+
+    Treat a repeated sender-specific rhythm as evidence. Do not insert or remove
+    a space based on word patterns, spelling or the source identity.
+    """
+    values = [(start(b) - end(a)) / (0.5 * (a["unit"] + b["unit"])) for a, b in zip(keys, keys[1:])]
+    for i, gap in enumerate(values):
+        if not 3.6 <= gap <= 7.0:
+            continue
+        support = [[], []]
+        for j in range(max(i - 10, 0), min(i + 11, len(values))):
+            if i == j or keys[j]["gap"] != "joint" or abs(start(keys[j]) - start(keys[i])) > 10:
+                continue
+            if 1.5 <= values[j] <= 17:
+                support[int(keys[j]["space"])].append(values[j])
+        category = int(keys[i]["space"])
+        if any(abs(v - gap) < 0.39 for v in support[category]):
+            continue
+        letter = statistics.median(support[0]) if len(support[0]) >= 2 else 3.0
+        word = statistics.median(support[1]) if len(support[1]) >= 1 else max(7.0, 2 * letter)
+        if letter < 2 or word / letter < 1.55:
+            continue
+        pos = (gap - letter) / (word - letter)
+        if 0.39 <= pos <= 0.61 and letter * 1.24 < gap < word * 0.86:
+            yield i, [round(x, 3) for x in (gap, letter, word)]
+
+
+def split_gaps(indices, ambiguous):
+    part = []
+    for i in indices:
+        part.append(i)
+        if i in ambiguous:
+            yield part
+            part = []
+    if part:
+        yield part
+
+
 def review_group(trial, timeline, out, journal, totals):
     c, g, ident = trial["channel"], trial["group"], trial["ref"]
     points = stamps(trial)
@@ -271,7 +320,8 @@ def review_group(trial, timeline, out, journal, totals):
     excluded = timeline.exclusions(points)
     items = []
     indices = [i for i in range(len(keys)) if i not in excluded]
-    for chunk in fragments(keys, indices):
+    gaps = dict(ambiguous_boundaries(keys))
+    for chunk in (s for p in split_gaps(indices, gaps) for s in fragments(keys, p)):
         block = [keys[i] for i in chunk]
         pulse_count = sum(len(k["pattern"]) for k in block)
         if len(block) < 2 or pulse_count < 4:
@@ -294,6 +344,12 @@ def review_group(trial, timeline, out, journal, totals):
             text=text(block),
             stats=g["stats"],
         )
+        if "readers" in g:
+            item.update(
+                readers=g["readers"],
+                proposal=g["proposal"],
+                witnesses=[g["witnesses"][j] for j in chunk],
+            )
         write_line(out, item)
         items.append([clip, chunk[0], chunk[-1]])
         for i in chunk:
@@ -304,16 +360,45 @@ def review_group(trial, timeline, out, journal, totals):
         totals["characters"] += len(item["text"])
     totals["reviewed_keys"] += len(keys)
     totals.update(r[0] for r in excluded.values())
-    write_line(journal, dict(ref=ident, rating=quality(trial), selected=items, omitted=excluded))
+    write_line(
+        journal,
+        dict(ref=ident, rating=quality(trial), selected=items, omitted=excluded, uncertain_gaps=gaps),
+    )
 
 
-def select(db, work, out, previous):
+def index_prior(db, folders):
+    """Track exact earlier key extents even when the new reads share an anonymous WAV."""
+    db.execute("DROP TABLE IF EXISTS earlier")
+    db.execute("CREATE TABLE earlier(source text,payload blob)")
+    hashes = []
+    for directory in folders:
+        summary = load_json(directory / "summary.json")
+        ledger = directory / "choices.jsonl.gz"
+        if digest(ledger) != summary["choices"]:
+            raise ValueError("Changed prior selection ledger")
+        hashes.append(summary["choices"])
+        for row in read_line(ledger):
+            trial = dict(ref=row["id"], channel=row["channel"], group=row)
+            db.execute(
+                "INSERT INTO earlier VALUES (?,?)",
+                (row["channel"]["source"], zlib.compress(json.dumps(stamps(trial)).encode(), 1)),
+            )
+    db.execute("CREATE INDEX earlier_sources ON earlier(source)")
+    db.commit()
+    return hashes
+
+
+def select(db, work, out, previous, prior=False):
     counts = defaultdict(Counter)
     with compressed(out / "choices.jsonl.gz") as dst, compressed(out / "overlaps.jsonl.gz") as record:
         for (source,) in db.execute("SELECT DISTINCT source FROM witnesses ORDER BY source"):
             # Process one source at a time. Sort by physical confidence and duration
             # globally so the center of a window can win over a cropped edge.
             timeline = Timeline(previous.get(source, ()))
+            if prior:
+                for (data,) in db.execute("SELECT payload FROM earlier WHERE source=?", (source,)):
+                    for item in json.loads(zlib.decompress(data)):
+                        timeline.insert(item)
             ratings = []
             for rowid, payload in db.execute(
                 "SELECT rowid,payload FROM witnesses WHERE source=?", (source,)
@@ -339,7 +424,11 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--packs", nargs="+", required=True, choices=PACKS)
     p.add_argument("--previous", type=Path, required=True)
+    p.add_argument("--supplement", action="store_true")
+    p.add_argument("--exclude", nargs="+", type=Path, default=[])
     args = p.parse_args()
+    if args.supplement and not args.exclude:
+        p.error("Include all overlapping prior selection ledgers with --exclude")
     args.out.mkdir(exist_ok=True, parents=True)
     reports = {}
     with closing(sqlite3.connect(args.out / "witnesses.sqlite3")) as db:
@@ -347,12 +436,14 @@ def main():
         db.execute("DROP TABLE IF EXISTS witnesses")
         db.execute("CREATE TABLE witnesses(source text, t0 real, t1 real, payload blob)")
         for pack in args.packs:
-            index_groups(db, args.work, pack, reports)
+            index_groups(db, args.work, pack, reports, args.supplement)
         db.execute("CREATE INDEX origin ON witnesses(source)")
         db.commit()
-        stats = select(db, args.work, args.out, history(args.previous))
+        prior = index_prior(db, args.exclude)
+        stats = select(db, args.work, args.out, history(args.previous), prior)
     report = dict(
         catalog=digest(args.previous),
+        exclusions=prior,
         observations=reports,
         decisions=stats,
         choices=digest(args.out / "choices.jsonl.gz"),

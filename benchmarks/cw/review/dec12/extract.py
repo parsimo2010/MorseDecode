@@ -15,6 +15,7 @@ import numpy as np
 from ... import benchmark, measure
 from .consensus import text
 from .coverage import compressed, read_line, write_line
+from .interference import assess
 from .resolve import folder, load_json, registry
 from .survey import AUDIO, RATE, digest, save_wave
 
@@ -62,6 +63,8 @@ def descriptor(src, c, path):
     if src.get("center_hz") and src.get("mode") != "audio":
         rf = (src["center_hz"] + tun) / 1000
     key = ":".join(str(c[k]) for k in ("source", "first", "stop", "stream", "id", "center", "k"))
+    if c.get("supplement"):
+        key += ":supplement"
     name = "d12-" + hashlib.sha256(key.encode()).hexdigest()[:20]
     channel = dict(
         capture_file=src["file"],
@@ -92,6 +95,8 @@ def descriptor(src, c, path):
     if src.get("original_sha256"):
         channel["original_sha256"] = src["original_sha256"]
         channel["event"] = src["event"]
+    if c.get("supplement"):
+        channel["supplement"] = True
     if src.get("frequency_uncertainty_hz"):
         channel["frequency_uncertainty_hz"] = src["frequency_uncertainty_hz"]
     recording = dict(
@@ -163,6 +168,11 @@ def annotate(job):
                 tags.append(label)
         if abs(m["tone_hz"] - g["pitch"]) > 12:
             tags.append("competing-peak")
+        neighbour = assess(np.frombuffer(raw, "<i2"), g["pitch"], c["width"])
+        if neighbour["status"] == "peak":
+            tags.append("nearby-carrier")
+            if neighbour["db_relative"] >= 0:
+                tags.append("stronger-neighbour")
         clip = dict(
             id=row["id"],
             start_frame=a,
@@ -196,9 +206,15 @@ def annotate(job):
                 indices_ab=[[k["a"], k["b"]] for k in row["keys"]],
                 gaps=[k["gap"] for k in row["keys"]][:-1],
                 waveform=c["id"],
+                neighbour=neighbour,
                 assessment=row["stats"],
             )
         )
+        if "readers" in row:
+            notes[-1].update(
+                readers=row["readers"], proposal=row["proposal"], witnesses=row["witnesses"]
+            )
+            notes[-1]["indices_pair"] = notes[-1].pop("indices_ab")
     benchmark.validate(dict(version=1, recordings=[r]))
     return r, notes
 

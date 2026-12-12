@@ -1,0 +1,9 @@
+{
+  "pack": "noise",
+  "unique_windows": 2996,
+  "channel_instances": 2996,
+  "frames_with_controls": 940685568,
+  "ids_sha256": "1872a9e6d35594e34997d5af5af79a735f21b41a69d1c2c7bc8e666761085fca",
+  "survey_ids_sha256": "1872a9e6d35594e34997d5af5af79a735f21b41a69d1c2c7bc8e666761085fca",
+  "survey_sha256": "b9b8c39262b86036c0d3783012ac02cf2515ede31d8ca4b92ef1f2c2387b97d0"
+}
