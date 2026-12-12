@@ -43,3 +43,16 @@ Every missed signal was a short exposure at −11 dB. The irregular group includ
 The reusable [find-cw skill](../../../../.agents/skills/find-cw/SKILL.md) combines these searches and prepares a separate anonymous directory for [review-cw](../../../../.agents/skills/review-cw/SKILL.md). It rendered exactly the same PCM hashes on three initial source windows containing 437, 232 and 274 candidate channels. The earlier local archive contains [31 audio and RF files](legacy-captures.json) and [two 10 MHz I/Q files](wide-captures.json) spanning 20,689.122 s of source time. Survey both complex-frequency halves in full. Retain only one channel of duplicated stereo after confirming equality at every sample. Preserve the earlier Gqrx upconverter offsets and the nominal uncertainty. Resample using overlapping one-second sections with 100 ms guard on both sides and carry absolute phase across sections. Adjacent 48 kHz working bands have disjoint cores up to 44 kHz wide.
 
 Assign all new readings of a previously used original to its prior CWformer split, including the historical 20 m test. Keep the established comparison manifest and all old clip identities unchanged. Suppress duplicate keyed spans on the same source clock. The one previously unrepresented 14.1226 MHz recording from November 23 uses the training split of that day.
+
+The three [public source recordings](../../public-audio.md) were recovered from the documented downloads. All downloads, the four prepared WAVs and six earlier PCM excerpts matched the published hashes. Rescan the three independent prepared recordings as a separate [original holdout](public-captures.json), leaving the generated static variant out of the survey. The 30 tiles produced 5,794 distinct review WAVs. [Full public-source survey](public-survey.jsonl.gz) · [Coverage and hashes](public-coverage.json)
+
+## HDSDR coverage
+
+| Stage | New channel windows | Coverage and checksums | All spectral proposals and tuning records |
+|---|---:|---|---|
+| Modulation | 134,862 | [Counts](primary-coverage.json) | [Survey](primary-survey.jsonl.gz) |
+| Coherent integration | 206,563 | [Counts](deep-coverage.json) | [Survey](deep-survey.jsonl.gz) |
+| Intermittent signals | 118,523 | [Counts](transient-coverage.json) | [Survey](transient-survey.jsonl.gz) |
+| Drifting bursts | 95,942 | [Counts](burst-coverage.json) | [Survey](burst-survey.jsonl.gz) |
+
+All four passes independently covered 3,612,841,984 native complex frames in 2,363 disjoint time cores. The 555,890 channel windows span 6,145.13 h of audio summed over frequency and context. This includes simultaneous carriers, alternate views, empty channels, non-Morse transmissions, interference and aliases. Control trials are additional. Each ledger contains one JSON object per line, compressed with gzip. Use the recording SHA-256 and core bounds as a tile key. The measured pitch minus 700 Hz corrects the nominal k/n offset. A final fraction of a review sample is rounded down.

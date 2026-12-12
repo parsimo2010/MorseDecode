@@ -1,0 +1,45 @@
+{
+  "total": {
+    "tiles": 30,
+    "time_frequency_cells": 176870808000,
+    "primary": 1686,
+    "channels": 5794,
+    "deep": 522,
+    "transient": 3293,
+    "burst": 293
+  },
+  "files": {
+    "freesound-347147-paddle.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 3144072000,
+      "primary": 66,
+      "channels": 179,
+      "deep": 28,
+      "transient": 73,
+      "burst": 12
+    },
+    "freesound-165450-offair.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 33500160000,
+      "primary": 267,
+      "channels": 1151,
+      "deep": 161,
+      "transient": 631,
+      "burst": 92
+    },
+    "dod-23735-audio.wav": {
+      "tiles": 23,
+      "time_frequency_cells": 140226576000,
+      "primary": 1353,
+      "channels": 4464,
+      "deep": 333,
+      "transient": 2589,
+      "burst": 189
+    }
+  },
+  "unique_wavs": 5794,
+  "verified_pcm": true,
+  "survey_sha256": "e350446fe8e830235ef0a29fe5d11251610a1b5e9112c34f1d685648cdea61f5",
+  "source_lock": "551d185103a82f755d91b0b2b65d3f759f0330677df3847b32b02fdfe4c8fa44",
+  "sorted_ids_sha256": "107b0028dfe29a9cad1d7f17224a8b51fe05c1e36ed404c7e4109dd32a1969f7"
+}

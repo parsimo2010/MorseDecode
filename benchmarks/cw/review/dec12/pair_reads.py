@@ -12,6 +12,8 @@ from pathlib import Path
 
 from .survey import ROOT, digest
 
+PACKS = ("primary", "deep", "transient", "burst", "legacy", "wide", "public", "external")
+
 
 def read_pack(path):
     with gzip.open(path, "rb") as f:
@@ -128,7 +130,7 @@ def lookup(db, ident):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--name", choices=["primary", "deep", "transient", "burst"], required=True)
+    p.add_argument("--name", choices=PACKS, required=True)
     p.add_argument("--reads", nargs=2, type=Path)
     readers(p.parse_args())
 

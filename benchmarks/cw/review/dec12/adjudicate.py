@@ -12,10 +12,9 @@ from pathlib import Path
 
 from .consensus import end, examine, start
 from .coverage import compressed, write_line
-from .pair_reads import lookup
+from .pair_reads import PACKS, lookup
 from .survey import ROOT, digest
 
-PACKS = ("primary", "deep", "transient", "burst")
 OBSERVATIONS = None
 BLIND = None
 

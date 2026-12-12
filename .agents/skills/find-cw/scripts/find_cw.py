@@ -10,6 +10,7 @@ import time
 import wave
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -232,7 +233,8 @@ def channelized(path, src, folder, ch, center, begin, end):
         return raw_samples(path, src, begin, end, ch)
     # Use Fourier resampling per second with overlap, covering only the original bandwidth.
     # This avoids interpolation mirror peaks from a lower-rate audio file.
-    width = RATE * 4 // 5 if rate % 10 == 0 else RATE
+    # 11025 Hz has an integer number of samples per 200 ms but not per 100 ms.
+    width = RATE * 4 // 5 if rate % 10 == 0 else RATE * 3 // 5 if rate % 5 == 0 else RATE
     margin = (RATE - width) // 2
     output = np.zeros(end - begin, dtype="F")
     for pos in range(begin // width * width, end, width):
@@ -531,7 +533,7 @@ def main():
         raise ValueError("Separate or deduplicate identical sources before processing")
     n = total = 0
     start = time.perf_counter()
-    with ProcessPoolExecutor(args.workers) as workers:
+    with ProcessPoolExecutor(args.workers) if args.workers > 1 else nullcontext() as workers:
         for row in data:
             check_registry(row)
             path = folder / row["file"]
@@ -540,7 +542,8 @@ def main():
             tasks = list(jobs(folder, root, row, args.threshold))
             print(row["file"], len(tasks), "tiles", flush=True)
             prepare(path, row, root)
-            for i, (key, channels) in enumerate(workers.map(survey, tasks)):
+            rows = workers.map(survey, tasks) if workers is not None else map(survey, tasks)
+            for i, (key, channels) in enumerate(rows):
                 total += channels
                 n += 1
                 if i % 10 == 0 or i + 1 == len(tasks):

@@ -14,6 +14,7 @@ FINDER = Path(__file__).resolve().parents[1] / ".agents/skills/find-cw/scripts"
 sys.path.insert(0, str(FINDER))
 import cw_search as dsp
 import find_cw as finder
+from locate import locate
 
 
 def test_unknown_raw_needs_format(tmp_path):
@@ -82,6 +83,11 @@ def test_irregular_weak_audio_and_blind_packing(tmp_path, mode, rate, hz):
         data = json.loads(f.readline())
     near = [c for c in data["channels"] if abs(c["k"] / data["n"] - hz) < 8]
     assert len(near) >= 1 and all(c["pitch"] == 700 for c in near)
+    (hit,) = locate(out, near[0]["id"], 8000, 700.5)
+    assert hit["native_frame"] == rate and hit["in_core"]
+    assert hit["estimated_offset_hz"] == pytest.approx(near[0]["k"] / data["n"] + 0.5)
+    with pytest.raises(ValueError, match="outside"):
+        locate(out, near[0]["id"], -1)
     assert (out / "blind/ready").exists()
     for path in (out / "blind/audio").iterdir():
         raw = path.read_bytes()
