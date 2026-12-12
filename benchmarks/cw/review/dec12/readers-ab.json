@@ -1,0 +1,26 @@
+{
+  "asset": "review-cw-readers-ab.zip",
+  "members": {
+    "reader-a/reader-source.zip": "51125b8bd6cf7309d617716c0b1d4318cccd0851ec9d147575737674bf89569e",
+    "reader-b/README.md": "6673209dd2a1d271ff8673a3067d520a6313821be56f38ba4750200703aa3604",
+    "reader-b/method/align.py": "1e937b086bcb3aca0aee6c1549ae785f977fa9ff00a29beb51a253ef1b9092ac",
+    "reader-b/method/assess.py": "0586621bf24beef5d1ec491540ef16391b5489fa6c824f8895678b96d714ed4e",
+    "reader-b/method/batch.py": "587c12c846eabaf7af638c4bc99a7a1b30f62b3777fcf58dbbdd60a1ed843dcb",
+    "reader-b/method/build.py": "cb1b496988555bef0ea1805d800d07eb55ae6e52d74e6aeea96dd9ad33aa7fab",
+    "reader-b/method/carrier.py": "86ded477a5e6034d82111f815041a83149db7d326ef75271d7b9eb63342212f1",
+    "reader-b/method/elastic.py": "4fb5835f68481cf9ddbca957f8ff6de742f0c9097917bcedf75a2f697b427fe8",
+    "reader-b/method/evidence.py": "e43bbe93bf690c01b425009869d42bc4ea8d4c431d9bc6001fc42c646eedfc02",
+    "reader-b/method/faint.py": "5198e758f44d888bf45824f4a3b4e65e0a813fab27e865825061ac6f5ddebe04",
+    "reader-b/method/fast.py": "4e41bccb431625cc9b5890592b2d1783928ba3a1e97908c82620e7fd031fa140",
+    "reader-b/method/front.py": "b906d62656b1b5492a4ae27be1b938061157a7a441f13d530583096c1b41bb56",
+    "reader-b/method/localize.py": "8dfab9315e3194a6a468fc331b5b4f632240a966daa7e50a380937d023aa1111",
+    "reader-b/method/native.py": "1f3efc5f5a24378e19afa23815e3283fb2856ab4b7ccb9c7ced3a8b7a562ac0e",
+    "reader-b/method/pulses.cpp": "6166fe78117436f1a363453f33456b67664b6ea7028e16b095b285e4257ecd8c",
+    "reader-b/method/reader.py": "aa38e7b73572c914c1ff680d2d495590232dca8d195c1cb45af400ed5fae3b8f",
+    "reader-b/method/run_pack.py": "f65e57e27028f7eaac512c8654fbf4fd36fd2796a68206fe84140f15f85baae1",
+    "reader-b/method/validate.py": "09a1d3fc80907b0fadd7712e10ce8e13de166d1b25cf200779d46b379e5327b0",
+    "reader-b/method/zones.py": "bc85eb783e8d16cfda4f6d444fedf425b4e416838e19779ed717ce32b460ac8f"
+  },
+  "sha256": "80245b27a4090d0df52375cb30bdf9ef0700dc6f8769c1642139b0a7084b8f3c",
+  "size": 99910
+}

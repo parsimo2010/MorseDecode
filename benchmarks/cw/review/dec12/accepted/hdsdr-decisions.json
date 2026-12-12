@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "d9da6184f463e8d444353fd68a2c4daeca4bc212a18c7fb92f6e0a4f92672c17",
+        "overlaps.jsonl.gz": "f608e48275bed7e23a1bd20034425ae94a4ffc35b420c9efd2981734a5cc603c",
+        "screen.json": "f3b70f1b9d8745289f9cea8fc6e2b1d46adac8c709f407d1963bd90a8f9e40ce",
+        "screen.jsonl.gz": "fdc679cee9892d765bbb32f25a1391b602898b4dbc5fc0df7a163e1eaa04f78e",
+        "summary.json": "1c18f745571ef33bfdb35c6153ce41153856931af33cc1c3391b7d88fadbbf56"
+      },
+      "sha256": "afd268ebb6e8c3d88c33a69924a1b059f782225821c7c31f75adb9d177dd62ff",
+      "size": 39812260
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

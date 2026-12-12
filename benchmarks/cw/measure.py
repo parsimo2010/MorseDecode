@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from difflib import SequenceMatcher
 import gzip
+import hashlib
 import json
 import re
 import tarfile
@@ -68,7 +69,7 @@ def patterns(text):
     return marks, word_starts
 
 
-def load_guides(directory):
+def load_guides(directory, requested=None):
     """Return pitch hints and character bounds (seconds, relative to the scored WAV)."""
     guides = defaultdict(dict)
     nov = directory / "nov29/aligned-first-copies.jsonl.gz"
@@ -153,6 +154,24 @@ def load_guides(directory):
             for cut in map(json.loads, stream):
                 if cut["status"] == "scored":
                     guides[cut["clip_id"]] = dict(pitch=cut["pitch_hz"], edges=cut["edges"], relative=True)
+    if requested:
+        expected = {k: v for k, v in requested.items() if k.startswith("r12-")}
+        for path in sorted((directory / "dec12/accepted").glob("*-evidence.jsonl.gz")):
+            if not expected:
+                break
+            lock = path.with_name(path.name.removesuffix("-evidence.jsonl.gz") + "-lock.json")
+            if hashlib.sha256(path.read_bytes()).hexdigest() != json.loads(lock.read_bytes())["evidence"]:
+                raise ValueError("Changed review evidence " + path.name)
+            with gzip.open(path, "rb") as stream:
+                for row in map(json.loads, stream):
+                    key = row["id"]
+                    if key not in expected:
+                        continue
+                    if expected.pop(key) != row["pcm_sha256"]:
+                        raise ValueError("Timing evidence belongs to another waveform " + key)
+                    guides[key] = row["guide"]
+        if expected:
+            raise ValueError(f"Missing reviewed marks for {len(expected)} clips")
     return guides
 
 
@@ -382,9 +401,18 @@ def synthetic_guide(recording, clip):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=benchmark.CATALOG)
+    parser.add_argument("--check", action="store_true", help="Verify without rewriting")
+    parser.add_argument("--output", type=Path, help="Separate measured single-file catalog")
     args = parser.parse_args()
+    if args.output and args.check:
+        parser.error("Choose either --check or --output")
+    if ("parts" in json.loads(args.catalog.read_bytes()) and not args.check
+            and (not args.output or args.output.resolve() == args.catalog.resolve())):
+        parser.error("Use --check or --output FILE to preserve the multipart catalog and checksums")
     data = benchmark.corpus(args.catalog)
-    guides = (load_guides(benchmark.HERE / "review")
+    requested = {c["id"]: c["pcm_sha256"] for r in data["recordings"] for c in r["clips"]
+                 if c["id"].startswith("r12-")}
+    guides = (load_guides(benchmark.HERE / "review", requested)
               if any(not r.get("synthetic") for r in data["recordings"]) else {})
     for recording in data["recordings"]:
         # Pitches documented in public-audio.md for the three prepared CC0 sources.
@@ -398,7 +426,8 @@ def main():
             guide = guides.get(clip["id"], {})
             if recording.get("synthetic"):
                 guide = synthetic_guide(recording, clip)
-            alignment = clip.get("measurements", {}).get("alignment")
+            previous = clip.get("measurements", {})
+            alignment = previous.get("alignment")
             clip["measurements"] = measure(
                 np.frombuffer(raw, "<i2"),
                 recording["sample_rate"],
@@ -409,11 +438,17 @@ def main():
             )
             if recording.get("synthetic") and alignment:
                 clip["measurements"]["alignment"] = alignment
+            if args.check and clip["measurements"] != previous:
+                raise ValueError("Changed clip measurements for " + clip["id"])
     benchmark.validate(data)
-    with TemporaryDirectory(dir=args.catalog.parent) as temp:
+    if args.check:
+        print("Verified", sum(len(r["clips"]) for r in data["recordings"]), "measurements")
+        return
+    output = args.output or args.catalog
+    with TemporaryDirectory(dir=output.parent) as temp:
         staged = Path(temp) / "catalog"
         staged.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
-        staged.replace(args.catalog)
+        staged.replace(output)
 
 
 if __name__ == "__main__":

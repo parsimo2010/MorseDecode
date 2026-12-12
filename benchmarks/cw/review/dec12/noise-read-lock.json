@@ -1,0 +1,21 @@
+{
+  "survey": "noise",
+  "passes": [
+    "66079e85d1f39e5b44a977edd9e82ae8ba844aa0096b8e52193f84be44c0b4c3",
+    "1e142d8d3d7a63ef56967dda5a10dc5787d39816313111afedfd1136e505b754"
+  ],
+  "channels": 2996,
+  "ids_sha256": "1872a9e6d35594e34997d5af5af79a735f21b41a69d1c2c7bc8e666761085fca",
+  "observations": [
+    {
+      "windows": 2996,
+      "keys": 0,
+      "credible": 0
+    },
+    {
+      "windows": 2996,
+      "keys": 0,
+      "credible": 0
+    }
+  ]
+}

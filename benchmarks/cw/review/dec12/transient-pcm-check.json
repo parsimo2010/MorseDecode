@@ -1,0 +1,9 @@
+{
+  "pack": "transient",
+  "unique_windows": 119195,
+  "channel_instances": 118523,
+  "frames_with_controls": 37817495981,
+  "ids_sha256": "8551fc1c084b53227d57df93f688009a9323df764df1381f6fe34d9154e10246",
+  "survey_ids_sha256": "fccdf467b2a90839570422f4b50367dceb0e6dcc4eab8be1a2e5c28a49b553b1",
+  "survey_sha256": "862683e5ce8cbd66d60258d3d3c5cc767e2e013ea5a17b04c4408136267cfe12"
+}

@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "noise-evidence-01.zip",
+      "members": {
+        "decisions.json": "78e6ce15084614313535c9ea7874218715f7c8c999b3c73b1196b4c43ee1e0dd",
+        "decisions.jsonl.gz": "9125ac6224ebe31f77417813f0823898330b11c45d1b9a9d80c0435e57e3a151",
+        "noise-read-lock.json": "5afe2e0689230838b3a2528c9ff502ebad4c3c4cd8ada160f05b61e1c72c931b",
+        "reader-a/reads.jsonl.gz": "66079e85d1f39e5b44a977edd9e82ae8ba844aa0096b8e52193f84be44c0b4c3",
+        "reader-b/reads.jsonl.gz": "1e142d8d3d7a63ef56967dda5a10dc5787d39816313111afedfd1136e505b754"
+      },
+      "sha256": "70d1c392b2ec6a0b67933d623092e2e374f5156446023a4cde929c1c3fde1d2a",
+      "size": 350726
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

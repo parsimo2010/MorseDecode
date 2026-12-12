@@ -1,0 +1,59 @@
+{
+  "catalog": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7",
+  "choices": "d9da6184f463e8d444353fd68a2c4daeca4bc212a18c7fb92f6e0a4f92672c17",
+  "evidence": "e19b377462f9bfbf1179a796306d31c569f9f5dcf3e91649445e9489bcaf03b9",
+  "pcm": "687a27df3b8605e3c4900922d8f4f8930d424b9bf8624fe5988a3b34a8d96be1",
+  "split": {
+    "guard": {
+      "accepted_keys": 759,
+      "channels": 57,
+      "characters": 925,
+      "clips": 138,
+      "frames": 4789497
+    },
+    "train": {
+      "accepted_keys": 403573,
+      "channels": 28714,
+      "characters": 485663,
+      "clips": 77845,
+      "frames": 2044560520
+    },
+    "valid": {
+      "accepted_keys": 14929,
+      "channels": 1111,
+      "characters": 18501,
+      "clips": 2897,
+      "frames": 91363896
+    }
+  },
+  "tags": {
+    "guard": {
+      "low-snr": 32,
+      "slow": 2,
+      "unclassified": 89,
+      "varying-level": 17
+    },
+    "train": {
+      "competing-peak": 20,
+      "fast": 2995,
+      "low-snr": 17101,
+      "nearby-carrier": 4866,
+      "slow": 475,
+      "stronger-neighbour": 1177,
+      "unclassified": 49632,
+      "uneven-elements": 1141,
+      "varying-level": 4567
+    },
+    "valid": {
+      "competing-peak": 3,
+      "fast": 6,
+      "low-snr": 597,
+      "nearby-carrier": 40,
+      "slow": 21,
+      "stronger-neighbour": 13,
+      "unclassified": 2016,
+      "uneven-elements": 43,
+      "varying-level": 226
+    }
+  }
+}

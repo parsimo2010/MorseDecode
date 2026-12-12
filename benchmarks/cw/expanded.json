@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "clips": 7740,
+      "format": "json",
+      "path": "corpus.json",
+      "recordings": 5346,
+      "sha256": "d9f8fc0805817d95d09a76a24ebf5d04a9027c64c603d915691bbf39e2c59bf9"
+    },
+    {
+      "clips": 80880,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-catalog.jsonl.gz",
+      "recordings": 29882,
+      "sha256": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7"
+    }
+  ],
+  "version": 1
+}

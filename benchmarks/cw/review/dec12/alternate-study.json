@@ -1,0 +1,31 @@
+{
+  "comparisons": "f7fe504c93edfa7c209940b5f98e36b2af08029777c1b7fd65497be0e90f408e",
+  "controls": "4422ece53d597376e32659aa44dfa8509489082f7476d383ef553ab8f1e2a174",
+  "results": {
+    "ab": {
+      "keyed": {
+        "flagged": 4,
+        "flagged_symbols": 11,
+        "groups": 1806,
+        "possible": 20,
+        "symbols": 16135
+      }
+    },
+    "extra": {
+      "fsk": {
+        "flagged": 4,
+        "flagged_symbols": 14,
+        "groups": 18,
+        "possible": 4,
+        "symbols": 50
+      },
+      "keyed": {
+        "flagged": 1,
+        "flagged_symbols": 3,
+        "groups": 278,
+        "possible": 4,
+        "symbols": 752
+      }
+    }
+  }
+}

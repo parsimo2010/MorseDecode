@@ -1,0 +1,9 @@
+{
+  "pack": "deep",
+  "unique_windows": 206563,
+  "channel_instances": 206563,
+  "frames_with_controls": 65799377794,
+  "ids_sha256": "de8815ed70dfbc5bf4c3104df03a329f6e555a03875b9cc2abf906a5fd3131d1",
+  "survey_ids_sha256": "de8815ed70dfbc5bf4c3104df03a329f6e555a03875b9cc2abf906a5fd3131d1",
+  "survey_sha256": "3b22560d830a7a614e3dc8b8aaf68b93acbd0b10f89dd353d580414af7c70543"
+}

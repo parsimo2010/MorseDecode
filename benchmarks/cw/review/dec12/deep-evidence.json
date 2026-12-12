@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "deep-evidence-01.zip",
+      "members": {
+        "decisions.json": "038e776e99a554148e2d09affdd88b6593d7057550aec01226767ec48b121b29",
+        "decisions.jsonl.gz": "01388cbfbc48823462dd5ef761da9d6c559d396a90f148563ad80ed4a9e35515",
+        "deep-read-lock.json": "8cfebfceafa6c353f79c3e3ce751f814666c0430520c8f7da20e95389d32299d",
+        "reader-a/reads.jsonl.gz": "30f0ae67835dfef733a36931e6f1c25b26eaca021b5b07b785304381d9b8fa13",
+        "reader-b/reads.jsonl.gz": "cf5ea96d228672b0a790aa07b280d82dcb87eb0d8e3d23302aee70d7bb8a3370"
+      },
+      "sha256": "84f5a278ca6e47197d84c8beb1a7d5e8795c15d22b30770293163c62b9374dfc",
+      "size": 51746978
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

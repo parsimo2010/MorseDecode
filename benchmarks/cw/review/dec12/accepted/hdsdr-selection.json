@@ -1,0 +1,67 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "choices": "d9da6184f463e8d444353fd68a2c4daeca4bc212a18c7fb92f6e0a4f92672c17",
+  "decisions": {
+    "guard": {
+      "accepted_keys": 759,
+      "characters": 925,
+      "clips": 138,
+      "frames": 4789497,
+      "isolated-after-split": 17,
+      "repeat": 74,
+      "reviewed_keys": 850
+    },
+    "train": {
+      "accepted_keys": 403573,
+      "characters": 485663,
+      "clips": 77845,
+      "contested-overlap": 13,
+      "frames": 2044560520,
+      "isolated-after-split": 6648,
+      "repeat": 86407,
+      "reviewed_keys": 496833,
+      "simultaneous-image": 192
+    },
+    "valid": {
+      "accepted_keys": 14929,
+      "characters": 18501,
+      "clips": 2897,
+      "frames": 91363896,
+      "isolated-after-split": 387,
+      "repeat": 3123,
+      "reviewed_keys": 18439
+    }
+  },
+  "exclusions": [],
+  "observations": {
+    "burst": {
+      "keys": 283,
+      "ledger": "9acc5500b35c90224584c1be900c24ca7e4d565b4eb848602328992e31e45e5d",
+      "observations": 87,
+      "reader_lock": "8ad8fc657dc124acae9ed0b5d3f2ca4304f50a4110d31d9d816ae5dfe84e41cd",
+      "windows": 95942
+    },
+    "deep": {
+      "keys": 25652,
+      "ledger": "01388cbfbc48823462dd5ef761da9d6c559d396a90f148563ad80ed4a9e35515",
+      "observations": 6757,
+      "reader_lock": "8cfebfceafa6c353f79c3e3ce751f814666c0430520c8f7da20e95389d32299d",
+      "windows": 206563
+    },
+    "primary": {
+      "keys": 489121,
+      "ledger": "99ae7114d1fff8bf581af064ec954c40e4b8aaf1a364e5e9ae1f85fde1ab6340",
+      "observations": 90085,
+      "reader_lock": "ca97d3de833b98754347825470d7fc1dd530b62cdd6843f72de9f8bea8db430a",
+      "windows": 134862
+    },
+    "transient": {
+      "keys": 1066,
+      "ledger": "ebd0d111a520f2a8fc41d7ca338a2a8976cdaa366d028d6a64fe4e82a51ecbb6",
+      "observations": 321,
+      "reader_lock": "2149d1406dce79522d8b3b2fe71a5cfb755185cbe1df993f1e098b8c6df235cf",
+      "windows": 118523
+    }
+  },
+  "overlaps": "f608e48275bed7e23a1bd20034425ae94a4ffc35b420c9efd2981734a5cc603c"
+}
