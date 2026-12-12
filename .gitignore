@@ -112,3 +112,8 @@ config.local.toml
 !benchmarks/cw/review/hdsdr-dec05/keying-and-interference.png
 !benchmarks/cw/review/nov29/chugging.png
 !benchmarks/cw/review/nov29/literal-copy.png
+
+# Full-scale survey audio and derived portable exports
+/benchmarks/cw/audio/r12-*.wav
+/recordings/benchmark-expanded-20261212/
+/recordings/benchmark-all-20261212/

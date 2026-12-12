@@ -1,6 +1,7 @@
 """Build, export and score the public CW recording corpus using Python's standard library."""
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -56,6 +57,29 @@ def digest(data):
 
 def corpus(path=CATALOG):
     data = json.loads(path.read_text(encoding="utf-8"))
+    if "parts" in data:
+        if data.get("version") != 1 or "recordings" in data:
+            raise ValueError("Invalid multipart catalog")
+        combined = []
+        for part in data["parts"]:
+            file = (path.parent / part["path"]).resolve()
+            if not file.is_relative_to(path.parent.resolve()):
+                raise ValueError("Catalog part outside benchmark directory")
+            raw = file.read_bytes()
+            if part["format"] == "json":
+                # The older catalog is checked out with LF or CRLF.
+                checked(raw.replace(b"\r\n", b"\n"), part["sha256"], file)
+                records = json.loads(raw)["recordings"]
+            elif part["format"] == "jsonl.gz":
+                checked(raw, part["sha256"], file)
+                with gzip.open(file, "rb") as stream:
+                    records = list(map(json.loads, stream))
+            else:
+                raise ValueError("Unknown catalog part format")
+            if len(records) != part["recordings"] or sum(len(r["clips"]) for r in records) != part["clips"]:
+                raise ValueError(f"Changed catalog counts for {file}")
+            combined.extend(records)
+        data = dict(version=1, recordings=combined)
     validate(data)
     return data
 
@@ -155,6 +179,8 @@ def build(data, originals, directory):
 
 def add(catalog, original, review):
     """Add one reviewed recording, publishing its catalog entry after verifying the clips."""
+    if "parts" in json.loads(catalog.read_bytes()):
+        raise ValueError("Append to an individual catalog, then refresh the multipart index")
     with wave.open(str(original)) as wav:
         rate, frames = wav.getframerate(), wav.getnframes()
     r = {key: review[key] for key in ("id", "source", "recorded_utc", "frequency_khz", "usage")}
@@ -251,7 +277,13 @@ def export(catalog, data, target):
             db.commit()
         finally:
             db.close()
-        shutil.copyfile(catalog, stage / "corpus.json")
+        if "parts" in json.loads(catalog.read_bytes()):
+            # The portable bundle must still work away from the repository.
+            with (stage / "corpus.json").open("w", encoding="utf-8", newline="\n") as stream:
+                json.dump(data, stream, separators=(",", ":"))
+                stream.write("\n")
+        else:
+            shutil.copyfile(catalog, stage / "corpus.json")
         shutil.copyfile(__file__, stage / "benchmark.py")
         stage.rename(target)
 

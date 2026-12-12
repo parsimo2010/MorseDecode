@@ -1,0 +1,297 @@
+{
+  "total": {
+    "tiles": 1188,
+    "time_frequency_cells": 74953840731000,
+    "primary": 54125,
+    "channels": 222542,
+    "deep": 69629,
+    "transient": 52743,
+    "burst": 46045
+  },
+  "files": {
+    "gqrx_20261122_235106_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 28971648000,
+      "primary": 17,
+      "channels": 77,
+      "deep": 9,
+      "transient": 44,
+      "burst": 7
+    },
+    "gqrx_20261122_235137_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 13636224000,
+      "primary": 14,
+      "channels": 55,
+      "deep": 8,
+      "transient": 28,
+      "burst": 5
+    },
+    "gqrx_20261122_235226_14030700.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 8671872000,
+      "primary": 16,
+      "channels": 58,
+      "deep": 8,
+      "transient": 29,
+      "burst": 5
+    },
+    "gqrx_20261122_235235_14030700.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 52269696000,
+      "primary": 23,
+      "channels": 148,
+      "deep": 22,
+      "transient": 77,
+      "burst": 26
+    },
+    "gqrx_20261123_000356_14029600.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 41554560000,
+      "primary": 25,
+      "channels": 186,
+      "deep": 20,
+      "transient": 124,
+      "burst": 17
+    },
+    "gqrx_20261123_000455_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 29414016000,
+      "primary": 12,
+      "channels": 92,
+      "deep": 15,
+      "transient": 53,
+      "burst": 12
+    },
+    "gqrx_20261123_000603_14122600.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 68070096000,
+      "primary": 67,
+      "channels": 740,
+      "deep": 95,
+      "transient": 375,
+      "burst": 203
+    },
+    "gqrx_20261123_000841_14033600-IQ-80k.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 385154160000,
+      "primary": 240,
+      "channels": 1224,
+      "deep": 506,
+      "transient": 141,
+      "burst": 337
+    },
+    "gqrx_20261123_001221_14026400-USB-39_9k.wav": {
+      "tiles": 5,
+      "time_frequency_cells": 179551632000,
+      "primary": 112,
+      "channels": 548,
+      "deep": 233,
+      "transient": 57,
+      "burst": 146
+    },
+    "gqrx_20261123_001614_14026400-USB-39_9k-noagc.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 85523856000,
+      "primary": 58,
+      "channels": 355,
+      "deep": 150,
+      "transient": 58,
+      "burst": 89
+    },
+    "gqrx_20261123_001827_14033400-IQ-80k-noagc.wav": {
+      "tiles": 4,
+      "time_frequency_cells": 280460064000,
+      "primary": 145,
+      "channels": 829,
+      "deep": 371,
+      "transient": 64,
+      "burst": 249
+    },
+    "gqrx_20261123_014653_132062140_125000_fc.raw": {
+      "tiles": 21,
+      "time_frequency_cells": 1270479125000,
+      "primary": 865,
+      "channels": 3327,
+      "deep": 763,
+      "transient": 1074,
+      "burst": 625
+    },
+    "gqrx_20261129_144544_139052680_125000_fc.raw": {
+      "tiles": 24,
+      "time_frequency_cells": 1517812000000,
+      "primary": 1443,
+      "channels": 5818,
+      "deep": 1653,
+      "transient": 1509,
+      "burst": 1213
+    },
+    "gqrx_20261129_145019_132055620_125000_fc.raw": {
+      "tiles": 36,
+      "time_frequency_cells": 2244082000000,
+      "primary": 3468,
+      "channels": 12418,
+      "deep": 2548,
+      "transient": 4644,
+      "burst": 1758
+    },
+    "gqrx_20261129_170436_139052660_125000_fc.raw": {
+      "tiles": 66,
+      "time_frequency_cells": 4121295125000,
+      "primary": 9614,
+      "channels": 30631,
+      "deep": 9675,
+      "transient": 6852,
+      "burst": 4490
+    },
+    "gqrx_20261129_175146_146224260_625000_fc.raw": {
+      "tiles": 150,
+      "time_frequency_cells": 9232569375000,
+      "primary": 2964,
+      "channels": 16101,
+      "deep": 5756,
+      "transient": 2247,
+      "burst": 5134
+    },
+    "gqrx_20261129_180053_139270160_625000_fc.raw": {
+      "tiles": 150,
+      "time_frequency_cells": 9138978125000,
+      "primary": 6664,
+      "channels": 23574,
+      "deep": 4793,
+      "transient": 7734,
+      "burst": 4383
+    },
+    "gqrx_20261129_180648_146245460_625000_fc.raw": {
+      "tiles": 180,
+      "time_frequency_cells": 10985543125000,
+      "primary": 4248,
+      "channels": 23110,
+      "deep": 7362,
+      "transient": 4066,
+      "burst": 7434
+    },
+    "HDSDR_20261205_231914Z_7040kHz_RF.wav": {
+      "tiles": 68,
+      "time_frequency_cells": 4948623360000,
+      "primary": 3152,
+      "channels": 11134,
+      "deep": 2781,
+      "transient": 2906,
+      "burst": 2295
+    },
+    "HDSDR_20261206_000459Z_7040kHz_RF.wav": {
+      "tiles": 270,
+      "time_frequency_cells": 19898499072000,
+      "primary": 15229,
+      "channels": 55827,
+      "deep": 14524,
+      "transient": 15010,
+      "burst": 11064
+    },
+    "HDSDR_20261206_170425Z_14046kHz_RF.wav": {
+      "tiles": 138,
+      "time_frequency_cells": 10101522432000,
+      "primary": 4691,
+      "channels": 32414,
+      "deep": 17556,
+      "transient": 4078,
+      "burst": 6089
+    },
+    "websdr_recording_2026-11-19T04_44_53Z_7031.0kHz.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 14625792000,
+      "primary": 44,
+      "channels": 146,
+      "deep": 14,
+      "transient": 67,
+      "burst": 21
+    },
+    "websdr_recording_2026-11-19T04_46_40Z_7034.0kHz.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 7593984000,
+      "primary": 24,
+      "channels": 119,
+      "deep": 20,
+      "transient": 49,
+      "burst": 26
+    },
+    "websdr_recording_2026-11-19T04_47_27Z_7031.0kHz.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 7243776000,
+      "primary": 28,
+      "channels": 104,
+      "deep": 19,
+      "transient": 44,
+      "burst": 13
+    },
+    "websdr_recording_2026-11-19T04_49_04Z_7029.0kHz.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 16533504000,
+      "primary": 53,
+      "channels": 165,
+      "deep": 33,
+      "transient": 60,
+      "burst": 19
+    },
+    "websdr_recording_2026-11-19T12_37_10Z_7115.0kHz.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 34477056000,
+      "primary": 110,
+      "channels": 371,
+      "deep": 26,
+      "transient": 187,
+      "burst": 48
+    },
+    "websdr_recording_2026-11-19T12_41_56Z_7116.0kHz.wav": {
+      "tiles": 9,
+      "time_frequency_cells": 50992128000,
+      "primary": 144,
+      "channels": 489,
+      "deep": 63,
+      "transient": 200,
+      "burst": 82
+    },
+    "websdr_recording_2026-11-19T12_46_25Z_7031.0kHz.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 36099072000,
+      "primary": 107,
+      "channels": 370,
+      "deep": 63,
+      "transient": 135,
+      "burst": 65
+    },
+    "websdr_recording_2026-11-20T01_03_03Z_7047.5kHz.wav": {
+      "tiles": 10,
+      "time_frequency_cells": 59268096000,
+      "primary": 200,
+      "channels": 661,
+      "deep": 110,
+      "transient": 242,
+      "burst": 109
+    },
+    "websdr_recording_2026-11-20T01_09_28Z_7047.5kHz.wav": {
+      "tiles": 9,
+      "time_frequency_cells": 52254720000,
+      "primary": 189,
+      "channels": 861,
+      "deep": 336,
+      "transient": 294,
+      "burst": 42
+    },
+    "websdr_recording_2026-11-20T01_15_44Z_7025.5kHz.wav": {
+      "tiles": 7,
+      "time_frequency_cells": 42071040000,
+      "primary": 159,
+      "channels": 590,
+      "deep": 97,
+      "transient": 295,
+      "burst": 39
+    }
+  },
+  "unique_wavs": 222542,
+  "verified_pcm": false,
+  "survey_sha256": "9a6f345e27c0cfdcc37d9fbf9fd2595d2541b0349408e810d723968432759c12",
+  "source_lock": "02d20759630b922e5ec0f975a984b4bbfb6084587a37bd231a2c46ba780a7da9",
+  "sorted_ids_sha256": "e175e7a2e9b02e39a08d435635e8f31cecbfba224bb6c9b0b9008f8fd74c5934"
+}
