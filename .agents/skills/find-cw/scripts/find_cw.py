@@ -22,7 +22,17 @@ from scipy import fft
 RATE = dsp.RATE
 AUDIO = dsp.AUDIO
 TILE = dsp.TILE
-EXTENSIONS = {".wav", ".flac", ".mp3", ".ogg", ".raw", ".iq", ".cf32", ".cs16", ".sigmf-data"}
+EXTENSIONS = {
+    ".wav",
+    ".flac",
+    ".mp3",
+    ".ogg",
+    ".raw",
+    ".iq",
+    ".cf32",
+    ".cs16",
+    ".sigmf-data",
+}
 
 
 def json_bytes(row):
@@ -49,11 +59,14 @@ def identify(path, mode="auto", rate=None, center=None):
         fields["start_utc"] = timestamp(by_name[1], "%Y%m%d_%H%M%S")
         fields["center_hz"] = int(by_name[2])
     web = re.fullmatch(
-        r"websdr_recording_(\d{4}-\d\d-\d\dT\d\d_\d\d_\d\dZ)_([0-9.]+)kHz", path.stem, re.I
+        r"websdr_recording_(\d{4}-\d\d-\d\dT\d\d_\d\d_\d\dZ)_([0-9.]+)kHz",
+        path.stem,
+        re.I,
     )
     if web:
         fields.update(
-            start_utc=timestamp(web[1], "%Y-%m-%dT%H_%M_%SZ"), center_hz=round(float(web[2]) * 1000)
+            start_utc=timestamp(web[1], "%Y-%m-%dT%H_%M_%SZ"),
+            center_hz=round(float(web[2]) * 1000),
         )
     if mode == "auto" and name.startswith("HDSDR_") and suffix in (".raw", ".wav") and ("_RF" in name):
         if suffix == ".raw" and ("_pcm16_" not in name or rate not in (None, RATE)):
@@ -77,7 +90,8 @@ def identify(path, mode="auto", rate=None, center=None):
             raise ValueError(f"Split multi-tune SigMF at the listed capture boundaries for {name}")
         if captures:
             fields.update(
-                center_hz=captures[0].get("core:frequency"), start_utc=captures[0].get("core:datetime")
+                center_hz=captures[0].get("core:frequency"),
+                start_utc=captures[0].get("core:datetime"),
             )
     if mode == "auto" and suffix in (".raw", ".cf32", ".cs16", ".iq"):
         gq = re.fullmatch(r"_(\d+)_fc", by_name[3]) if by_name else None
@@ -114,7 +128,14 @@ def identify(path, mode="auto", rate=None, center=None):
         fields["center_hz"] = center
     if frames <= 0:
         raise ValueError("Empty recording " + name)
-    return dict(file=name, sha256=dsp.digest(path), frames=frames, rate=int(rate), mode=mode, **fields)
+    return dict(
+        file=name,
+        sha256=dsp.digest(path),
+        frames=frames,
+        rate=int(rate),
+        mode=mode,
+        **fields,
+    )
 
 
 def raw_samples(path, src, a, b, channel=0):
@@ -226,7 +247,9 @@ def channelized(path, src, folder, ch, center, begin, end):
     rate = src["rate"]
     if rate > RATE:
         x = np.memmap(
-            folder / "base" / f"{src['sha256']}-{ch}" / f"{center}.cf32", dtype="<c8", mode="r"
+            folder / "base" / f"{src['sha256']}-{ch}" / f"{center}.cf32",
+            dtype="<c8",
+            mode="r",
         )
         return np.array(x[begin:end], copy=True)
     if rate == RATE:
@@ -250,8 +273,8 @@ def channelized(path, src, folder, ch, center, begin, end):
     return output
 
 
-def detect(x, threshold=0.95):
-    """Run all four searches. Return every retained center and the unfiltered search evidence."""
+def detect(x, threshold=0.95, *, drift_pass=False):
+    """Run the four searches and optional coherent slope bank. Keep every earlier center."""
     spectrum, n = dsp.fft_block(x)
     tracks = []
     seen = []
@@ -282,17 +305,45 @@ def detect(x, threshold=0.95):
         [k, score, 168, "burst"]
         for k, score in dsp.incremental(short, [r[0] for r in earlier], n, threshold)
     ]
-    return spectrum, n, earlier + burst, dict(primary=tracks, deep=faint, transient=events, burst=short)
+    chosen = earlier + burst
+    peaks = dict(primary=tracks, deep=faint, transient=events, burst=short)
+    if drift_pass:
+        peaks["drift"] = dsp.new_sweeps(dsp.slope_spectrum(x), 16, [r[0] for r in chosen], n)
+        chosen.extend([k, score, 184, "drift"] for k, score in peaks["drift"])
+    return spectrum, n, chosen, peaks
 
 
 def survey(job):
-    root, path, src, ch, center, lo, hi, left, right, begin, end, split, threshold, output = job
+    (
+        root,
+        path,
+        src,
+        ch,
+        center,
+        lo,
+        hi,
+        left,
+        right,
+        begin,
+        end,
+        split,
+        threshold,
+        output,
+        *options,
+    ) = job
+    drift_pass = bool(options and options[0])
     key = f"{src['sha256'][:20]}_{ch}_{center:+010}_{left:013}"
     ledger = root / "tiles" / (key + ".json.gz")
     if ledger.exists():
         with gzip.open(ledger, "rb") as file:
             row = json.load(file)
-        if (row["sha256"], row["threshold"], row["bounds"], row["tile"], row["split"]) != (
+        if (
+            row["sha256"],
+            row["threshold"],
+            row["bounds"],
+            row["tile"],
+            row["split"],
+        ) != (
             src["sha256"],
             threshold,
             [begin, end],
@@ -300,9 +351,11 @@ def survey(job):
             split,
         ):
             raise ValueError("Stale survey " + key)
+        if drift_pass != ("drift" in row["peaks"]):
+            raise ValueError("Changed drift setting " + key)
         return key, len(row["channels"])
     x = channelized(path, src, root, ch, center, begin, end)
-    spectrum, n, chosen, peaks = detect(x, threshold)
+    spectrum, n, chosen, peaks = detect(x, threshold, drift_pass=drift_pass)
     channels = []
     for k, score, width, method in chosen:
         nominal = center + k / n
@@ -318,7 +371,15 @@ def survey(job):
             dsp.save_wave(tmp, pcm)
             tmp.replace(target)
         channels.append(
-            dict(id=ident, k=k, gain=gain, width=width, pitch=700, peak=score, search=method)
+            dict(
+                id=ident,
+                k=k,
+                gain=gain,
+                width=width,
+                pitch=700,
+                peak=score,
+                search=method,
+            )
         )
     row = dict(
         sha256=src["sha256"],
@@ -440,7 +501,14 @@ def seal(root, registry, threshold, verify):
                     data["tile"],
                     data["band"],
                     data["threshold"],
-                ) != (src["sha256"], [begin, end], split, [left, right], [lo, hi], threshold):
+                ) != (
+                    src["sha256"],
+                    [begin, end],
+                    split,
+                    [left, right],
+                    [lo, hi],
+                    threshold,
+                ):
                     raise ValueError("Inconsistent map " + key)
                 archive.write(json_bytes(data))
                 sizes["tiles"] += 1
@@ -494,13 +562,16 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument(
-        "--manifest", type=Path, help="Source descriptors and split boundaries from inventory"
+        "--manifest",
+        type=Path,
+        help="Source descriptors and split boundaries from inventory",
     )
     parser.add_argument("--mode", choices=["auto", "audio", "iq", "cs16", "cf32"], default="auto")
     parser.add_argument("--rate", type=int)
     parser.add_argument("--center", type=int)
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--threshold", type=float, default=0.95)
+    parser.add_argument("--drift-pass", action="store_true", help="Include coherent drift trials")
     parser.add_argument("--inventory-only", action="store_true")
     parser.add_argument("--verify-pcm", action="store_true")
     args = parser.parse_args()
@@ -524,6 +595,8 @@ def main():
     if manifest.exists() and data != json.loads(manifest.read_bytes()):
         raise ValueError("Use separate directories for distinct packs")
     parameters = dict(threshold=args.threshold, grid=RATE, pitch=700, version=1)
+    if args.drift_pass:
+        parameters.update(drift=True, version=2)
     parameter_file = root / "settings.json"
     if parameter_file.exists() and json.loads(parameter_file.read_bytes()) != parameters:
         raise ValueError("Use a fresh output directory for changed settings")
@@ -540,6 +613,8 @@ def main():
             if args.manifest and dsp.digest(path) != row["sha256"]:
                 raise ValueError("Changed source " + row["file"])
             tasks = list(jobs(folder, root, row, args.threshold))
+            if args.drift_pass:
+                tasks = [job + (True,) for job in tasks]
             print(row["file"], len(tasks), "tiles", flush=True)
             prepare(path, row, root)
             rows = workers.map(survey, tasks) if workers is not None else map(survey, tasks)

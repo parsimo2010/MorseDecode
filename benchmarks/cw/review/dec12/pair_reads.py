@@ -12,7 +12,12 @@ from pathlib import Path
 
 from .survey import ROOT, digest
 
-PACKS = ("primary", "deep", "transient", "burst", "legacy", "wide", "public", "external", "noise")
+ARCHIVES = ("legacy", "wide", "public", "external", "noise")
+PACKS = (
+    ("primary", "deep", "transient", "burst")
+    + ARCHIVES
+    + tuple(name + "-drift" for name in ("hdsdr",) + ARCHIVES)
+)
 
 
 def read_pack(path):

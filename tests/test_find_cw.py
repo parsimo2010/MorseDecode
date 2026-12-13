@@ -166,3 +166,31 @@ def test_sensitivity_cannot_overwrite_or_use_unassigned_audio(tmp_path, monkeypa
     with pytest.raises(SystemExit):
         check.main()
     assert out.read_bytes() == b"original"
+
+
+def test_coherent_drift_is_incremental_and_wraps():
+    rng = np.random.default_rng(3121)
+    t = np.arange(4 * dsp.RATE) / dsp.RATE - 2
+    x = (rng.normal(size=len(t)) + 1j * rng.normal(size=len(t))).astype("F")
+    x += (0.16 * np.exp(2j * np.pi * (0.45 * t**2 - 1471.5 * t))).astype("F")
+    scores = dsp.slope_spectrum(x)
+    assert scores.shape == (4 * dsp.RATE,)
+    assert (np.argmax(scores) - len(scores)) / 4 == -1471.5
+    placements = dsp.new_sweeps(scores, 16, [], 5)
+    assert any(abs(k / 5 + 1471.5) <= 0.11 for k, score in placements)
+    scores[3] = 10000
+    scores[4 * 23999] = 10000
+    covered = dsp.new_sweeps(scores, 16, [-1, -24000 * 5, -1472 * 5], 5)
+    assert all(min(abs(k / 5 + 1472), abs(k / 5), 24000 - abs(k / 5)) > 8.7 for k, _ in covered)
+    assert not dsp.slope_spectrum(np.zeros(600, "F")).any()
+
+
+def test_drift_pass_preserves_all_four_survey_stages():
+    rng = np.random.default_rng(1228)
+    x = rng.normal(size=4 * dsp.RATE).astype("F")
+    x += 0.05 * np.exp(2j * np.pi * 761 * np.arange(len(x)) / dsp.RATE)
+    _, n, primary, peaks = finder.detect(x)
+    _, n2, extended, all_peaks = finder.detect(x, drift_pass=True)
+    assert n == n2 and extended[: len(primary)] == primary
+    assert {k: all_peaks[k] for k in peaks} == peaks
+    assert extended[len(primary) :] == [[k, q, 184, "drift"] for k, q in all_peaks["drift"]]

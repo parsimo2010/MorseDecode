@@ -102,7 +102,11 @@ def peaks(x):
     )
     idx = idx[(0 <= idx) & (idx < len(score))]
     return [
-        (int(fine[i]), round(float(score[i]), 2), round(float(max(p[i] for p in strong)), 2))
+        (
+            int(fine[i]),
+            round(float(score[i]), 2),
+            round(float(max(p[i] for p in strong)), 2),
+        )
         for i in idx[np.argsort(-score[idx])]
     ]
 
@@ -240,7 +244,9 @@ def weak_peaks(x, spectrum, n):
         # Circular extension to include zero frequency as a candidate.
         ix = (
             signal.find_peaks(
-                np.r_[scores[-1:], scores, scores[:1]], height=threshold, distance=grid * 8
+                np.r_[scores[-1:], scores, scores[:1]],
+                height=threshold,
+                distance=grid * 8,
             )[0]
             - 1
         )
@@ -311,7 +317,9 @@ def intermittent(x):
         relative = np.maximum.reduce([values / th for values, th in candidates])
         where = (
             signal.find_peaks(
-                np.r_[relative[-1:], relative, relative[:1]], height=1.0, distance=max(1, 10 // hz)
+                np.r_[relative[-1:], relative, relative[:1]],
+                height=1.0,
+                distance=max(1, 10 // hz),
             )[0]
             - 1
         )
@@ -364,7 +372,12 @@ def burst_scores(x):
     side = np.roll(single, 1, axis=1) + np.roll(single, -1, axis=1)
     joint = single + 0.60 * side
     best = np.zeros(RATE, dtype="f")
-    for count, threshold, values in [(8, 35, single), (10, 60, joint), (6, 46, joint), (16, 51, single)]:
+    for count, threshold, values in [
+        (8, 35, single),
+        (10, 60, joint),
+        (6, 46, joint),
+        (16, 51, single),
+    ]:
         if count > len(raw):
             continue
         csum = np.cumsum(values, axis=0)
@@ -396,3 +409,49 @@ def incremental(events, known, n, threshold=1.0):
             result.append([hz * n, score])
             covered[(hz + around) % RATE] = True
     return result
+
+
+def slope_spectrum(x):
+    """Bank of coherent demodulators for chirping, interrupted carriers."""
+    size = RATE * 4
+    n = len(x)
+    if n < RATE:
+        return np.zeros(size, dtype="f")
+    pad = (size - n) if n < size else (-n) % (size // 2)
+    frames = np.lib.stride_tricks.sliding_window_view(np.pad(x, (0, pad)), size)[:: size // 2]
+    t = np.arange(-size // 2, size // 2) / RATE
+    angle = (np.pi * t * t).astype("f")
+    w = signal.windows.tukey(size, 0.25).astype("f")
+    best = np.zeros(size, dtype="f")
+    for slope in [0, -0.3, 0.3, -0.6, 0.6, -0.9, 0.9]:
+        taper = w * np.exp(-1j * slope * angle)
+        for block in np.array_split(frames, (len(frames) + 6) // 7):
+            raw = abs(fft.fft(block * taper)) ** 2
+            cells = raw.reshape(len(block), -1, 256)
+            floor = np.partition(cells, 192, axis=2)[:, :, :192].mean(2) / 0.537902
+            # Keep the floor at passband edges from collapsing.
+            floor = np.maximum(floor, np.maximum(floor.mean(1, keepdims=True) * 0.0001, 1e-20))
+            u = (cells / floor[:, :, None]).reshape(raw.shape)
+            value = u + 0.50 * (np.roll(u, 1, axis=-1) + np.roll(u, -1, axis=-1))
+            np.maximum(value.max(0), best, out=best)
+    return best
+
+
+def new_sweeps(scores, threshold, known, n):
+    p = (
+        signal.find_peaks(np.r_[scores[-36:], scores, scores[:36]], height=threshold, distance=36)[0]
+        - 36
+    )
+    p = p[(p >= 0) & (p < len(scores))]
+    blocked = np.zeros(len(scores), dtype=bool)
+    margin = np.arange(-35, 36)
+    for c in known:
+        blocked[(round(c * 4 / n) + margin) % len(scores)] = True
+    picks = []
+    for i in p[np.argsort(-scores[p])]:
+        if blocked[i]:
+            continue
+        k = round(int(i if i < len(scores) // 2 else i - len(scores)) * n / 4)
+        picks.append([int(k), round(float(scores[i]), 5)])
+        blocked[(i + margin) % len(scores)] = True
+    return picks

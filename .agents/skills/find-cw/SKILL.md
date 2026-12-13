@@ -11,7 +11,7 @@ Run from this skill directory with Python 3.10+, NumPy, SciPy and SoundFile. Use
 
 ```sh
 python scripts/find_cw.py INPUT inventory.json --inventory-only
-python scripts/find_cw.py INPUT PACK --manifest inventory.json --workers 3 --verify-pcm
+python scripts/find_cw.py INPUT PACK --manifest inventory.json --workers 3 --verify-pcm --drift-pass
 ```
 
 Inspect the manifest before the second command. Verify the rate, format, orientation, hardware center, converter offset and native sample count. Prefer metadata over assumptions. Specify ambiguous formats on the inventory command. A plain mono or stereo file defaults to receiver audio with separate channels. Use `--mode iq` for a WAV containing I then Q. Use `--mode cs16 --rate 48000` for interleaved, signed little-endian 16-bit raw I/Q or `--mode cf32 --rate 125000` for complex float32 little-endian raw. Supply `--center HZ` when known. Auto-recognition includes conventional Gqrx files, HDSDR RF WAV, 48 kHz HDSDR pcm16 RAW and single-tune SigMF. Verify 48 kHz independently before using the HDSDR RAW inference. For damaged compressed recordings, keep the original and record the hash and native sample clock of a verified PCM conversion.
@@ -22,11 +22,13 @@ Keep the same split for the whole passband at a given instant. Set `partition` e
 
 Search the entire available recording. The helper uses overlapping time windows and neighboring frequency slices. It combines on/off modulation across several time scales, weak coherent lines, short-time spectral peaks and sloping tracks, and multi-second drifting bursts. It retries initial spectral candidates that fail a regular modulation test. The later searches assume no sending speed, dictionary or clean dit clock. Keep weak and irregular candidates in the review pack. The 0.95 burst threshold is an empirical starting point. Use a separate pack for a sensitivity study with changed settings.
 
+For a thorough search include `--drift-pass`. It tries seven coherent drift rates between −0.9 and 0.9 Hz/s in overlapping four-second windows. It adds new channels only. Omitting the flag reproduces the original four searches. For a matched study use the same setting in the sensitivity check. Extra centers include noise and sidebands. Expect short, very weak transmissions and closely spaced senders to remain difficult.
+
 Resume interrupted runs with the same inputs, manifest and settings. Confirm `blind/ready`, check `coverage.json` and inspect any missing or implausibly sparse frequency bands. Test with injected weak, intermittent, irregular and drifting carriers on separate copies when validating a new receiver. Include matched unmodified locations. A spectrum peak, a coverage count and a correct transcript measure different things. Report sensitivity and remaining blind spots.
 
 ## Check sensitivity on a receiver
 
-Use `python scripts/check_sensitivity.py INPUT inventory.json check.json --workers 2` with a new output path. For a source above 48 kHz, supply `--cache PACK` with its existing channelizer cache. Choose a representative source file or a folder of the registered originals. Only an explicitly designated `train` partition containing at least 40 seconds is eligible. Preserve existing test, development and guard regions. For a separate new study, designate a background for this purpose before measuring it. Set `--stations` to at most the usable slice bandwidth divided by 750 Hz. Four stations fit an 8 kHz mono recording.
+Use `python scripts/check_sensitivity.py INPUT inventory.json check.json --workers 2 --drift-pass` with a new output path. For a source above 48 kHz, supply `--cache PACK` with its existing channelizer cache. Choose a representative source file or a folder of the registered originals. Only an explicitly designated `train` partition containing at least 40 seconds is eligible. Preserve existing test, development and guard regions. For a separate new study, designate a background for this purpose before measuring it. Set `--stations` to at most the usable slice bandwidth divided by 750 Hz. Four stations fit an 8 kHz mono recording.
 
 The default grid spans 504 six- and 24-second probes, 3 through 96 WPM and −14 through +4 dB of nominal keyed power relative to an estimated 250 Hz noise band. It includes abrupt speed changes, erratic marks, uneven dashes, swinging timing, hesitation, fading and drift. No copies are written into the review queue. Compare `hit / trials` with `free_hit / free`, which excludes locations already occupied in the unchanged background. A hit means a proposal within 10 Hz, irrespective of whether the message is readable. The probes are a development diagnostic. Do not infer absolute completeness or use them as off-air labels.
 

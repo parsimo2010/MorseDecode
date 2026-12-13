@@ -68,6 +68,10 @@ def survey_rows(surveys):
         else:
             registry = load_json(ROOT / (name + "-captures.json"))
             search = load_json(ROOT / (name + "-coverage.json"))["files"]
+        drift_path = ROOT / (name + "-drift-coverage.json")
+        drift = load_json(drift_path)["files"] if drift_path.exists() else {}
+        if drift and set(drift) != {r["file"] for r in registry}:
+            raise ValueError("Drift and original source sets differ")
         for r in registry:
             file = r["file"]
             if name == "hdsdr":
@@ -83,6 +87,9 @@ def survey_rows(surveys):
                 channels = {n: search[file].get(n, 0) for n in STAGES}
                 if sum(channels.values()) != search[file]["channels"]:
                     raise ValueError("Missing search pass")
+            channels["drift"] = drift[file].get("drift", 0) if drift else 0
+            if drift and channels["drift"] != drift[file].get("channels", 0):
+                raise ValueError("Mixed incremental drift and base stages")
             yield dict(
                 source_group=group,
                 file=file,

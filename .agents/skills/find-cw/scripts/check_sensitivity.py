@@ -101,16 +101,20 @@ def keyed(rng, speed, duration, style, rate=8000):
     phase = 2 * np.pi * (0.5 * drift * (t * t / duration - t) + 0.13 * np.sin(2 * np.pi * t * 0.18))
     gain = 1 + 0.58 * np.sin(2 * np.pi * t * rng.uniform(0.15, 0.9) + rng.uniform(0, 2 * np.pi))
     z = ndimage.gaussian_filter1d(env, rate * 0.00165) * gain * np.exp(1j * phase)
-    return signal.resample_poly(z.astype("F"), RATE // rate, 1), len(marks), round(drift, 3)
+    return (
+        signal.resample_poly(z.astype("F"), RATE // rate, 1),
+        len(marks),
+        round(drift, 3),
+    )
 
 
-def stages(x, threshold, center, lo, hi):
-    _, n, candidates, _ = detect(x, threshold)
+def stages(x, threshold, center, lo, hi, drift_pass=False):
+    _, n, candidates, _ = detect(x, threshold, drift_pass=drift_pass)
     return [(k / n, stage) for k, _, _, stage in candidates if lo <= center + k / n < hi]
 
 
 def check_job(job):
-    root, path, src, idx, params, seed, threshold = job
+    root, path, src, idx, params, seed, threshold, *options = job
     rng = np.random.default_rng([seed, idx])
     train = [(a, b) for a, b, role in src["partition"] if role == "train" and b - a >= 40 * src["rate"]]
     a, b = train[int(rng.integers(len(train)))]
@@ -118,13 +122,14 @@ def check_job(job):
     ch = int(rng.choice(src["streams"]))
     begin = int(
         rng.integers(
-            math.ceil(a * RATE / src["rate"]), math.floor(b * RATE / src["rate"]) - 40 * RATE + 1
+            math.ceil(a * RATE / src["rate"]),
+            math.floor(b * RATE / src["rate"]) - 40 * RATE + 1,
         )
     )
     x = channelized(path, src, root, ch, center, begin, begin + 40 * RATE)
     if len(x) != 40 * RATE:
         raise ValueError("Incomplete background")
-    base = stages(x, threshold, center, lo, hi)
+    base = stages(x, threshold, center, lo, hi, *options)
     freq, power = signal.welch(x, RATE, nperseg=12000, return_onesided=False)
     # Keep stations separated by at least 600 Hz and outside the receiver skirts.
     width = hi - lo
@@ -164,9 +169,11 @@ def check_job(job):
                 drift_hz=drift,
             )
         )
-    augmented = stages(x, threshold, center, lo, hi)
+    augmented = stages(x, threshold, center, lo, hi, *options)
     for row, hz in zip(rows, offsets, strict=True):
         row["background"] = any(abs(z - hz) <= 10 for z, _ in base)
+        if options and options[0]:
+            row["initial_background"] = any(s != "drift" and abs(z - hz) <= 10 for z, s in base)
         row["first_hit"] = next((stage for z, stage in augmented if abs(z - hz) <= 10), None)
     return rows
 
@@ -204,6 +211,7 @@ def main():
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--stations", type=int, default=5)
     p.add_argument("--threshold", type=float, default=0.95)
+    p.add_argument("--drift-pass", action="store_true", help="Include coherent drift trials")
     p.add_argument("--seed", type=int, default=276501)
     p.add_argument("--cache", type=Path, help="Finder output folder for sources above 48 kHz")
     args = p.parse_args()
@@ -232,7 +240,15 @@ def main():
     params = list(itertools.product(SPEEDS, LEVELS, STYLES, DURATIONS)) * args.repeats
     np.random.default_rng(args.seed).shuffle(params)
     jobs = [
-        (args.cache, *pool[i % len(pool)], i, params[a : a + args.stations], args.seed, args.threshold)
+        (
+            args.cache,
+            *pool[i % len(pool)],
+            i,
+            params[a : a + args.stations],
+            args.seed,
+            args.threshold,
+            args.drift_pass,
+        )
         for i, a in enumerate(range(0, len(params), args.stations))
     ]
     rows = []
@@ -253,6 +269,17 @@ def main():
     )
     if len(rows) != len(params):
         raise ValueError("Missing trials")
+    if args.drift_pass:
+        report["initial_groups"] = summarize(
+            [
+                dict(
+                    r,
+                    background=r["initial_background"],
+                    first_hit=None if r["first_hit"] == "drift" else r["first_hit"],
+                )
+                for r in rows
+            ]
+        )
     store_json(args.output, report)
     print(report["groups"]["all"])
 
