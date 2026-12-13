@@ -1,0 +1,22 @@
+{
+  "survey": "external-drift",
+  "passes": [
+    "99f357e410a9c4c28b2ba4011b3044488ff5daa9c7ab8a27ef986175c5aeb5d6",
+    "15e277bd8dd7ad97911e6f24e3592e0911420b9887d87e9b33769309a51bb4d4"
+  ],
+  "readers": "cd",
+  "channels": 39857,
+  "ids_sha256": "c0ee1d83a9b895ced94c55cc3cdb53d561c498afe82e1bc9040052079cc793db",
+  "observations": [
+    {
+      "windows": 39857,
+      "keys": 1095843,
+      "credible": 304347
+    },
+    {
+      "windows": 39857,
+      "keys": 59192,
+      "credible": 40647
+    }
+  ]
+}
