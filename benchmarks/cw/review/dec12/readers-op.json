@@ -1,0 +1,37 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-readers-op.zip",
+      "members": {
+        "reader-o/evaluation/README.md": "5c8f85fe52bf1ab84b78dca7eabd3c85c6cf7ce6e6538c91ceed5258cbab6b78",
+        "reader-o/evaluation/evaluation.csv.gz": "c3d8604e86cd5d89c0963bcb2de2d829f1c6a839fdf6afd9adb692f753ded910",
+        "reader-o/evaluation/evaluation.md": "e3a59b96d6e5a8d140056f5c5bd9c2b86a57292a55b2188aa69958a077dc8e01",
+        "reader-o/reader-o-source.zip": "25769775b39261c94eff9ab076af7ec64e9a6c576c56444692f69b7054315399",
+        "reader-p/duration-study.txt": "f4016ca81bbbad181c8a66d07890b01f7aae6f50407fca543b84d2117bdacaf5",
+        "reader-p/evaluation.csv": "bfcc7d69e932b2edd70c1a438b1bb7ad3b5c981f42dcd7e3900a09fccce560e1",
+        "reader-p/evaluation.md": "540194145542ee65423818da2ef6ae08d69c8c2470bdf3c7453e6819e8666b19",
+        "reader-p/reader-p-method.zip": "1676e679ec288f74a26db237351df969cca22140cc32fdaba17ceb7bae4e3320"
+      },
+      "sha256": "368481d4436ec2177e0d04ba45b13b309b339dd754bb6a68008b3cc842040858",
+      "size": 516373
+    },
+    {
+      "asset": "review-cw-op-calibration.zip",
+      "members": {
+        "reader-o/reader-timing-reads.jsonl.gz": "8da5047343b5d0b6f60d439d3c459c88a49331be381755dcc520fe4f5ddc8462",
+        "reader-p/reader-timing-reads.jsonl.gz": "30505bbee090b70207ca9bf51d4904d6802b64b706049c828776366d6bc4e6f6",
+        "reader-timing/timing-freeze.json": "10722c319661bc5b3bb71a5fb38e1ca910785f53dfa435d686c315e1adf0f181",
+        "reader-timing/timing-gaps.json": "cca0d52fd107eb8baab8c21bc20ca77c0b9924886b9207ddcfbb3d5fe056cf37",
+        "reader-timing/timing-gaps.jsonl.gz": "ec201a333496d574926dd3bb1c365cad14d2d319b38fbca9ba9ccea04e912942",
+        "reader-timing/timing-marks.json": "d966bc41d25579d06e2d41f617976d9246a2bba5b0430269cb736cef6cf13218",
+        "reader-timing/timing-marks.jsonl.gz": "c558c88fd4f7b305735a093cebdfa3f18aff4e3cc589b0680cbdd076dc5fdf06",
+        "reader-timing/timing-model.json": "247707ad3fc482ec85b2db947716982ad94f659888064baa4ce1022c161982c5",
+        "reader-timing/timing-proposals.json": "a7caa06f76d7f3f7482836f0269b878b465b7faa54606458391e67d002beec9a",
+        "reader-timing/timing-proposals.jsonl.gz": "85857fd59d6dfe50a1ff79af0cf47bcf0a5721af1cb2bd0e15c1844a01e733c3"
+      },
+      "sha256": "f056d8f12ce1123395d003724eb853ba666b20c94234b7b0d979ee472b6ee1b5",
+      "size": 42824363
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

@@ -1,0 +1,22 @@
+{
+  "survey": "public-drift",
+  "passes": [
+    "e02b228c6d2d7d6e0325df9c517371cbcfa4b5c54ac56bcf96c501e402a5842d",
+    "3162eb46facc3d32750e8d6c0bff4cbac51d2530a237bbf862a06e5b86694974"
+  ],
+  "readers": "cd",
+  "channels": 73,
+  "ids_sha256": "5355ffa40104692cd8a8d01e8a5908b76e07e451ebf94a80eabb958beb575cad",
+  "observations": [
+    {
+      "windows": 73,
+      "keys": 1357,
+      "credible": 483
+    },
+    {
+      "windows": 73,
+      "keys": 28,
+      "credible": 10
+    }
+  ]
+}

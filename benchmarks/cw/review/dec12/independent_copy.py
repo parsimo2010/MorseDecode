@@ -82,7 +82,9 @@ def score(audio, out, method, side, workers, expected, match):
     with (
         ProcessPoolExecutor(workers, initializer=init, initargs=(method, side)) as workers_pool,
         tmp.open("xb") as f,
-        gzip.GzipFile(filename="", fileobj=f, mode="wb", mtime=0, compresslevel=6) as z,
+        gzip.GzipFile(
+            filename="", fileobj=f, mode="wb", mtime=0, compresslevel=5 if side == "o" else 6
+        ) as z,
     ):
         for n, buf in batch_jobs(workers_pool, chunks(paths, 32), 3 * workers):
             if n != buf.count(b"\n"):
