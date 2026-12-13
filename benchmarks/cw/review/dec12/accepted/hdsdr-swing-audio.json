@@ -1,0 +1,12 @@
+{
+  "catalog": "f57c6f67cf5fa1ddd34923f15576646cca689984e8596e5e72b8fdc0eefd7870",
+  "files": [
+    {
+      "asset": "hdsdr-swing-audio-001.zip",
+      "count": 3667,
+      "sha256": "caab393bc0b7ae2bedfe748ee9584eacc3c2da74218027b8802800c660517277",
+      "size": 88940081
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

@@ -1,0 +1,40 @@
+{
+  "flagged": [
+    {
+      "id": "r12-717edb9da6e7a3ed662f",
+      "overall": 0.5886,
+      "strongest": 0.2127
+    },
+    {
+      "id": "r12-2cbc067af1a4fd936396",
+      "overall": -0.0029,
+      "strongest": -0.1401
+    },
+    {
+      "id": "r12-35aec0bacdd84a618d3e",
+      "overall": -0.0202,
+      "strongest": -0.1432
+    },
+    {
+      "id": "r12-7e28526d16499f3ea860",
+      "overall": -0.0184,
+      "strongest": -0.437
+    },
+    {
+      "id": "r12-022881c71c57989130cc",
+      "overall": -0.5356,
+      "strongest": -0.795
+    },
+    {
+      "id": "r12-1a6d78cd3baffe68b56f",
+      "overall": -0.0575,
+      "strongest": -0.4026
+    },
+    {
+      "id": "r12-8fab9a12de1156e01f11",
+      "overall": -0.0107,
+      "strongest": -0.1758
+    }
+  ],
+  "screen": "be15791662fbc1021e7810d9258dbae3c1bff6f42d7ac3787e4cb40b881e57fb"
+}

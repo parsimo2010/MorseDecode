@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot17": {
+        "gg": "1a58e578e0af468f0c964f2dd414f8a0a6337f03e89e5fa5be14e515267b57b7",
+        "hh": "b94a45b522e2e57ee8e057782b7df5cf2c5faccb3bfa72d59fb5f7802fdfaaf8",
+    },
     "spot16": {
         "ee": "f4ff1ceb209fc0c08d3f56c2efe5288cebfabb7768a23f7ed10c95c96b048271",
         "ff": "346c1f0ed062a4c04cfc957db08e9820fcd2d8b0b3670c84064005112196cd32",
@@ -67,6 +71,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot17": "00e927401667c0dc2902407b7a50047eed7c755382bba92ab8c22a77fb2ff148",
     "spot16": "b5016aeff61638b27740016270577c3b4f299d8866634dcdb7cb5fd3f57988f4",
     "spot15": "a2e9b79c21d29d5ec6b5ecdfa8d0ca7b503037a58adbe606e744eedff1d26feb",
     "spot14": "e347575fa667a0f18bda79727682977fb84632065020d085768bfa46a83e6353",
@@ -83,6 +88,14 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-3a730cf79936a6626946": "The possible 421 to 480 ms dot barely clears local noise. Without it the leading R becomes A. A later pulse has the opposite carrier phase.",
+    "r12-9e034e8260b814850306": "Both readers place a word break at a 445 ms pause. The nearby unit gaps are about 90 ms. A stretched letter gap is also plausible.",
+    "r12-4ff950bd21f5972942b3": "With 42 ms units and nearby interference, the readers disagree on a word break after the 221 ms pause.",
+    "r12-638e2c7050e1f5a69505": "The first break is only 68 ms against a 55 ms unit. Both readers tentatively split the first five elements as D A. The joined pattern would be BT.",
+    "r12-022881c71c57989130cc": "Both readers found contiguous frequency hops around 638, 659, 680 and 700 Hz. Power in the apparent gaps moves between tones. Exclude as alternate modulation.",
+    "r12-c5350bb5b684635e7dee": "The 910 ms pause after the first dot is 5.7 units. Both readers prefer a space and one also allows a long interletter gap.",
+    "r12-1dc31773dd4b55006431": "Both readers propose a word boundary at 827 to 830 ms, just over five units. Both also allow a long letter gap.",
+    "r12-210282bb0c09a2c8c906": "Both readers find a word space. The 830 to 840 ms break is nearly seven units against 120 ms internal gaps. Withhold the joined reading.",
     "r12-84a6a7212060e529b7d8": "A weak fourth peak near 290 ms could be noise on a dot tail, a separate tap, or part of a disrupted longer mark.",
     "r12-7ed7913b9541023f828c": "The second apparent hold dips near 390 ms and the weak pulse around 550 ms may belong inside a gap. Distinct opening groups remain plausible.",
     "r12-e4ffb0f2bf1339f252ea": "Residual phase alignment near 855 to 893 ms makes a single dash and a pair of dots difficult to distinguish. This changes the second symbol.",

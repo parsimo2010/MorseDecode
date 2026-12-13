@@ -767,6 +767,95 @@
         "keys": 143
       }
     },
+    "hdsdr-swing-selected": {
+      "by_source": {
+        "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+          "clips": 43,
+          "images": 0,
+          "keys": 93
+        },
+        "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+          "clips": 240,
+          "images": 0,
+          "keys": 564
+        },
+        "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+          "clips": 19,
+          "images": 0,
+          "keys": 41
+        },
+        "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+          "clips": 973,
+          "images": 0,
+          "keys": 2230
+        },
+        "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+          "clips": 227,
+          "images": 0,
+          "keys": 523
+        },
+        "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2": {
+          "clips": 3,
+          "images": 0,
+          "keys": 8
+        },
+        "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+          "clips": 308,
+          "images": 0,
+          "keys": 682
+        },
+        "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+          "clips": 533,
+          "images": 0,
+          "keys": 1219
+        },
+        "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+          "clips": 445,
+          "images": 0,
+          "keys": 1031
+        },
+        "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+          "clips": 170,
+          "images": 0,
+          "keys": 374
+        },
+        "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+          "clips": 41,
+          "images": 0,
+          "keys": 87
+        },
+        "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+          "clips": 119,
+          "images": 0,
+          "keys": 266
+        },
+        "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+          "clips": 49,
+          "images": 0,
+          "keys": 137
+        },
+        "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+          "clips": 134,
+          "images": 0,
+          "keys": 295
+        },
+        "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+          "clips": 50,
+          "images": 0,
+          "keys": 111
+        },
+        "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+          "clips": 313,
+          "images": 0,
+          "keys": 717
+        }
+      },
+      "choices": "ca83902b77840890cf5428d115758e7c9bf129b0ae1c4feeca0ed398cf44a5cf",
+      "counts": {
+        "clips": 3667,
+        "keys": 8378
+      }
+    },
     "hdsdr-timing-selected": {
       "by_source": {
         "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {

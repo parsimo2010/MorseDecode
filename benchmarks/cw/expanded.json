@@ -111,12 +111,19 @@
       "path": "review/dec12/accepted/hdsdr-quiet-catalog.jsonl.gz",
       "recordings": 486,
       "sha256": "32494603cbf6b440485d67b73267b2cce92cd9ca8388be10695c0e15d8e239c6"
+    },
+    {
+      "clips": 3667,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-swing-catalog.jsonl.gz",
+      "recordings": 3120,
+      "sha256": "f57c6f67cf5fa1ddd34923f15576646cca689984e8596e5e72b8fdc0eefd7870"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 206,
-    "path": "review/dec12/spot16/local-only.json",
-    "sha256": "0a29d9655dc27c6fde15f0e8974d12149946a78facd0d190cc64aa557a4f3b52"
+    "clips": 219,
+    "path": "review/dec12/spot17/local-only.json",
+    "sha256": "d0ec02d568ffd317f3cba164fa3900349a9f75f76063622719105c0f44bf722c"
   }
 }
