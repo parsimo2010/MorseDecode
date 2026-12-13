@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-faint-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "d54fd9f79daa7c9d24af89beffc6d1f5bff46741d3e69c459845550ab52a007b",
+        "overlaps.jsonl.gz": "865fc8ae78467cf3238896a76b6a2e7f75e5bd543988f4bb2bdbf43b6df4ecb8",
+        "screen.json": "dbf433a8b23319ee9de3144d0300c99f1c609bdfe76618ab61f814c910392b3d",
+        "screen.jsonl.gz": "67ada85944858209c6c4094576033dd573b0339e1fc586b9b28b5288ddc8a0fd",
+        "summary.json": "a82099ce39cdc2920cc9e64b1d6927bebfe3202940045e48998f202cf3d37615"
+      },
+      "sha256": "cc3489ed9a3af82cbc79863c99e20e3236050932f66b25f03da9f7ec3350683c",
+      "size": 4663246
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

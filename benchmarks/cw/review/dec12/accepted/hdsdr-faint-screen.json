@@ -1,0 +1,297 @@
+{
+  "catalog": "fade271510dacf458393005c85042329b9bffe0cdc5791d744a809de8abfd255",
+  "checked": 3049,
+  "evidence": "430fb93b4ee9b462f36faf6a90b94bd91b00d644692b502190427ee186d67eee",
+  "flags": [
+    {
+      "contrast_db": 6.75,
+      "correlation": -0.4666,
+      "delta": -137.53,
+      "flag": true,
+      "id": "r12-4d5ff0017a5c1ea3b6a7",
+      "relative_db": 2.82,
+      "split": "train"
+    },
+    {
+      "contrast_db": 25.57,
+      "correlation": -0.3941,
+      "delta": -229.59,
+      "flag": true,
+      "id": "r12-b54803ce9a24f685929b",
+      "relative_db": 11.14,
+      "split": "train"
+    },
+    {
+      "contrast_db": 6.96,
+      "correlation": -0.3902,
+      "delta": -90.62,
+      "flag": true,
+      "id": "r12-9033f519220f9b2b89fb",
+      "relative_db": -7.6,
+      "split": "train"
+    },
+    {
+      "contrast_db": 26.1,
+      "correlation": -0.4582,
+      "delta": -184.48,
+      "flag": true,
+      "id": "r12-6e5ddfb1c0b7508708c9",
+      "relative_db": 9.74,
+      "split": "train"
+    },
+    {
+      "contrast_db": 9.78,
+      "correlation": -0.4331,
+      "delta": -74.96,
+      "flag": true,
+      "id": "r12-b455e023d0d10081cc84",
+      "relative_db": -5.66,
+      "split": "train"
+    }
+  ],
+  "ledger": "67ada85944858209c6c4094576033dd573b0339e1fc586b9b28b5288ddc8a0fd",
+  "report": {
+    "guard": {
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 2,
+        "frames": 27633,
+        "low-snr": 1,
+        "primary": 2,
+        "symbols": 5,
+        "unclassified": 1
+      }
+    },
+    "train": {
+      "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+        "clips": 14,
+        "frames": 338196,
+        "low-snr": 8,
+        "primary": 14,
+        "slow": 1,
+        "symbols": 42,
+        "unclassified": 6
+      },
+      "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+        "clips": 88,
+        "deep": 1,
+        "frames": 1868781,
+        "low-snr": 34,
+        "nearby-carrier": 1,
+        "primary": 87,
+        "slow": 1,
+        "stronger-neighbour": 1,
+        "symbols": 230,
+        "unclassified": 45,
+        "uneven-elements": 6,
+        "varying-level": 5
+      },
+      "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+        "clips": 27,
+        "frames": 307974,
+        "low-snr": 17,
+        "nearby-carrier": 1,
+        "primary": 27,
+        "stronger-neighbour": 1,
+        "symbols": 69,
+        "unclassified": 10
+      },
+      "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+        "burst": 4,
+        "clips": 1240,
+        "competing-peak": 26,
+        "deep": 209,
+        "drift": 2,
+        "fast": 82,
+        "frames": 13319683,
+        "low-snr": 731,
+        "nearby-carrier": 179,
+        "primary": 1021,
+        "slow": 2,
+        "stronger-neighbour": 83,
+        "symbols": 3289,
+        "transient": 4,
+        "unclassified": 384,
+        "uneven-elements": 2,
+        "varying-level": 9
+      },
+      "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+        "clips": 104,
+        "frames": 1837302,
+        "low-snr": 60,
+        "nearby-carrier": 7,
+        "primary": 104,
+        "stronger-neighbour": 6,
+        "symbols": 265,
+        "unclassified": 39,
+        "uneven-elements": 2,
+        "varying-level": 2
+      },
+      "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+        "burst": 1,
+        "clips": 165,
+        "competing-peak": 1,
+        "deep": 4,
+        "drift": 1,
+        "frames": 2882030,
+        "low-snr": 82,
+        "nearby-carrier": 7,
+        "primary": 159,
+        "stronger-neighbour": 4,
+        "symbols": 411,
+        "unclassified": 73,
+        "uneven-elements": 8,
+        "varying-level": 1
+      },
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 144,
+        "deep": 8,
+        "drift": 1,
+        "frames": 2331869,
+        "low-snr": 66,
+        "nearby-carrier": 3,
+        "primary": 135,
+        "stronger-neighbour": 2,
+        "symbols": 355,
+        "unclassified": 72,
+        "uneven-elements": 1,
+        "varying-level": 6
+      },
+      "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+        "burst": 2,
+        "clips": 469,
+        "competing-peak": 2,
+        "deep": 19,
+        "frames": 6649129,
+        "low-snr": 305,
+        "nearby-carrier": 46,
+        "primary": 448,
+        "stronger-neighbour": 30,
+        "symbols": 1227,
+        "unclassified": 150,
+        "uneven-elements": 4,
+        "varying-level": 6
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 99,
+        "deep": 4,
+        "frames": 1660642,
+        "low-snr": 49,
+        "nearby-carrier": 3,
+        "primary": 95,
+        "slow": 3,
+        "stronger-neighbour": 2,
+        "symbols": 272,
+        "unclassified": 47,
+        "uneven-elements": 1
+      },
+      "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+        "clips": 48,
+        "deep": 1,
+        "frames": 770804,
+        "low-snr": 32,
+        "nearby-carrier": 6,
+        "primary": 47,
+        "stronger-neighbour": 2,
+        "symbols": 111,
+        "unclassified": 14
+      },
+      "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+        "burst": 1,
+        "clips": 87,
+        "competing-peak": 8,
+        "deep": 3,
+        "frames": 1184335,
+        "low-snr": 31,
+        "nearby-carrier": 40,
+        "primary": 83,
+        "stronger-neighbour": 21,
+        "symbols": 230,
+        "unclassified": 28,
+        "varying-level": 5
+      },
+      "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+        "clips": 47,
+        "deep": 1,
+        "frames": 681166,
+        "low-snr": 34,
+        "nearby-carrier": 2,
+        "primary": 46,
+        "stronger-neighbour": 1,
+        "symbols": 122,
+        "unclassified": 12,
+        "varying-level": 1
+      },
+      "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+        "clips": 109,
+        "frames": 1648059,
+        "low-snr": 56,
+        "primary": 109,
+        "symbols": 277,
+        "unclassified": 49,
+        "uneven-elements": 4,
+        "varying-level": 1
+      },
+      "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+        "clips": 47,
+        "competing-peak": 1,
+        "deep": 4,
+        "frames": 837291,
+        "low-snr": 21,
+        "nearby-carrier": 2,
+        "primary": 43,
+        "stronger-neighbour": 1,
+        "symbols": 119,
+        "unclassified": 25
+      },
+      "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+        "clips": 282,
+        "competing-peak": 2,
+        "deep": 11,
+        "frames": 4114079,
+        "low-snr": 116,
+        "nearby-carrier": 22,
+        "primary": 271,
+        "stronger-neighbour": 8,
+        "symbols": 755,
+        "unclassified": 153,
+        "uneven-elements": 1,
+        "varying-level": 2
+      }
+    },
+    "valid": {
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 33,
+        "frames": 491929,
+        "low-snr": 14,
+        "primary": 33,
+        "symbols": 75,
+        "unclassified": 18,
+        "uneven-elements": 1
+      },
+      "6e8cce450d693b1cfa1e878abdc8e62111656f0d066a9a942e5211dc7469cb9b": {
+        "clips": 2,
+        "frames": 25369,
+        "low-snr": 2,
+        "primary": 2,
+        "symbols": 4
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 41,
+        "deep": 1,
+        "frames": 564638,
+        "low-snr": 11,
+        "primary": 40,
+        "symbols": 109,
+        "unclassified": 29,
+        "varying-level": 1
+      },
+      "be3e96d04df3781729a092702955ca8fa8b32f3277b5fd1d8dd68e02b3a7a16c": {
+        "clips": 1,
+        "frames": 20729,
+        "low-snr": 1,
+        "primary": 1,
+        "symbols": 4
+      }
+    }
+  }
+}

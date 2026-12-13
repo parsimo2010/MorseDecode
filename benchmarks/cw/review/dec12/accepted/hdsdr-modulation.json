@@ -1,0 +1,599 @@
+{
+  "counts": {
+    "checked": 80880,
+    "flagged": 0,
+    "measurable": 80880
+  },
+  "examples": [
+    {
+      "dit": 0.176,
+      "down": 38,
+      "filled_gaps": 0.92,
+      "frames": 133,
+      "id": "r12-a76d87ab2638ee9de594",
+      "occupied": 0.9474,
+      "overlapping": 0.8684,
+      "resolution_hz": 12.35,
+      "strongest_offsets": [
+        [
+          -220.7,
+          7
+        ],
+        [
+          -146.5,
+          3
+        ],
+        [
+          -154.3,
+          2
+        ],
+        [
+          -210.9,
+          2
+        ],
+        [
+          -111.3,
+          2
+        ],
+        [
+          -119.1,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 75
+    },
+    {
+      "dit": 0.1785,
+      "down": 42,
+      "filled_gaps": 0.9846,
+      "frames": 132,
+      "id": "r12-ab1b6bf8b2fa7e61eb17",
+      "occupied": 0.9848,
+      "overlapping": 1.0,
+      "resolution_hz": 12.18,
+      "strongest_offsets": [
+        [
+          -220.7,
+          15
+        ],
+        [
+          -177.7,
+          2
+        ],
+        [
+          91.8,
+          2
+        ],
+        [
+          -193.4,
+          2
+        ],
+        [
+          -205.1,
+          2
+        ],
+        [
+          87.9,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 65
+    },
+    {
+      "dit": 0.176,
+      "down": 111,
+      "filled_gaps": 0.1512,
+      "frames": 420,
+      "id": "r12-466a8265b8eb21f445a1",
+      "occupied": 0.3833,
+      "overlapping": 0.1982,
+      "resolution_hz": 12.35,
+      "strongest_offsets": [
+        [
+          -220.7,
+          38
+        ],
+        [
+          -218.8,
+          2
+        ],
+        [
+          19.5,
+          1
+        ],
+        [
+          -216.8,
+          1
+        ],
+        [
+          -123.0,
+          1
+        ],
+        [
+          -41.0,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 291
+    },
+    {
+      "dit": 0.1758,
+      "down": 256,
+      "filled_gaps": 0.0047,
+      "frames": 509,
+      "id": "r12-10323e36902e2c584e8d",
+      "occupied": 0.5226,
+      "overlapping": 0.1016,
+      "resolution_hz": 12.36,
+      "strongest_offsets": [
+        [
+          91.8,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 215
+    },
+    {
+      "dit": 0.1766,
+      "down": 151,
+      "filled_gaps": 0.3176,
+      "frames": 267,
+      "id": "r12-603680cba8502c7bc796",
+      "occupied": 0.7228,
+      "overlapping": 0.4238,
+      "resolution_hz": 12.31,
+      "strongest_offsets": [
+        [
+          93.8,
+          2
+        ],
+        [
+          -97.7,
+          2
+        ],
+        [
+          87.9,
+          2
+        ],
+        [
+          78.1,
+          1
+        ],
+        [
+          -74.2,
+          1
+        ],
+        [
+          -164.1,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 85
+    },
+    {
+      "dit": 0.176,
+      "down": 35,
+      "filled_gaps": 0.8182,
+      "frames": 90,
+      "id": "r12-b32384ba68daf08cfc27",
+      "occupied": 0.8667,
+      "overlapping": 0.8571,
+      "resolution_hz": 12.35,
+      "strongest_offsets": [
+        [
+          -48.8,
+          2
+        ],
+        [
+          29.3,
+          2
+        ],
+        [
+          62.5,
+          2
+        ],
+        [
+          128.9,
+          1
+        ],
+        [
+          127.0,
+          1
+        ],
+        [
+          -146.5,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 44
+    },
+    {
+      "dit": 0.184,
+      "down": 41,
+      "filled_gaps": 1.0,
+      "frames": 150,
+      "id": "r12-9b0d03c98243cc853ba5",
+      "occupied": 1.0,
+      "overlapping": 1.0,
+      "resolution_hz": 11.82,
+      "strongest_offsets": [
+        [
+          140.6,
+          3
+        ],
+        [
+          -152.3,
+          3
+        ],
+        [
+          189.5,
+          2
+        ],
+        [
+          -158.2,
+          2
+        ],
+        [
+          -191.4,
+          2
+        ],
+        [
+          -52.7,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 70
+    },
+    {
+      "dit": 0.1755,
+      "down": 59,
+      "filled_gaps": 0.9783,
+      "frames": 190,
+      "id": "r12-02e74c7e05c25874edde",
+      "occupied": 0.9789,
+      "overlapping": 1.0,
+      "resolution_hz": 12.38,
+      "strongest_offsets": [
+        [
+          111.3,
+          4
+        ],
+        [
+          58.6,
+          3
+        ],
+        [
+          117.2,
+          2
+        ],
+        [
+          132.8,
+          2
+        ],
+        [
+          -31.2,
+          2
+        ],
+        [
+          72.3,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 92
+    },
+    {
+      "dit": 0.1785,
+      "down": 33,
+      "filled_gaps": 0.9048,
+      "frames": 89,
+      "id": "r12-75018abb8998e3050efe",
+      "occupied": 0.9551,
+      "overlapping": 0.9091,
+      "resolution_hz": 12.18,
+      "strongest_offsets": [
+        [
+          101.6,
+          3
+        ],
+        [
+          19.5,
+          2
+        ],
+        [
+          175.8,
+          2
+        ],
+        [
+          168.0,
+          2
+        ],
+        [
+          64.5,
+          2
+        ],
+        [
+          46.9,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 42
+    },
+    {
+      "dit": 0.1805,
+      "down": 34,
+      "filled_gaps": 0.2157,
+      "frames": 92,
+      "id": "r12-ccc36d0f85cff36405ab",
+      "occupied": 0.5543,
+      "overlapping": 0.5,
+      "resolution_hz": 12.05,
+      "strongest_offsets": [
+        [
+          160.2,
+          1
+        ],
+        [
+          39.1,
+          1
+        ],
+        [
+          -146.5,
+          1
+        ],
+        [
+          89.8,
+          1
+        ],
+        [
+          -19.5,
+          1
+        ],
+        [
+          25.4,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 51
+    },
+    {
+      "dit": 0.181,
+      "down": 56,
+      "filled_gaps": 0.1008,
+      "frames": 186,
+      "id": "r12-b1c2fd0405fc72a7ac1a",
+      "occupied": 0.3817,
+      "overlapping": 0.375,
+      "resolution_hz": 12.01,
+      "strongest_offsets": [
+        [
+          52.7,
+          1
+        ],
+        [
+          -121.1,
+          1
+        ],
+        [
+          -50.8,
+          1
+        ],
+        [
+          39.1,
+          1
+        ],
+        [
+          41.0,
+          1
+        ],
+        [
+          -152.3,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 119
+    },
+    {
+      "dit": 0.1805,
+      "down": 36,
+      "filled_gaps": 0.5455,
+      "frames": 92,
+      "id": "r12-9953eb9dd8f93bfaab16",
+      "occupied": 0.6957,
+      "overlapping": 0.8333,
+      "resolution_hz": 12.05,
+      "strongest_offsets": [
+        [
+          -123.0,
+          2
+        ],
+        [
+          -128.9,
+          2
+        ],
+        [
+          107.4,
+          1
+        ],
+        [
+          93.8,
+          1
+        ],
+        [
+          150.4,
+          1
+        ],
+        [
+          123.0,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 44
+    },
+    {
+      "dit": 0.181,
+      "down": 61,
+      "filled_gaps": 0.5253,
+      "frames": 186,
+      "id": "r12-76896020336d673b5f45",
+      "occupied": 0.7151,
+      "overlapping": 0.8033,
+      "resolution_hz": 12.01,
+      "strongest_offsets": [
+        [
+          -29.3,
+          2
+        ],
+        [
+          -169.9,
+          2
+        ],
+        [
+          -33.2,
+          2
+        ],
+        [
+          95.7,
+          2
+        ],
+        [
+          -175.8,
+          2
+        ],
+        [
+          -84.0,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 99
+    },
+    {
+      "dit": 0.2078,
+      "down": 92,
+      "filled_gaps": 0.4261,
+      "frames": 228,
+      "id": "r12-3986042ee577031f24a2",
+      "occupied": 0.6842,
+      "overlapping": 0.5109,
+      "resolution_hz": 10.46,
+      "strongest_offsets": [
+        [
+          144.5,
+          2
+        ],
+        [
+          105.5,
+          2
+        ],
+        [
+          138.7,
+          2
+        ],
+        [
+          37.1,
+          2
+        ],
+        [
+          15.6,
+          2
+        ],
+        [
+          -171.9,
+          2
+        ]
+      ],
+      "trigger": false,
+      "up": 115
+    },
+    {
+      "dit": 0.24180000000000001,
+      "down": 112,
+      "filled_gaps": 0.5,
+      "frames": 222,
+      "id": "r12-850b7b6969c222fef604",
+      "occupied": 0.7658,
+      "overlapping": 0.6518,
+      "resolution_hz": 8.99,
+      "strongest_offsets": [
+        [
+          164.1,
+          2
+        ],
+        [
+          197.3,
+          2
+        ],
+        [
+          19.5,
+          2
+        ],
+        [
+          166.0,
+          2
+        ],
+        [
+          -189.5,
+          2
+        ],
+        [
+          -17.6,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 86
+    },
+    {
+      "dit": 0.2389,
+      "down": 131,
+      "filled_gaps": 0.0408,
+      "frames": 316,
+      "id": "r12-08675ba1dd0c9cb1fa44",
+      "occupied": 0.4462,
+      "overlapping": 0.1374,
+      "resolution_hz": 9.1,
+      "strongest_offsets": [
+        [
+          -27.3,
+          1
+        ],
+        [
+          13.7,
+          1
+        ],
+        [
+          125.0,
+          1
+        ],
+        [
+          -13.7,
+          1
+        ],
+        [
+          -142.6,
+          1
+        ],
+        [
+          15.6,
+          1
+        ]
+      ],
+      "trigger": false,
+      "up": 147
+    }
+  ],
+  "lock": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+  "script": "dd9a70095eb5d86db05f92f2eb951d371f5a66765dfa98f573af3182cd3d9062"
+}

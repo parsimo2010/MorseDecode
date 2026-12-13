@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "checked": 1,
+    "flagged": 0,
+    "measurable": 1
+  },
+  "examples": [],
+  "lock": "ced1eaec182d57f1d21eb095152432b511ffadac5bc863c51fb287afe4dc3efd",
+  "script": "dd9a70095eb5d86db05f92f2eb951d371f5a66765dfa98f573af3182cd3d9062"
+}

@@ -1,0 +1,30 @@
+{
+  "flagged": [
+    {
+      "id": "r12-4d5ff0017a5c1ea3b6a7",
+      "overall": 0.0608,
+      "strongest": -0.0555
+    },
+    {
+      "id": "r12-b54803ce9a24f685929b",
+      "overall": -0.0223,
+      "strongest": -0.1794
+    },
+    {
+      "id": "r12-9033f519220f9b2b89fb",
+      "overall": 0.0573,
+      "strongest": -0.0297
+    },
+    {
+      "id": "r12-6e5ddfb1c0b7508708c9",
+      "overall": 0.0176,
+      "strongest": -0.3885
+    },
+    {
+      "id": "r12-b455e023d0d10081cc84",
+      "overall": 0.2264,
+      "strongest": 0.1187
+    }
+  ],
+  "screen": "dbf433a8b23319ee9de3144d0300c99f1c609bdfe76618ab61f814c910392b3d"
+}

@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot12": {
+        "7": "869907219b9cc584eb9864c49bf41ae85bc84adb4231e8b7cdebcd4fcb16c4e0",
+        "8": "bf05cebcedfb63149cff23f5da239f1daf81e022c63a25d51e58e3f92bae67ba",
+    },
     "spot11": {
         "5": "b3c2f9db960f2970cd2a794fd9151abc1f2937092c5e053eae5b6931b24f6ec1",
         "6": "e48c13b6b53ac5646498caaf2c95df9b9389b5a9cf547472bfe539f0c4df2827",
@@ -47,6 +51,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot12": "27ed3aab068a1acf3f9d38b2c3d8ef00a8d7b98eac9e73195ebb4c78fb41d605",
     "spot11": "2e764829d33861669b0bdf5c52eed1aed38c6c5f53b644813fcda2d8dfc94c0c",
     "spot10": "a9d0c2c973fd097bb84922abc76988a149da1fb6c9dad761b3a59fbb739382ef",
     "spot9": "622d10eb7ffc539e21a32fe71ff6eb364f831dae0b97689096dc148487d9cc47",
@@ -58,6 +63,8 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-77aa35a2c5cab3398507": "A possible extra short at 900 ms after a 633 to 834 ms hold changes the second letter. The phase is ambiguous through the fade.",
+    "r12-e5a50eb31e8ca72028d1": "Reader estimates diverge on the second group. One sees a short rather than a long after the pulse at 519 ms. The onsets at about 588 and 658 ms lie beside 646 Hz interference.",
     "r12-645ccd3a459c7f820a8a": "Both readers hear a joined BT separator and transcribe it as equals. The acoustic readings agree but the literal strings differ. Retain the exact-string rule.",
     "r12-bf1e295c17553536017a": "The 186 ms pause lies between 137 and 267 ms breaks. The readers disagree about the extra space.",
     "r12-3cbd176a73fe0c41069d": "Both extra readers hear shorter boundaries at about 145 ms and one much longer break at 230 ms.",
