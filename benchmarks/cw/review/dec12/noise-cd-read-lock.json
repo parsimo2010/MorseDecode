@@ -1,0 +1,22 @@
+{
+  "survey": "noise",
+  "passes": [
+    "3d3a36342a21bb08fd24698d5012b79017790f09d375db57da67ab3885f9d754",
+    "10923fd48ab80e5cffd44b29e1b5d6c5cc874610556b9410f96c64766162c08d"
+  ],
+  "readers": "cd",
+  "channels": 2996,
+  "ids_sha256": "1872a9e6d35594e34997d5af5af79a735f21b41a69d1c2c7bc8e666761085fca",
+  "observations": [
+    {
+      "windows": 2996,
+      "keys": 19847,
+      "credible": 1308
+    },
+    {
+      "windows": 2996,
+      "keys": 45,
+      "credible": 5
+    }
+  ]
+}

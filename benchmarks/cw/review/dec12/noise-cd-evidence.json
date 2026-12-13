@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "noise-cd-evidence-01.zip",
+      "members": {
+        "corroborated.json": "c5865ab0b8034bf69a1d8facbe02a0da3cfce7758040092c22af7fe1cd715530",
+        "corroborated.jsonl.gz": "e4ba72e286bda6a216ce11c9e7c9fb87ccbf5a285c375047efef35747a39a255",
+        "noise-cd-read-lock.json": "e8b1d186a89ce4de8a25f76ee7a9bc1f6edef2b917ff16a308f1b2d0a2e6ec14",
+        "reader-c/reads.jsonl.gz": "3d3a36342a21bb08fd24698d5012b79017790f09d375db57da67ab3885f9d754",
+        "reader-d/reads.jsonl.gz": "10923fd48ab80e5cffd44b29e1b5d6c5cc874610556b9410f96c64766162c08d",
+        "supplement.json": "063fa525b2822202db09e114993fadf9d1733f8e571302028bafe5b5db447973",
+        "supplement.jsonl.gz": "83b07dca253ee265fe144c9f99f249b599d538baab39000c79a9c5de6cf1a89b"
+      },
+      "sha256": "0f76fca83ab9d80a551739edda7e3516fd3c1d77d98b95b90b8e17cef58250c1",
+      "size": 1610109
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
