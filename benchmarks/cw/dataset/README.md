@@ -1,5 +1,7 @@
 # Packaging the frozen CW corpus
 
+Use the [compact distribution](compact/README.md) for sharing. It retains the authorized raw captures, benchmark WAVs and timed references. The receiver windows can be regenerated locally. The larger working archive described below includes research material outside the distribution.
+
 [Dataset card](dataset-card.md) · [Standalone reader](read_cw.py) · [Reconstruction tool](reconstruct.py)
 
 The build uses the 17 accepted batches in the December survey at e67abaa. It retains the pre-exclusion clips for provenance, stores withheld text only as a proposal, and links all 3,016,241 candidate waveforms. Unfinished supplementary readers do not contribute to this release. No additional search or decoding is required to consume the export.
