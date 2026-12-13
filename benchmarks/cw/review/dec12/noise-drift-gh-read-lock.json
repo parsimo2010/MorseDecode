@@ -1,0 +1,22 @@
+{
+  "survey": "noise-drift",
+  "passes": [
+    "0ab0e896b0545e16d3dbf3c2a1c8872df92b8e47429f48c4acd7fa3f817c5c13",
+    "2600918b69f6e62702c61caf7229e933ac661d15c4df486d6ddd0fd8233baeaa"
+  ],
+  "readers": "gh",
+  "channels": 286,
+  "ids_sha256": "acda9e457db8e29295b7bd522315086b10f312bd80042b7b6be5c4e8a4c9947f",
+  "observations": [
+    {
+      "windows": 286,
+      "keys": 778,
+      "credible": 3
+    },
+    {
+      "windows": 286,
+      "keys": 128,
+      "credible": 0
+    }
+  ]
+}

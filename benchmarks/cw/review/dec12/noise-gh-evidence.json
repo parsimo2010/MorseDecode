@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "noise-gh-evidence-01.zip",
+      "members": {
+        "faint-proposed.json": "ac52674ea44a5cd42e9a3cf2028cecd3c6801e42e9ce28e1af836a823c71ade7",
+        "faint-proposed.jsonl.gz": "aff6bb8abd13f5ea1d01d7a676a90830a3f5db8acbb9e99a99f264a3e97080ec",
+        "faint.json": "6a215a3ddc802e8916131a4c08732d78bc9f676323105e32cd84588a5cb411ff",
+        "faint.jsonl.gz": "e4ba72e286bda6a216ce11c9e7c9fb87ccbf5a285c375047efef35747a39a255",
+        "noise-gh-read-lock.json": "7768af6d91ce4530a4ad4b24e0f0994ef6b6bb752ae698774d955c5e81678011",
+        "reader-g/reads.jsonl.gz": "53e1d61a9dd58dd40e5d319882909b3aa2be379f0d6b81440070d7b71db3a50f",
+        "reader-h/reads.jsonl.gz": "a29ebf421333c57f842052aa0766fdfd910326101150d79b6df6bb47d751a79d"
+      },
+      "sha256": "69458a6f6c221e1fae9987e428a243b4b7e69dc7c02947235f6c3c279aed8e47",
+      "size": 781700
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
