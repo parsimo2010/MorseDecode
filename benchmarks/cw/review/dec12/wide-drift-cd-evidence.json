@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "wide-drift-cd-evidence-01.zip",
+      "members": {
+        "corroborated.json": "2856385b65cf2e3048c92c4e041a5bd5b241a7fb724404cabb5f8fa62e54b513",
+        "corroborated.jsonl.gz": "191ffdc5f3727b4f7f6ac2f25fd25f3e4c0f3b11db6fe810e654632cf8930a0d",
+        "reader-c/reads.jsonl.gz": "a39d7e05bd3ee6fc842b2de8322f03dad3f858cd1fd3416681d93b718924cc41",
+        "reader-d/reads.jsonl.gz": "2c4b91586bb015e9919dd23ccb7f681c1f6b344276452be958e94e691472b2c2",
+        "supplement.json": "7c2c9ea36b66423baf52b1280ec2c9c2032b5c771130098a58a80b5023fb9b8d",
+        "supplement.jsonl.gz": "7e7b13dd11d4e787e863e2f480ef5a745b90785ad05ebd4c9d58bce9f94fdf0b",
+        "wide-drift-cd-read-lock.json": "ffe2c7e067d39036f9a3dce3e16aeb472b4d5f2e5c2b973c4a0862ac94aa69a9"
+      },
+      "sha256": "8bf685a4f3e338e37f2699551f74f59c90d681b3eabac2871ab978a704076710",
+      "size": 57934097
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

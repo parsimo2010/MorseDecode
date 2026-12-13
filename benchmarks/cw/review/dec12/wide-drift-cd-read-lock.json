@@ -1,0 +1,22 @@
+{
+  "survey": "wide-drift",
+  "passes": [
+    "a39d7e05bd3ee6fc842b2de8322f03dad3f858cd1fd3416681d93b718924cc41",
+    "2c4b91586bb015e9919dd23ccb7f681c1f6b344276452be958e94e691472b2c2"
+  ],
+  "readers": "cd",
+  "channels": 130963,
+  "ids_sha256": "24274c97e1cc9a93b933b54e8314c4fc2de06824be53c3828842b63b057293c6",
+  "observations": [
+    {
+      "windows": 130963,
+      "keys": 726462,
+      "credible": 172351
+    },
+    {
+      "windows": 130963,
+      "keys": 1250,
+      "credible": 569
+    }
+  ]
+}
