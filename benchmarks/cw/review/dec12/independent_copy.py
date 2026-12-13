@@ -1,4 +1,4 @@
-"""Ordered multi-process adapter for the independent G, H, O, P, Y and Z readers.
+"""Run the frozen, independent offline readers in anonymous file order.
 
 Each process imports just one reader from its own supplied source directory.
 No ledger, answer key, catalog or decoder is given to that reader. Reproduce
@@ -83,7 +83,7 @@ def score(audio, out, method, side, workers, expected, match):
         ProcessPoolExecutor(workers, initializer=init, initargs=(method, side)) as workers_pool,
         tmp.open("xb") as f,
         gzip.GzipFile(
-            filename="", fileobj=f, mode="wb", mtime=0, compresslevel=5 if side == "o" else 6
+            filename="", fileobj=f, mode="wb", mtime=0, compresslevel=5 if side in ("o", "z") else 6
         ) as z,
     ):
         for n, buf in batch_jobs(workers_pool, chunks(paths, 32), 3 * workers):
@@ -119,7 +119,7 @@ def score(audio, out, method, side, workers, expected, match):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("side", choices=("g", "h", "o", "p", "y", "z"))
+    p.add_argument("side", choices=("g", "h", "j", "k", "o", "p", "y", "z"))
     p.add_argument("method", type=Path)
     p.add_argument("audio", type=Path)
     p.add_argument("output", type=Path)

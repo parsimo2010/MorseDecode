@@ -104,7 +104,7 @@ def modulated(base, keys):
         yield state
 
 
-def proposed(a, b, duration, source):
+def proposed(a, b, duration, source, pair):
     joint, why, _ = matching(a, b, duration)
     results = []
     for group in divide(joint):
@@ -136,8 +136,8 @@ def proposed(a, b, duration, source):
                             text=text(block),
                             stats=stats,
                             proposal=len(results),
-                            readers="yz",
-                            witnesses=["yz"] * len(block),
+                            readers=pair,
+                            witnesses=[pair] * len(block),
                             decision="supported",
                         )
                     )
@@ -146,7 +146,9 @@ def proposed(a, b, duration, source):
     return results, why
 
 
-def review(a, b, duration, path):
+def review(a, b, duration, path, pair="yz"):
+    if pair not in ("yz", "jk"):
+        raise ValueError("Unregistered pair")
     if a["id"] != b["id"]:
         raise ValueError("Mismatched recordings")
     for row in (a, b):
@@ -156,8 +158,8 @@ def review(a, b, duration, path):
     def source():
         return Evidence(samples(path, a["id"]))
 
-    groups, why = proposed(a, b, duration, source)
-    data = Witnesses(dict(y=a, z=b), duration, source)
+    groups, why = proposed(a, b, duration, source, pair)
+    data = Witnesses(dict(left=a, right=b), duration, source)
     measurements = []
     for g in groups:
         keys = g["keys"]
@@ -167,7 +169,7 @@ def review(a, b, duration, path):
             x.update(q)
             x.update(tempo(keys, i))
             x.update(integrated(source().base, k))
-            for side, row, j in (("y", a, k["a"]), ("z", b, k["b"])):
+            for side, row, j in (("left", a, k["a"]), ("right", b, k["b"])):
                 c = row["chars"][j]
                 x[side + "_confidence"] = float(c["confidence"])
                 x[side + "_ratio"] = c["unit"] / k["unit"]
@@ -187,10 +189,10 @@ def features(values):
         for direction, j in (("before", i - 1), ("after", i + 1)):
             other = values[j] if 0 <= j < len(values) else None
             for name in (
-                "y_confidence",
-                "z_confidence",
-                "y_ratio",
-                "z_ratio",
+                "left_confidence",
+                "right_confidence",
+                "left_ratio",
+                "right_ratio",
                 "inner_max",
                 "min_margin",
                 "pulse_spread",

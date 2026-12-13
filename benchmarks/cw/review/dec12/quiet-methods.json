@@ -1,0 +1,13 @@
+{
+  "y": {
+    "name": "reader-y-source.zip",
+    "method": "3e236e7e0e13887e4c3fc6e1935ef4ade527c816442c09e4f641e57d198b2f3d",
+    "ledger": "d385ee58d4662ad2a66a4e1af8516f3bd1fd48f764b56f52a312e5fe9270fac3"
+  },
+  "z": {
+    "name": "reader-z-method.zip",
+    "method": "1704cc9eaf0b21429fb542bdfdb22c6b857fd3c1f8bad8f08beba14826aae8f9",
+    "ledger": "cb8c415af0029622b8b682292b2f43757a4cc68665962ef93e11bc12ed74f939",
+    "dll": "9f33415989fdfe983f7f9b8e8f56410fce839e6b4517bd9c056a95b3e1c59c50"
+  }
+}

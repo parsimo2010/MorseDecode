@@ -82,9 +82,9 @@ def test_centered_mark_features(tmp_path):
     k0 = study.labels(data["agreed"][0], data["measurements"][0], truth)
     assert len(k0[0]) == 4 and all(x["ok"] for x in k0[0] + k0[1])
     assert len(k0[1]) == 3
-    selected = study.select_groups(data, [([1] * 4, [1] * 4)], (0.98, 0.98))
+    selected = study.select_groups(study.LOW, data, [([1] * 4, [1] * 4)], (0.98, 0.98))
     assert len(selected) == 1 and selected[0]["witnesses"] == ["yz"] * 4
-    assert not study.select_groups(data, [([0] * 4, [1] * 4)], (0.98, 0.98))
+    assert not study.select_groups(study.LOW, data, [([0] * 4, [1] * 4)], (0.98, 0.98))
     path.write_bytes(path.read_bytes()[:-2] + bytes([0, 1]))
     with pytest.raises(ValueError, match="modified"):
         qr.review(a, a, 10, path)
@@ -101,7 +101,10 @@ def test_uncertain_gap_forces_split(tmp_path):
 
 def test_registration_before_scoring():
     assert len(study.POINTS) == 8
-    assert study.PACKS[study.FINAL][0] + study.PACKS[study.FINAL][1] <= study.PACKS[study.TRAIN][0]
+    assert (
+        study.LOW.packs[study.LOW.final][0] + study.LOW.packs[study.LOW.final][1]
+        <= study.LOW.packs[study.LOW.train][0]
+    )
     a = study.minimum(
         {
             "keyed": dict(accepted=1000, verified=999, gaps=800, wrong_gap=2),
@@ -112,7 +115,7 @@ def test_registration_before_scoring():
     b["keyed"]["verified"] = 997
     assert study.eligible(a, True) and study.eligible(a)
     assert study.eligible(b) and not study.eligible(b, True)
-    assert study.choose([b, a, a]) == 1
+    assert study.choose(study.LOW, [b, a, a]) == 1
     b["weak"]["verified"] = 98
     assert not study.eligible(b)
     b["weak"]["verified"] = 100
@@ -121,4 +124,30 @@ def test_registration_before_scoring():
     b["negative"] = Counter()
     b["keyed"]["unread_between"] = 1
     assert not study.eligible(b)
-    assert study.choose([b]) is None
+    assert study.choose(study.LOW, [b]) is None
+
+
+def test_independent_pairs(tmp_path):
+    a = keyed(tmp_path / "one.wav", db=17)
+    calls = []
+    for cfg in [study.LOW, study.HAND]:
+        data = qr.review(a, a, 10, tmp_path / "one.wav", cfg.pair)
+        scores = [([1] * 4, [1] * 4)]
+        selected = study.select_groups(cfg, data, scores, (0.99, 0.99))
+        assert selected[0]["witnesses"] == [cfg.pair] * 4
+        other = study.HAND if cfg == study.LOW else study.LOW
+        with pytest.raises(ValueError, match="Incorrect pair"):
+            study.select_groups(other, data, scores, (0.99, 0.99))
+        calls.append(selected[0]["text"])
+    assert calls == ["KYNR", "KYNR"]
+    assert study.HAND.start + 6 * study.N <= study.HAND.test
+    assert study.LOW.start + 6 * study.N <= study.HAND.start
+
+
+def test_hand_and_weak_priorities():
+    base = study.minimum({"keyed": dict(accepted=100, verified=100, gaps=96)})
+    a, b = study.minimum(base), study.minimum(base)
+    a["timing:erratic"]["verified"] = 90
+    b["very-weak"]["verified"] = 80
+    assert study.choose(study.HAND, [b, a]) == 1
+    assert study.choose(study.LOW, [b, a]) == 0
