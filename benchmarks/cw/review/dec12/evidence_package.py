@@ -31,7 +31,10 @@ def read_files(folder, work, name, supplement):
         check(p, meta["controls_sha256"])
         yield p
     stems = ["supplement", "supplement-controls"] if supplement else ["decisions", "control-judgments"]
-    for stem in stems[: 2 if meta.get("controls") else 1]:
+    stems = stems[: 2 if meta.get("controls") else 1]
+    if supplement:
+        stems += [stem.replace("supplement", "corroborated") for stem in stems]
+    for stem in stems:
         report = folder / (stem + ".json")
         ledger = folder / (stem + ".jsonl.gz")
         obj = load_json(report)

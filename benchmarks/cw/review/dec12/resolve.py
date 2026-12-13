@@ -71,7 +71,7 @@ def index_groups(db, work, pack, stats, supplementary=False):
     """Join the blind decisions to physical locations after the reader locks exist."""
     directory = folder(work, pack)
     lock = ROOT / (pack + "-read-lock.json")
-    stem = "supplement" if supplementary else "decisions"
+    stem = "corroborated" if supplementary else "decisions"
     decisions = directory / (stem + ".jsonl.gz")
     report = load_json(directory / (stem + ".json"))
     if report["reader_lock"] != digest(lock) or report["ledger_sha256"] != digest(decisions):
@@ -82,6 +82,13 @@ def index_groups(db, work, pack, stats, supplementary=False):
         if report["extra_lock"] != additional:
             raise ValueError("Changed additional readings")
         stats[pack]["extra_lock"] = additional
+        if (
+            report["model"] != digest(ROOT / "veto.json")
+            or report["test"] != digest(ROOT / "veto-check.json")
+            or report["input_ledger"] != digest(directory / "supplement.jsonl.gz")
+        ):
+            raise ValueError("Changed veto or provisional decisions")
+        stats[pack]["veto"] = report["model"]
     count = Counter()
     with closing(open_db(directory / "index.sqlite3")) as mapping:
         mapping.row_factory = sqlite3.Row
@@ -351,6 +358,8 @@ def review_group(trial, timeline, out, journal, totals):
                 readers=g["readers"],
                 proposal=g["proposal"],
                 witnesses=[g["witnesses"][j] for j in chunk],
+                confidence=[g["confidence"][j] for j in chunk],
+                unfiltered_group=g["unfiltered_group"],
             )
         write_line(out, item)
         items.append([clip, chunk[0], chunk[-1]])

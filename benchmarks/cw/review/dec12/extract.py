@@ -212,7 +212,11 @@ def annotate(job):
         )
         if "readers" in row:
             notes[-1].update(
-                readers=row["readers"], proposal=row["proposal"], witnesses=row["witnesses"]
+                readers=row["readers"],
+                proposal=row["proposal"],
+                witnesses=row["witnesses"],
+                confidence=row["confidence"],
+                unfiltered_group=row["unfiltered_group"],
             )
             notes[-1]["indices_pair"] = notes[-1].pop("indices_ab")
     benchmark.validate(dict(version=1, recordings=[r]))
