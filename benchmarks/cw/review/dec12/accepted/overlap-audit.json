@@ -1,5 +1,29 @@
 {
   "checks": {
+    "hdsdr-burst-selected": {
+      "by_source": {
+        "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+          "clips": 2,
+          "images": 0,
+          "keys": 4
+        },
+        "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        },
+        "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        }
+      },
+      "choices": "c288cf565151aca487e6517231259c9add54b9a352b83ebed72bcec2a5cbb4fd",
+      "counts": {
+        "clips": 4,
+        "keys": 8
+      }
+    },
     "hdsdr-deep-selected": {
       "by_source": {
         "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {

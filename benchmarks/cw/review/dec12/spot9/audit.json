@@ -1,0 +1,56 @@
+{
+  "clips": [
+    {
+      "anonymous": "1ce774df788a1acdf6a88859c3909c240b856fc39893b221a6be244f06852442",
+      "decision": "confirmed",
+      "first": "R2",
+      "id": "r12-8ee36a3ef8745d0e82b0",
+      "initial": "R2",
+      "part": "hdsdr-burst",
+      "reason": "Both readers support the exact keyed string including all internal spaces.",
+      "second": "R2",
+      "split": "train"
+    },
+    {
+      "anonymous": "8a144b387b0e25ee780be32741b1fcd8927119978abb709e399d482f5286923b",
+      "decision": "confirmed",
+      "first": "PY",
+      "id": "r12-bd3a8edd29bdbe5216a3",
+      "initial": "PY",
+      "part": "hdsdr-burst",
+      "reason": "Both readers support the exact keyed string including all internal spaces.",
+      "second": "PY",
+      "split": "train"
+    },
+    {
+      "anonymous": "cc38a7bdc4c8414e363948a7223e3610cf6fbc300af17346bbeeaf53507e94d5",
+      "decision": "confirmed",
+      "first": "01",
+      "id": "r12-51a081d5280cccbc18d1",
+      "initial": "01",
+      "part": "hdsdr-burst",
+      "reason": "Both readers support the exact keyed string including all internal spaces.",
+      "second": "01",
+      "split": "train"
+    },
+    {
+      "anonymous": "e0887b518d0187ca2623fa38a832faffec70fe852c9f345c3956c52656bd0084",
+      "decision": "confirmed",
+      "first": "73",
+      "id": "r12-7400be05b4ca17b22cc2",
+      "initial": "73",
+      "part": "hdsdr-burst",
+      "reason": "Both readers support the exact keyed string including all internal spaces.",
+      "second": "73",
+      "split": "train"
+    }
+  ],
+  "counts": {
+    "confirmed": 4
+  },
+  "key": "622d10eb7ffc539e21a32fe71ff6eb364f831dae0b97689096dc148487d9cc47",
+  "ledgers": {
+    "1": "9266d2ac5818d87ea9522b61ba4a1b04bd17a5cb4be8e04f15b1c21783fb1a03",
+    "2": "f8be83cf50b4ec12431aecd4c0ab368780c3e7cdbbd16e12615574daface43a6"
+  }
+}

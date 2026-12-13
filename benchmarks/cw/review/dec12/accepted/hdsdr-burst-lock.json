@@ -1,0 +1,22 @@
+{
+  "catalog": "f6f30ee6e412d3665a211fe9f4dbd080e30f4b357be2f3f4a118d97f242df516",
+  "choices": "c288cf565151aca487e6517231259c9add54b9a352b83ebed72bcec2a5cbb4fd",
+  "evidence": "f75c288c137a3a612c7b60ac22ca1430040394efbfb7bac2e28f018b04e55098",
+  "pcm": "648eab1a199bfcdcf264e47df68c23eb3be6eb1ff1b09b5432a7e073da761c17",
+  "split": {
+    "train": {
+      "accepted_keys": 8,
+      "channels": 4,
+      "characters": 8,
+      "clips": 4,
+      "frames": 50127
+    }
+  },
+  "tags": {
+    "train": {
+      "fast": 1,
+      "nearby-carrier": 1,
+      "unclassified": 3
+    }
+  }
+}

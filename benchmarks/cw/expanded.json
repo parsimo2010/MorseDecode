@@ -62,12 +62,19 @@
       "path": "review/dec12/accepted/wide-sweeps-catalog.jsonl.gz",
       "recordings": 1,
       "sha256": "1b1c2bd91c2d1447d7a8d81e498c228dba827bf8f35ea64e80e85cf24da3ebcb"
+    },
+    {
+      "clips": 4,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-burst-catalog.jsonl.gz",
+      "recordings": 4,
+      "sha256": "f6f30ee6e412d3665a211fe9f4dbd080e30f4b357be2f3f4a118d97f242df516"
     }
   ],
   "version": 1,
   "withhold": {
     "clips": 94,
-    "path": "review/dec12/spot8/withhold.json",
-    "sha256": "58249ff6e69a91d6cca24708e1638a18ed62a4d15eb958e6e8b6768bdf03ffb0"
+    "path": "review/dec12/spot9/withhold.json",
+    "sha256": "ec1f33162fff377cc01b92128f5f22d46ad2f1a87a34fdfaebc83c5cfc38e19f"
   }
 }

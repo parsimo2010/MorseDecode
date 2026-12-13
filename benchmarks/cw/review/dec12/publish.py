@@ -172,6 +172,7 @@ def audit_stages(names):
         ("hdsdr-deep", ["spot6"]),
         ("wide", ["spot7"]),
         ("wide-sweeps", ["spot8"]),
+        ("hdsdr-burst", ["spot9"]),
     ]
     stages = ["spot"]
     missing = None

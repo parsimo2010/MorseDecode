@@ -1,0 +1,12 @@
+{
+  "catalog": "f6f30ee6e412d3665a211fe9f4dbd080e30f4b357be2f3f4a118d97f242df516",
+  "files": [
+    {
+      "asset": "hdsdr-burst-audio-001.zip",
+      "count": 4,
+      "sha256": "375a3081c196f4e23d8dcdff955cc41b2863629c26c1ab16bc5edd5ffcec70f7",
+      "size": 98207
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

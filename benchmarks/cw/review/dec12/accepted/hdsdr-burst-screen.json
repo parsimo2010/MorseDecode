@@ -1,0 +1,44 @@
+{
+  "catalog": "f6f30ee6e412d3665a211fe9f4dbd080e30f4b357be2f3f4a118d97f242df516",
+  "checked": 4,
+  "evidence": "f75c288c137a3a612c7b60ac22ca1430040394efbfb7bac2e28f018b04e55098",
+  "flags": [
+    {
+      "contrast_db": 30.96,
+      "correlation": -0.4174,
+      "delta": -191.72,
+      "flag": true,
+      "id": "r12-8ee36a3ef8745d0e82b0",
+      "relative_db": -8.64,
+      "split": "train"
+    }
+  ],
+  "ledger": "3c0ab1bd88acc3144d441197b8746a75911b221a90d4318a4bac59a56e759750",
+  "report": {
+    "train": {
+      "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+        "clips": 2,
+        "drift": 2,
+        "fast": 1,
+        "frames": 13849,
+        "nearby-carrier": 1,
+        "symbols": 4,
+        "unclassified": 1
+      },
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 1,
+        "drift": 1,
+        "frames": 22016,
+        "symbols": 2,
+        "unclassified": 1
+      },
+      "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+        "clips": 1,
+        "drift": 1,
+        "frames": 14262,
+        "symbols": 2,
+        "unclassified": 1
+      }
+    }
+  }
+}
