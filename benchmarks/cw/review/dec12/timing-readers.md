@@ -38,3 +38,24 @@ The confirmed setting retains 13.84% of 139,257 expected marks. Of the 15 failed
 Reconstruct the controls with `reader_controls` using `--first 908351 --cycles 6` under `WORK/reader-timing-more` and `--first 941231 --cycles 2` under `WORK/reader-confirm`. With the original O and P methods process the respective anonymous PCM sets, then check the individual digests in the [extended evidence package](readers-op-extension.json). Run `timing_extension` actions `prepare`, `fit`, `dev` and `check` before `timing_confirm --work WORK`. Keep all original and follow-up calibration material. Both independent readings are required even for candidates where the first attempt fails.
 
 Use `pair_reads --pair op`, then `faint_field --timing --expanded` on the entire pack and `evidence_package --timing` before selecting clips. The report identifies the fitted model, its original test, the fresh confirmation and both actual limits. For overlap checks use [confirmed_field](confirmed_field.py) with the [resolution](resolve.py) arguments `--timing --exclude`, including every relevant prior selection. This verifies the confirmation against the full registered procedure, both ledgers and the evidence manifest before invoking the unchanged resolver.
+
+### Where copy is lost
+
+The [attrition study](reading_ceiling.py) matches each individual attempt one to one with the timed reference before imposing reporting thresholds. The [full counts](timing-ceiling.json) include both uncertain attempts and explicit abstentions. Each column counts correct timed symbols, including all pulse edges within 35 ms.
+
+| Band or condition | Expected | At least one attempt | Both attempts | Both individually credible | Aligned | Proposed | Retained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 139,257 | 58,593 | 40,421 | 31,511 | 31,412 | 26,968 | 19,268 |
+| At most 1 dB | 79,545 | 10,970 | 3,136 | 870 | 876 | 478 | 117 |
+| −8 dB | 19,876 | 80 | 0 | 0 | 0 | 0 | 0 |
+| −5 dB | 19,894 | 789 | 74 | 2 | 2 | 0 | 0 |
+| −2 dB | 19,869 | 3,143 | 599 | 88 | 90 | 28 | 0 |
+| +1 dB | 19,906 | 6,958 | 2,463 | 780 | 784 | 450 | 117 |
+| 5 and 9 WPM | 5,790 | 2,877 | 1,405 | 1,178 | 1,203 | 987 | 599 |
+| 55, 68 and 80 WPM | 85,662 | 32,727 | 23,096 | 17,494 | 17,437 | 14,974 | 10,779 |
+| Erratic | 20,205 | 5,530 | 3,179 | 1,324 | 1,322 | 739 | 29 |
+| Hesitation | 16,454 | 5,958 | 3,351 | 2,416 | 2,412 | 1,687 | 223 |
+
+“Both individually credible” counts the intersection of the readers' separately verified reports. “Aligned” measures agreement after averaging their paired edge estimates. A pair can pass the 35 ms error limit even if one edge previously fell just outside it. This explains small increases between those two columns.
+
+At −8 dB these readers never even attempted the same correct mark. Changing the final acceptance test alone could not solve this. At erratic timings, hundreds of correct agreements did reach the last filter. Improving how the reader models uncertainty in the gap and the keying rhythm may help. The measurements are on already tuned simulated channels, so none of this attrition can be attributed to failing to find the carrier in a wide recording.
