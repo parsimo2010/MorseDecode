@@ -67,26 +67,27 @@ def history(path):
     return table
 
 
-def index_groups(db, work, pack, stats, supplementary=False, faint=False):
+def index_groups(db, work, pack, stats, supplementary=False, faint=False, timing=False):
     """Join the blind decisions to physical locations after the reader locks exist."""
     directory = folder(work, pack)
-    if supplementary and faint:
+    if sum((supplementary, faint, timing)) > 1:
         raise ValueError("Select a single sealed reader pair")
-    lock = ROOT / (pack + ("-gh" if faint else "") + "-read-lock.json")
-    stem = "faint" if faint else "corroborated" if supplementary else "decisions"
+    pair = "op" if timing else "gh" if faint else ""
+    lock = ROOT / (pack + ("-" + pair if pair else "") + "-read-lock.json")
+    stem = "timing" if timing else "faint" if faint else "corroborated" if supplementary else "decisions"
     decisions = directory / (stem + ".jsonl.gz")
     report = load_json(directory / (stem + ".json"))
     if report["reader_lock"] != digest(lock) or report["ledger_sha256"] != digest(decisions):
         raise ValueError("Unsealed observations or decisions")
     stats[pack] = dict(reader_lock=digest(lock), ledger=report["ledger_sha256"])
-    if faint:
+    if pair:
         if (
-            report["model"] != digest(ROOT / "faint-veto.json")
-            or report["test"] != digest(ROOT / "faint-check.json")
-            or report["input_ledger"] != digest(directory / "faint-proposed.jsonl.gz")
+            report["model"] != digest(ROOT / (stem + "-veto.json"))
+            or report["test"] != digest(ROOT / (stem + "-check.json"))
+            or report["input_ledger"] != digest(directory / (stem + "-proposed.jsonl.gz"))
         ):
-            raise ValueError("Changed weak-signal calibration or original decisions")
-        stats[pack].update(veto=report["model"], readers="gh")
+            raise ValueError("Changed reader calibration or original decisions")
+        stats[pack].update(veto=report["model"], readers=pair)
     if supplementary:
         additional = digest(ROOT / (pack + "-cd-read-lock.json"))
         if report["extra_lock"] != additional:
@@ -117,18 +118,18 @@ def index_groups(db, work, pack, stats, supplementary=False, faint=False):
                 c["pack"] = pack
                 if supplementary:
                     c["supplement"] = True
-                if faint:
-                    c["faint"] = True
+                if pair:
+                    c[stem] = True
                 c["tuning"] = c["center"] + c["k"] / c["n"]
                 for i, group in enumerate(row["agreed"]):
                     keys = group["keys"]
                     key = f"{pack}/{row['id']}/{i}/{c['stream']}/{c['first']}/{c['center']}/{c['k']}"
                     if supplementary:
                         key = key + "/supplement/" + group["readers"]
-                    if faint:
-                        if group["readers"] != "gh":
+                    if pair:
+                        if group["readers"] != pair:
                             raise ValueError("Changed independent reading")
-                        key = key + "/faint/gh"
+                        key = key + "/" + stem + "/" + pair
                     datum = dict(ref=key, channel=c, group=group)
                     t0 = c["first"] / RATE + start(keys[0])
                     t1 = c["first"] / RATE + end(keys[-1])
@@ -454,9 +455,10 @@ def main():
     extra = p.add_mutually_exclusive_group()
     extra.add_argument("--supplement", action="store_true")
     extra.add_argument("--faint", action="store_true")
+    extra.add_argument("--timing", action="store_true")
     p.add_argument("--exclude", nargs="+", type=Path, default=[])
     args = p.parse_args()
-    if (args.supplement or args.faint) and not args.exclude:
+    if (args.supplement or args.faint or args.timing) and not args.exclude:
         p.error("Include all overlapping prior selection ledgers with --exclude")
     args.out.mkdir(exist_ok=True, parents=True)
     reports = {}
@@ -465,7 +467,7 @@ def main():
         db.execute("DROP TABLE IF EXISTS witnesses")
         db.execute("CREATE TABLE witnesses(source text, t0 real, t1 real, payload blob)")
         for pack in args.packs:
-            index_groups(db, args.work, pack, reports, args.supplement, args.faint)
+            index_groups(db, args.work, pack, reports, args.supplement, args.faint, args.timing)
         db.execute("CREATE INDEX origin ON witnesses(source)")
         db.commit()
         prior = index_prior(db, args.exclude)

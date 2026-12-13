@@ -17,8 +17,8 @@ def check(path, stamp):
         raise ValueError("Incorrect evidence checksum for " + path.name)
 
 
-def read_files(folder, work, name, supplement, faint=False):
-    pair = "gh" if faint else "cd" if supplement else "ab"
+def read_files(folder, work, name, supplement, faint=False, timing=False):
+    pair = "op" if timing else "gh" if faint else "cd" if supplement else "ab"
     suffix = "" if pair == "ab" else "-" + pair
     lock = ROOT / (name + suffix + "-read-lock.json")
     meta = load_json(lock)
@@ -36,6 +36,8 @@ def read_files(folder, work, name, supplement, faint=False):
         stems += [stem.replace("supplement", "corroborated") for stem in stems]
     if faint:
         stems = ["faint-proposed", "faint"]
+    if timing:
+        stems = ["timing-proposed", "timing"]
     for stem in stems:
         report = folder / (stem + ".json")
         ledger = folder / (stem + ".jsonl.gz")
@@ -75,14 +77,14 @@ def write_part(path, sources):
     return dict(asset=path.name, sha256=digest(path), size=path.stat().st_size, members=records)
 
 
-def prepare(out, name, readers, assets, supplement=False, faint=False):
+def prepare(out, name, readers, assets, supplement=False, faint=False, timing=False):
     folder = out if name == "primary" else out / name
-    stem = name + ("-gh" if faint else "-cd" if supplement else "") + "-evidence"
+    stem = name + ("-op" if timing else "-gh" if faint else "-cd" if supplement else "") + "-evidence"
     assets.mkdir(exist_ok=True, parents=True)
     sources = {}
     size = 0
     parts = []
-    for path in read_files(folder, readers, name, supplement, faint):
+    for path in read_files(folder, readers, name, supplement, faint, timing):
         n = path.stat().st_size
         if n > 1_950_000_000:
             raise ValueError("Split the ledger at JSON lines before release")
@@ -136,12 +138,13 @@ if __name__ == "__main__":
     group = ap.add_mutually_exclusive_group()
     group.add_argument("--supplement", action="store_true")
     group.add_argument("--faint", action="store_true")
+    group.add_argument("--timing", action="store_true")
     ap.add_argument("--decisions", action="store_true")
     args = ap.parse_args()
     for pack in args.names:
         if args.decisions and pack.replace("-", "").isalnum():
             decisions(args.out, pack, args.assets)
         elif not args.decisions and pack in PACKS and args.readers:
-            prepare(args.out, pack, args.readers, args.assets, args.supplement, args.faint)
+            prepare(args.out, pack, args.readers, args.assets, args.supplement, args.faint, args.timing)
         else:
             ap.error("Expected decisions or a registered search pack and reader directory")

@@ -340,7 +340,7 @@ class Confidence:
         return 1 / (1 + math.exp(-s))
 
 
-def fit(old, new, destination):
+def fit(old, new, destination, validation_first=796359):
     """Use independent random signal generation for calibration and final checks."""
     import sklearn
     from sklearn.ensemble import HistGradientBoostingClassifier
@@ -350,7 +350,7 @@ def fit(old, new, destination):
     keys = []
     for path in (old, new):
         for g in read_line(path):
-            if g["seed"] >= 796359:
+            if g["seed"] >= validation_first:
                 continue
             for key in g["keys"]:
                 if not keys:
@@ -387,7 +387,7 @@ def fit(old, new, destination):
         positives=sum(labels),
         parameters=params,
         measurements=[digest(old), digest(new)],
-        validation_first=796359,
+        validation_first=validation_first,
         intercept=float(model._baseline_prediction[0, 0]),
         trees=trees,
     )

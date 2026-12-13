@@ -1,4 +1,4 @@
-"""Ordered multi-process adapter for the released independent G or H reader.
+"""Ordered multi-process adapter for the released independent G, H, O or P reader.
 
 Each process imports just one reader from its own supplied source directory.
 No ledger, answer key, catalog or decoder is given to that reader. Reproduce
@@ -117,7 +117,7 @@ def score(audio, out, method, side, workers, expected, match):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("side", choices=("g", "h"))
+    p.add_argument("side", choices=("g", "h", "o", "p"))
     p.add_argument("method", type=Path)
     p.add_argument("audio", type=Path)
     p.add_argument("output", type=Path)

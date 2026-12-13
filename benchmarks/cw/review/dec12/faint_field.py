@@ -22,24 +22,48 @@ from .resolve import folder, load_json
 from .survey import ROOT, digest
 
 
-def initialize(directory, model):
-    global BLIND, CONNECTION, VETO
-    CONNECTION = open_db(directory / "frozen-gh.sqlite3")
+def initialize(directory, model, pair="gh"):
+    global BLIND, CONNECTION, VETO, REVIEW, RETAIN
+    CONNECTION = open_db(directory / ("frozen-" + pair + ".sqlite3"))
     CONNECTION.execute("PRAGMA cache_size=-20000")
     BLIND = directory / "blind/audio"
-    VETO = Confidence(model)
+    if pair == "op":
+        from . import timing_review
+
+        VETO = timing_review.load_models(model)
+        REVIEW, RETAIN = timing_review.review, timing_review.retained
+    else:
+        VETO = Confidence(model)
+        REVIEW, RETAIN = review, retained
 
 
 def reconcile(ident):
     duration, g, h = lookup(CONNECTION, ident)
-    row = review(g, h, duration, BLIND / (ident + ".wav"))
+    row = REVIEW(g, h, duration, BLIND / (ident + ".wav"))
     row["attempts"] = [len(g["chars"]), len(h["chars"])]
-    kept = retained(row, VETO)
+    kept = RETAIN(row, VETO)
     return row, kept
 
 
-def calibration(path, audit):
+def calibration(path, audit, timing=False):
     record = load_json(audit)
+    if timing:
+        from . import timing_review
+
+        if (
+            record["veto"] != digest(path)
+            or record["limit"] != timing_review.LIMIT
+            or record["gap_limit"] != timing_review.GAP
+            or record["first_seed"] != timing_review.DIVIDE
+            or record["review"] != digest(ROOT / "timing_review.py")
+            or record["methods"]
+            != {
+                name: digest(ROOT / (name + ".py"))
+                for name in ("consensus", "corroboration", "faint_review")
+            }
+        ):
+            raise ValueError("Timing model, thresholds or signal processing changed")
+        return load_json(path)
     if (
         record["veto"] != digest(path)
         or record["limit"] != LIMIT
@@ -49,11 +73,11 @@ def calibration(path, audit):
     return load_json(path)
 
 
-def observations(directory, freeze, pack):
+def observations(directory, freeze, pack, pair="gh"):
     expected = load_json(freeze)
-    with closing(open_db(directory / "frozen-gh.sqlite3")) as db:
+    with closing(open_db(directory / ("frozen-" + pair + ".sqlite3"))) as db:
         meta = json.loads(db.execute("SELECT data FROM metadata").fetchone()[0])
-        if meta != expected or meta["readers"] != "gh" or meta["survey"] != pack:
+        if meta != expected or meta["readers"] != pair or meta["survey"] != pack:
             raise ValueError("Changed blind observation pack")
         ids = [
             row[0] for row in db.execute("SELECT id FROM recordings WHERE synthetic=0 ORDER BY rowid")
@@ -63,7 +87,7 @@ def observations(directory, freeze, pack):
     return ids
 
 
-def collect(results, raw_path, kept_path):
+def collect(results, raw_path, kept_path, pair="gh"):
     raw_totals, totals, failed = Counter(), Counter(), Counter()
     with compressed(raw_path) as first, compressed(kept_path) as final:
         for raw, kept in results:
@@ -73,8 +97,10 @@ def collect(results, raw_path, kept_path):
                 count.update(
                     dict(
                         windows=1,
-                        heard_g=int(raw["attempts"][0] > 0),
-                        heard_h=int(raw["attempts"][1] > 0),
+                        **{
+                            "heard_" + name: int(attempts > 0)
+                            for name, attempts in zip(pair, raw["attempts"], strict=True)
+                        },
                         detected=int(bool(entry["agreed"])),
                         groups=len(entry["agreed"]),
                         keys=sum(len(g["keys"]) for g in entry["agreed"]),
@@ -93,23 +119,27 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--name", choices=PACKS, required=True)
     p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--timing", action="store_true")
     args = p.parse_args()
-    model = ROOT / "faint-veto.json"
-    test = ROOT / "faint-check.json"
-    data = calibration(model, test)
+    pair, stem = ("op", "timing") if args.timing else ("gh", "faint")
+    model = ROOT / (stem + "-veto.json")
+    test = ROOT / (stem + "-check.json")
+    data = calibration(model, test, args.timing)
     directory = folder(args.out, args.name)
-    freeze = ROOT / (args.name + "-gh-read-lock.json")
-    ids = observations(directory, freeze, args.name)
-    raw_path = directory / "faint-proposed.jsonl.gz"
-    kept_path = directory / "faint.jsonl.gz"
-    with ProcessPoolExecutor(args.workers, initializer=initialize, initargs=(directory, data)) as pool:
+    freeze = ROOT / (args.name + "-" + pair + "-read-lock.json")
+    ids = observations(directory, freeze, args.name, pair)
+    raw_path = directory / (stem + "-proposed.jsonl.gz")
+    kept_path = directory / (stem + ".jsonl.gz")
+    with ProcessPoolExecutor(
+        args.workers, initializer=initialize, initargs=(directory, data, pair)
+    ) as pool:
         results = pool.map(reconcile, ids, chunksize=8, buffersize=32)
-        raw_totals, totals, failed = collect(results, raw_path, kept_path)
+        raw_totals, totals, failed = collect(results, raw_path, kept_path, pair)
     if totals["windows"] != len(ids) or totals["keys"] > raw_totals["keys"]:
         raise ValueError("Unexpected coverage")
     base = dict(name=args.name, reader_lock=digest(freeze), items=len(ids))
     write(
-        directory / "faint-proposed.json",
+        directory / (stem + "-proposed.json"),
         dict(**base, ledger_sha256=digest(raw_path), totals=raw_totals, reasons=failed),
     )
     report = dict(
@@ -119,9 +149,11 @@ def main():
         input_ledger=digest(raw_path),
         model=digest(model),
         test=digest(test),
-        limit=LIMIT,
+        limit=load_json(test)["limit"],
     )
-    write(directory / "faint.json", report)
+    if args.timing:
+        report["gap_limit"] = load_json(test)["gap_limit"]
+    write(directory / (stem + ".json"), report)
     print(totals, flush=True)
 
 

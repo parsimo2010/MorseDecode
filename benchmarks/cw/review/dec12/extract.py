@@ -67,6 +67,8 @@ def descriptor(src, c, path):
         key += ":supplement"
     if c.get("faint"):
         key += ":faint"
+    if c.get("timing"):
+        key += ":timing"
     name = "d12-" + hashlib.sha256(key.encode()).hexdigest()[:20]
     channel = dict(
         capture_file=src["file"],
@@ -101,6 +103,8 @@ def descriptor(src, c, path):
         channel["supplement"] = True
     if c.get("faint"):
         channel["faint"] = True
+    if c.get("timing"):
+        channel["timing"] = True
     if src.get("frequency_uncertainty_hz"):
         channel["frequency_uncertainty_hz"] = src["frequency_uncertainty_hz"]
     recording = dict(
