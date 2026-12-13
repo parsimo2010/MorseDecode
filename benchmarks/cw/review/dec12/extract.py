@@ -65,6 +65,8 @@ def descriptor(src, c, path):
     key = ":".join(str(c[k]) for k in ("source", "first", "stop", "stream", "id", "center", "k"))
     if c.get("supplement"):
         key += ":supplement"
+    if c.get("faint"):
+        key += ":faint"
     name = "d12-" + hashlib.sha256(key.encode()).hexdigest()[:20]
     channel = dict(
         capture_file=src["file"],
@@ -97,6 +99,8 @@ def descriptor(src, c, path):
         channel["event"] = src["event"]
     if c.get("supplement"):
         channel["supplement"] = True
+    if c.get("faint"):
+        channel["faint"] = True
     if src.get("frequency_uncertainty_hz"):
         channel["frequency_uncertainty_hz"] = src["frequency_uncertainty_hz"]
     recording = dict(

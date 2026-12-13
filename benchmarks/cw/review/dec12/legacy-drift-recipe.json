@@ -1,0 +1,9 @@
+{
+  "previous": {
+    "legacy": "9a6f345e27c0cfdcc37d9fbf9fd2595d2541b0349408e810d723968432759c12"
+  },
+  "registry": "02d20759630b922e5ec0f975a984b4bbfb6084587a37bd231a2c46ba780a7da9",
+  "threshold": 16,
+  "width": 184,
+  "implementation": "8d7ddf59d3eb18e66a10ddd8eed7d8d7fbdc977e94b17226e0136f8b2ceaeb4c"
+}

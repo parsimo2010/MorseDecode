@@ -142,7 +142,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--name", choices=PACKS, required=True)
-    p.add_argument("--pair", choices=("ab", "cd"), default="ab")
+    p.add_argument("--pair", choices=("ab", "cd", "gh"), default="ab")
     p.add_argument("--reads", nargs=2, type=Path)
     readers(p.parse_args())
 

@@ -1,0 +1,9 @@
+{
+  "previous": {
+    "external": "db8b1d46cf873627abb9e9428ea617dcdd07e56e6cd1b3457dfbd6e0143e9a88"
+  },
+  "registry": "a0bd6c03d28eb7b16a0092eef8157f2a6936ac4307f48998e8aa4d7b64c8ae2b",
+  "threshold": 16,
+  "width": 184,
+  "implementation": "8d7ddf59d3eb18e66a10ddd8eed7d8d7fbdc977e94b17226e0136f8b2ceaeb4c"
+}

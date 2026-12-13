@@ -1,0 +1,261 @@
+{
+  "total": {
+    "tiles": 3697,
+    "time_frequency_cells": 40067941742355,
+    "drift": 39857,
+    "channels": 39857
+  },
+  "files": {
+    "eu-hf-cw-2012-sn7q.wav": {
+      "tiles": 436,
+      "time_frequency_cells": 2678510592000,
+      "drift": 1370,
+      "channels": 1370
+    },
+    "wae-cw-2013-sn0hq.wav": {
+      "tiles": 218,
+      "time_frequency_cells": 1336338432000,
+      "drift": 1074,
+      "channels": 1074
+    },
+    "cqww-2013-cw-sn7q.wav": {
+      "tiles": 218,
+      "time_frequency_cells": 1336338432000,
+      "drift": 1029,
+      "channels": 1029
+    },
+    "arrl-2014-cw-sn7q.wav": {
+      "tiles": 218,
+      "time_frequency_cells": 1336338432000,
+      "drift": 1319,
+      "channels": 1319
+    },
+    "cqww-2014-cw-sn7q.wav": {
+      "tiles": 16,
+      "time_frequency_cells": 508032000000,
+      "drift": 62,
+      "channels": 62
+    },
+    "iaru-2015-cw-sn7q.wav": {
+      "tiles": 218,
+      "time_frequency_cells": 1336338432000,
+      "drift": 1483,
+      "channels": 1483
+    },
+    "arrl-dx-cw-2022.wav": {
+      "tiles": 226,
+      "time_frequency_cells": 1905949508560,
+      "drift": 881,
+      "channels": 881
+    },
+    "arrl-sweepstakes-cw-2023.wav": {
+      "tiles": 226,
+      "time_frequency_cells": 1905949508560,
+      "drift": 1089,
+      "channels": 1089
+    },
+    "cq-ww-cw-2022.wav": {
+      "tiles": 226,
+      "time_frequency_cells": 1905949508560,
+      "drift": 1911,
+      "channels": 1911
+    },
+    "g6nhu-1.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 17877632850,
+      "drift": 4,
+      "channels": 4
+    },
+    "g6nhu-2.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 33570816300,
+      "drift": 10,
+      "channels": 10
+    },
+    "1dWFYdIJQP1RXitPrV3xpAs06-zX5lw68.wav": {
+      "tiles": 9,
+      "time_frequency_cells": 53574240000,
+      "drift": 38,
+      "channels": 38
+    },
+    "1J4-iANQFrqGPn7Xc35yvRp0vfFwQN5Fe.wav": {
+      "tiles": 26,
+      "time_frequency_cells": 154222248000,
+      "drift": 138,
+      "channels": 138
+    },
+    "10RNDVlzFh9IuizkYh_3y3QZxxZ3omQl7.wav": {
+      "tiles": 24,
+      "time_frequency_cells": 142069248000,
+      "drift": 167,
+      "channels": 167
+    },
+    "1WsgxqDUsamKBtMPx6hi_go0saf44cdwl.wav": {
+      "tiles": 19,
+      "time_frequency_cells": 114158592000,
+      "drift": 95,
+      "channels": 95
+    },
+    "1PBBDgIiUIfa_dPMX1qvNtIMsVGHSRbLl.wav": {
+      "tiles": 56,
+      "time_frequency_cells": 338646528000,
+      "drift": 376,
+      "channels": 376
+    },
+    "1CnCoqxX8UJZCBFJ9LjKZL6a2CgqRratc.wav": {
+      "tiles": 41,
+      "time_frequency_cells": 249440256000,
+      "drift": 279,
+      "channels": 279
+    },
+    "1CJKewOnjIO9wNauAePYuGIgJeWNB-cYZ.wav": {
+      "tiles": 52,
+      "time_frequency_cells": 319168512000,
+      "drift": 287,
+      "channels": 287
+    },
+    "14UX3S9q5Hf6N4ItPIVyAUK3q2mA7iJx-.wav": {
+      "tiles": 14,
+      "time_frequency_cells": 85542912000,
+      "drift": 121,
+      "channels": 121
+    },
+    "1olU-Dp8oxob4S3L7nfUvg-07uzZI38FF.wav": {
+      "tiles": 12,
+      "time_frequency_cells": 72023040000,
+      "drift": 74,
+      "channels": 74
+    },
+    "1TgFL1SMi7AJEXfTD3fYLN-rj_rmfO_rZ.wav": {
+      "tiles": 16,
+      "time_frequency_cells": 97030656000,
+      "drift": 135,
+      "channels": 135
+    },
+    "1T8B7SNZ6A2CXU35VCp_QyIQnGpjoTS4V.wav": {
+      "tiles": 47,
+      "time_frequency_cells": 288479232000,
+      "drift": 411,
+      "channels": 411
+    },
+    "1hodCBUd3UCxIQEMGNvPeSQaopTabJQEa.wav": {
+      "tiles": 27,
+      "time_frequency_cells": 164143584000,
+      "drift": 218,
+      "channels": 218
+    },
+    "1HHEFJkdJfF41CVOuguzjhOOBHL-MUeq0.wav": {
+      "tiles": 95,
+      "time_frequency_cells": 580190208000,
+      "drift": 1070,
+      "channels": 1070
+    },
+    "1tcPFutkOtdQdBwq8iaUyStqZ4HVNqJ87.wav": {
+      "tiles": 37,
+      "time_frequency_cells": 226008576000,
+      "drift": 271,
+      "channels": 271
+    },
+    "188SuSeLoElXbZ8ighR6lLo-23Jg0y0Z4.wav": {
+      "tiles": 205,
+      "time_frequency_cells": 1258730496000,
+      "drift": 1498,
+      "channels": 1498
+    },
+    "18Vt4PMK7yIpsU7x4fpkjuk-LKgWn7Plq.wav": {
+      "tiles": 197,
+      "time_frequency_cells": 1206296064000,
+      "drift": 1607,
+      "channels": 1607
+    },
+    "18ZKBwgSKvz73n40czSc_Lo1hgHjIow0O.wav": {
+      "tiles": 81,
+      "time_frequency_cells": 491539968000,
+      "drift": 692,
+      "channels": 692
+    },
+    "18qMvES5a4O48y1dy6mF37tCG7nHfxzom.wav": {
+      "tiles": 36,
+      "time_frequency_cells": 218985984000,
+      "drift": 333,
+      "channels": 333
+    },
+    "1QNyIbXUJclcUpPNepmkhYVjYwZtwvX1O.wav": {
+      "tiles": 88,
+      "time_frequency_cells": 539896320000,
+      "drift": 645,
+      "channels": 645
+    },
+    "1QUwGpS1jkx-_N_7Gd_ETKRjg2Y-RuKPi.wav": {
+      "tiles": 67,
+      "time_frequency_cells": 408250368000,
+      "drift": 511,
+      "channels": 511
+    },
+    "1QrHeONCmGSGkV_tn5437uNAQLIkQGc4s.wav": {
+      "tiles": 12,
+      "time_frequency_cells": 67640832000,
+      "drift": 89,
+      "channels": 89
+    },
+    "1SlxBw-jpIdUgjYcaVkeq60PRWb8p9w2c.wav": {
+      "tiles": 97,
+      "time_frequency_cells": 593823744000,
+      "drift": 619,
+      "channels": 619
+    },
+    "1dqrboOnAbK3ZVhh0FtGXU6qHOeF-JEjR.wav": {
+      "tiles": 37,
+      "time_frequency_cells": 224031744000,
+      "drift": 135,
+      "channels": 135
+    },
+    "17_GpOgBFEbiq2zhCUqL-069Cr8nNaymP.wav": {
+      "tiles": 52,
+      "time_frequency_cells": 313694208000,
+      "drift": 256,
+      "channels": 256
+    },
+    "miami.wav": {
+      "tiles": 13,
+      "time_frequency_cells": 417250937250,
+      "drift": 54,
+      "channels": 54
+    },
+    "florida.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 41732524575,
+      "drift": 21,
+      "channels": 21
+    },
+    "forty.wav": {
+      "tiles": 10,
+      "time_frequency_cells": 297173009700,
+      "drift": 212,
+      "channels": 212
+    },
+    "dk3qn-20090913.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 220200960000,
+      "drift": 333,
+      "channels": 333
+    },
+    "pe0fko-20080524.wav": {
+      "tiles": 171,
+      "time_frequency_cells": 8294793216000,
+      "drift": 15173,
+      "channels": 15173
+    },
+    "kc2lrc-20170821.wav": {
+      "tiles": 145,
+      "time_frequency_cells": 8288010240000,
+      "drift": 3767,
+      "channels": 3767
+    }
+  },
+  "unique_wavs": 39857,
+  "verified_pcm": true,
+  "survey_sha256": "07e51d0c91daee9075f0471a6463f0e90b3b6f1f93c9f72efaecbab0d942c7cb",
+  "source_lock": "a0bd6c03d28eb7b16a0092eef8157f2a6936ac4307f48998e8aa4d7b64c8ae2b",
+  "sorted_ids_sha256": "c0ee1d83a9b895ced94c55cc3cdb53d561c498afe82e1bc9040052079cc793db"
+}

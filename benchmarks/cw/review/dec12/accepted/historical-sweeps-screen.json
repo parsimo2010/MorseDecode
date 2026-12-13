@@ -1,0 +1,42 @@
+{
+  "catalog": "34a7d5cec559b9d904ce4c11be899b3526ee018949049d18e81949f0085bf342",
+  "checked": 10,
+  "evidence": "39c8595ed9827a5f5f209fd4242e151e761885b73ef779e96410940fd80c2c8f",
+  "flags": [],
+  "ledger": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+  "report": {
+    "train": {
+      "2f9cc6e431ef622bc9af07bae8f52cdc443f4d5060f0c9f0db8e2e81efa9a720": {
+        "clips": 4,
+        "drift": 4,
+        "frames": 38525,
+        "low-snr": 1,
+        "symbols": 13,
+        "unclassified": 3
+      },
+      "4d66a49c12c24ec09fbf66c26668ae900749cb93e443b290c88eda50ec137efc": {
+        "clips": 1,
+        "drift": 1,
+        "frames": 35710,
+        "symbols": 6,
+        "unclassified": 1
+      },
+      "4f034931a6eef628b68c78d48fb1071bb227d94d94e4a52e0a670847fc2aca8d": {
+        "clips": 4,
+        "drift": 4,
+        "frames": 36981,
+        "low-snr": 2,
+        "nearby-carrier": 1,
+        "symbols": 10,
+        "unclassified": 2
+      },
+      "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4": {
+        "clips": 1,
+        "drift": 1,
+        "frames": 9087,
+        "low-snr": 1,
+        "symbols": 2
+      }
+    }
+  }
+}

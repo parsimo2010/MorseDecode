@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "noise-drift-evidence-01.zip",
+      "members": {
+        "decisions.json": "13bee90b43ac1b5d26649c2ec7ea9217e0030c747380db4a8a69697e84fd6590",
+        "decisions.jsonl.gz": "00e93c3ffdbe8ef96e974d4b160b83245ba2ef076701eed2eacf8b47eefd620d",
+        "noise-drift-read-lock.json": "1d196059cad51cc6db79bd5c99d22766404e7a30ab42be32d89b7ab93366a5f4",
+        "reader-a/reads.jsonl.gz": "4a91209cfa118bc48fe109b6ee713edf0afd535f5bf29d3eca7c5e9b7392494f",
+        "reader-b/reads.jsonl.gz": "cbd23ef3ad3897e4f93772f39d4b67a5fb3eb6e07a96389fc1279974182bdff1"
+      },
+      "sha256": "8370dc8ddb99f32f1250386c3f2cb8d0ca35840ffc29f6f96d22a20cbe82ccf7",
+      "size": 35185
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

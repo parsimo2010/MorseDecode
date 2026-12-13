@@ -1,0 +1,201 @@
+{
+  "total": {
+    "tiles": 1188,
+    "time_frequency_cells": 74953840731000,
+    "drift": 29620,
+    "channels": 29620
+  },
+  "files": {
+    "gqrx_20261122_235106_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 28971648000,
+      "drift": 2,
+      "channels": 2
+    },
+    "gqrx_20261122_235137_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 13636224000,
+      "drift": 1,
+      "channels": 1
+    },
+    "gqrx_20261122_235226_14030700.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 8671872000,
+      "drift": 1,
+      "channels": 1
+    },
+    "gqrx_20261122_235235_14030700.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 52269696000,
+      "drift": 3,
+      "channels": 3
+    },
+    "gqrx_20261123_000356_14029600.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 41554560000,
+      "drift": 1,
+      "channels": 1
+    },
+    "gqrx_20261123_000455_14030500.wav": {
+      "tiles": 1,
+      "time_frequency_cells": 29414016000,
+      "drift": 2,
+      "channels": 2
+    },
+    "gqrx_20261123_000603_14122600.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 68070096000,
+      "drift": 9,
+      "channels": 9
+    },
+    "gqrx_20261123_000841_14033600-IQ-80k.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 385154160000,
+      "drift": 161,
+      "channels": 161
+    },
+    "gqrx_20261123_001221_14026400-USB-39_9k.wav": {
+      "tiles": 5,
+      "time_frequency_cells": 179551632000,
+      "drift": 84,
+      "channels": 84
+    },
+    "gqrx_20261123_001614_14026400-USB-39_9k-noagc.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 85523856000,
+      "drift": 51,
+      "channels": 51
+    },
+    "gqrx_20261123_001827_14033400-IQ-80k-noagc.wav": {
+      "tiles": 4,
+      "time_frequency_cells": 280460064000,
+      "drift": 108,
+      "channels": 108
+    },
+    "gqrx_20261123_014653_132062140_125000_fc.raw": {
+      "tiles": 21,
+      "time_frequency_cells": 1270479125000,
+      "drift": 466,
+      "channels": 466
+    },
+    "gqrx_20261129_144544_139052680_125000_fc.raw": {
+      "tiles": 24,
+      "time_frequency_cells": 1517812000000,
+      "drift": 863,
+      "channels": 863
+    },
+    "gqrx_20261129_145019_132055620_125000_fc.raw": {
+      "tiles": 36,
+      "time_frequency_cells": 2244082000000,
+      "drift": 1030,
+      "channels": 1030
+    },
+    "gqrx_20261129_170436_139052660_125000_fc.raw": {
+      "tiles": 66,
+      "time_frequency_cells": 4121295125000,
+      "drift": 2131,
+      "channels": 2131
+    },
+    "gqrx_20261129_175146_146224260_625000_fc.raw": {
+      "tiles": 150,
+      "time_frequency_cells": 9232569375000,
+      "drift": 3456,
+      "channels": 3456
+    },
+    "gqrx_20261129_180053_139270160_625000_fc.raw": {
+      "tiles": 150,
+      "time_frequency_cells": 9138978125000,
+      "drift": 3353,
+      "channels": 3353
+    },
+    "gqrx_20261129_180648_146245460_625000_fc.raw": {
+      "tiles": 180,
+      "time_frequency_cells": 10985543125000,
+      "drift": 4365,
+      "channels": 4365
+    },
+    "HDSDR_20261205_231914Z_7040kHz_RF.wav": {
+      "tiles": 68,
+      "time_frequency_cells": 4948623360000,
+      "drift": 1775,
+      "channels": 1775
+    },
+    "HDSDR_20261206_000459Z_7040kHz_RF.wav": {
+      "tiles": 270,
+      "time_frequency_cells": 19898499072000,
+      "drift": 7965,
+      "channels": 7965
+    },
+    "HDSDR_20261206_170425Z_14046kHz_RF.wav": {
+      "tiles": 138,
+      "time_frequency_cells": 10101522432000,
+      "drift": 3524,
+      "channels": 3524
+    },
+    "websdr_recording_2026-11-19T04_44_53Z_7031.0kHz.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 14625792000,
+      "drift": 8,
+      "channels": 8
+    },
+    "websdr_recording_2026-11-19T04_46_40Z_7034.0kHz.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 7593984000,
+      "drift": 6,
+      "channels": 6
+    },
+    "websdr_recording_2026-11-19T04_47_27Z_7031.0kHz.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 7243776000,
+      "drift": 11,
+      "channels": 11
+    },
+    "websdr_recording_2026-11-19T04_49_04Z_7029.0kHz.wav": {
+      "tiles": 3,
+      "time_frequency_cells": 16533504000,
+      "drift": 23,
+      "channels": 23
+    },
+    "websdr_recording_2026-11-19T12_37_10Z_7115.0kHz.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 34477056000,
+      "drift": 17,
+      "channels": 17
+    },
+    "websdr_recording_2026-11-19T12_41_56Z_7116.0kHz.wav": {
+      "tiles": 9,
+      "time_frequency_cells": 50992128000,
+      "drift": 33,
+      "channels": 33
+    },
+    "websdr_recording_2026-11-19T12_46_25Z_7031.0kHz.wav": {
+      "tiles": 6,
+      "time_frequency_cells": 36099072000,
+      "drift": 17,
+      "channels": 17
+    },
+    "websdr_recording_2026-11-20T01_03_03Z_7047.5kHz.wav": {
+      "tiles": 10,
+      "time_frequency_cells": 59268096000,
+      "drift": 82,
+      "channels": 82
+    },
+    "websdr_recording_2026-11-20T01_09_28Z_7047.5kHz.wav": {
+      "tiles": 9,
+      "time_frequency_cells": 52254720000,
+      "drift": 49,
+      "channels": 49
+    },
+    "websdr_recording_2026-11-20T01_15_44Z_7025.5kHz.wav": {
+      "tiles": 7,
+      "time_frequency_cells": 42071040000,
+      "drift": 23,
+      "channels": 23
+    }
+  },
+  "unique_wavs": 29620,
+  "verified_pcm": true,
+  "survey_sha256": "4d1b57e28c5e698df6a4ef516d58147ed88f5c65fa168ce2aba5f50f7fb6fe61",
+  "source_lock": "02d20759630b922e5ec0f975a984b4bbfb6084587a37bd231a2c46ba780a7da9",
+  "sorted_ids_sha256": "88399089c4f31bd09d812a414d50f4d35734234fa2a1d1a28cea77aaffb92106"
+}

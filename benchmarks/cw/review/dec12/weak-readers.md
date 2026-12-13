@@ -1,0 +1,26 @@
+# Independent faint-signal readers
+
+Two fresh-context readers developed independent methods on anonymous 8 kHz waveforms with no production model, reference text, file map or access to each other. Both run offline. G estimates a changing carrier at 400 complex samples per second and uses a bank of 67 time scales, phase evidence, local occupancy and whole-symbol hypotheses. H tracks a narrow frequency ridge, integrates a complex pilot and marginalizes alternating marks and spaces over 64 speeds with both regular and elastic timing. Each keeps timed uncertain attempts. No lexical prior can promote an observation.
+
+The [source and calibration manifests](readers-gh.json) include the original implementations, each reader's own simulated study and the two locked blind ledgers. Both readers were frozen before running the [2,718 shared challenges](reader-control-evidence.json). The [parallel adapter](independent_copy.py) reproduced both compressed challenge files byte for byte. Off-air comparisons run on the full anonymous window, independently of success or failure of earlier readers.
+
+## Veto on shared challenges
+
+In the first 1,359 simulations only, use the true key pattern and times to check each proposal. Learn a veto on 6,344 matched key observations including 6,119 verified keys. Additional inputs include independent reader confidence, coherent energy on the mark and in adjacent silence, stability of carrier phase, and physical timing agreement. A score below 0.992 removes the observation. The procedure can never insert a missing mark. An unresolved space or an interrupted read breaks the passage. Short fragments require stronger acoustic support and a higher score. This postprocessing is for deciding which training labels merit consideration. It is absent from CWformer.
+
+The [held-back 1,359 simulations](faint-check.json) start with seed 796359. The denominator for recall is 69,363 keyed symbols. The negative set includes 225 unkeyed windows, nearby transmitters, keyed frequency shifts, impulses, noise and steady carriers. All readers were tested on the same realizations. An error includes disagreement in timed key evidence.
+
+| Stage | Verified / accepted | Wrong gaps / tested | Negative windows with a detection | Verified / accepted at ≤1 dB |
+| --- | ---: | ---: | ---: | ---: |
+| G credible | 12,373 / 14,164 | 209 / 9,772 | 0 | 2,661 / 3,276 |
+| H credible | 8,340 / 10,594 | 251 / 6,364 | 12 | 1,935 / 2,740 |
+| Proposed agreement | 4,819 / 5,031 | 55 / 3,988 | 0 | 858 / 919 |
+| After veto | 2,696 / 2,703 | 2 / 2,429 | 0 | 162 / 162 |
+
+The final 99.74% precision comes with just 3.89% recall before removing overlaps with other passes. Only 162 of 39,581 intended weak keys survive. The check recovered 17 keys at −2 dB and none at −5 or −8 dB. The other 145 weak keys were at +1 dB. In the simulated speed extremes, 154 passed at 9 WPM, none at 5 WPM and 15 at 80 WPM. Neither simulated bug nor strongly erratic sending yielded retained keys. Two incorrect keys in the eight accepted under hesitation illustrate the risk of conclusions from small cells. This benchmark is deliberately punishing. It shows a severe transcription bottleneck even when a search delivers the correct frequency. High search recall alone cannot guarantee reference coverage. The precision here describes these controls only.
+
+## Reproduction
+
+Generate both cycles with `python -m benchmarks.cw.review.dec12.reader_controls WORK/reader-new --first 795000 --cycles 2`. Use the compiled readers as documented in the source archives. The [ordered adapter](independent_copy.py) takes a reader letter, method directory, anonymous input folder and fresh output file. Pass `--expect 2718` and the corresponding `--match` digest from the frozen challenge. The two ledgers go in `WORK/reader-g` and `WORK/reader-h` as `reader-new-reads.jsonl.gz`. Use Python 3.14 with NumPy and SciPy.
+
+Run `python -m benchmarks.cw.review.dec12.faint_review ACTION --work WORK` with `prepare`, `fit` and `check` in order. Fitting also uses scikit-learn. Keep the exact [veto](faint-veto.json), [checks](faint-check.json) and script. For each off-air pack run both independently, use `pair_reads --pair gh`, then `faint_field` to produce the proposal and decision ledgers for every non-control window. Use `resolve --faint --exclude` with all relevant previous selections to exclude prior copy and disputed fragments. The selection and extraction code records the source clock, reader IDs, individual witnesses and confidence. Checksums for preserved field attempts and rejections accompany each pack.

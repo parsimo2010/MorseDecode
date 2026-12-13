@@ -1,0 +1,12 @@
+{
+  "catalog": "34a7d5cec559b9d904ce4c11be899b3526ee018949049d18e81949f0085bf342",
+  "files": [
+    {
+      "asset": "historical-sweeps-audio-001.zip",
+      "count": 10,
+      "sha256": "84a8da623da582ccb91af8073283f42eb8e5eddbbce858a3fc3570edb50adf0a",
+      "size": 228739
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

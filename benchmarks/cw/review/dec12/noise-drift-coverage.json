@@ -1,0 +1,33 @@
+{
+  "total": {
+    "tiles": 65,
+    "time_frequency_cells": 393394176000,
+    "drift": 286,
+    "channels": 286
+  },
+  "files": {
+    "noise_20m_day.wav": {
+      "tiles": 23,
+      "time_frequency_cells": 140580864000,
+      "drift": 93,
+      "channels": 93
+    },
+    "noise_20m_night.wav": {
+      "tiles": 21,
+      "time_frequency_cells": 128028672000,
+      "drift": 105,
+      "channels": 105
+    },
+    "noise_40m_day.wav": {
+      "tiles": 21,
+      "time_frequency_cells": 124784640000,
+      "drift": 88,
+      "channels": 88
+    }
+  },
+  "unique_wavs": 286,
+  "verified_pcm": true,
+  "survey_sha256": "b13ee3a479e0babab1d445949aa39ee2393be3264ae8e171b06baf774f3be0fb",
+  "source_lock": "b93bd35e258c61dd1877ece9dbeeb2419f4ac3a90c522370acd89b741a3371cc",
+  "sorted_ids_sha256": "acda9e457db8e29295b7bd522315086b10f312bd80042b7b6be5c4e8a4c9947f"
+}

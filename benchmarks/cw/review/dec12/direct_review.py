@@ -1,0 +1,170 @@
+"""Additional direct readings on anonymous off-air clips after the main blind pass."""
+
+import argparse
+import hashlib
+import json
+import wave
+from collections import Counter
+from pathlib import Path
+
+from .coverage import read_line
+from .publish import write
+from .survey import ROOT, digest, save_wave
+
+LEDGERS = {
+    "spot4": {
+        "m": "fc3d9ba4a0bdeea43ecefa0d59062fbe7b65603484dc309b2dfccc9bbffc979a",
+        "n": "33c5698e1d7e0b5851a46bb81af66350c5e1d84672c638113bf2b4cdebad5178",
+    },
+    "spot5": {
+        "q": "90c0900356b4d9b2d340c47b56338bcd0d1d3ac1145006207be4ff591ca6b8a2",
+        "r": "724e2a0aa1eca4c1af088f659b9bdf4bee3f297810ff522af6b7b3b7a8070f99",
+    },
+}
+
+KEYS = {
+    "spot4": "eef75993825386274061e40446c1d6ad89d9a38dd847c2181c9ccf7e6c793b06",
+    "spot5": "bef17684bb292ee45335cabcbb2352f0b80bd303159ba9c4792ed60439dc1e49",
+}
+
+REASONS = {
+    "r12-330b43eab1ba6550ed6f": "A possible 132–176 ms dot would join ER into ...-. Both readers report too little evidence for deciding.",
+    "r12-cab9677635e31ee88b86": "The opening 41–89 ms burst fits a dot in duration but disagrees in phase with the following keying. Both EE2 and E2 are possible.",
+    "r12-104cf516fe408eb522db": "Six dashes in two clear groups. The final 247 ms pause falls between typical letter and word lengths. Both readers flag this gap.",
+}
+
+
+def question(folder, tag, dest=None, selected=None):
+    lock = json.loads((folder / "lock.json").read_bytes())
+    catalog = folder / "catalog.jsonl.gz"
+    if digest(catalog) != lock["catalog"]:
+        raise ValueError("Catalog changed")
+    if dest:
+        dest.mkdir(parents=True, exist_ok=False)
+    answers = {}
+    for r in read_line(catalog):
+        split = r["channel"]["split"]
+        for c in r["clips"]:
+            if selected is not None and c["id"] not in selected:
+                continue
+            with wave.open(str(folder / "audio" / (c["id"] + ".wav")), "rb") as f:
+                if (f.getnchannels(), f.getsampwidth(), f.getframerate()) != (1, 2, 8000):
+                    raise ValueError("Unexpected audio")
+                raw = f.readframes(f.getnframes())
+            if hashlib.sha256(raw).hexdigest() != c["pcm_sha256"]:
+                raise ValueError("PCM changed")
+            name = hashlib.sha256(b"8000/2/" + raw).hexdigest()
+            if name in answers:
+                raise ValueError("Repeated copy")
+            if dest:
+                save_wave(dest / (name + ".wav"), raw)
+            answers[name] = dict(
+                id=c["id"], part=tag, split=split, text=c["text"], pcm_sha256=c["pcm_sha256"]
+            )
+    if not answers or (selected is not None and len(answers) != len(set(selected))):
+        raise ValueError("Incomplete direct sample")
+    return answers
+
+
+def selection(answers, tag):
+    key = hashlib.sha256(json.dumps(answers, sort_keys=True).encode()).hexdigest()
+    return dict(part=tag, count=len(answers), ids=sorted(answers), key=key)
+
+
+def outcome(row, left, right):
+    if not left["evidence"].strip() or not right["evidence"].strip():
+        raise ValueError("No physical evidence")
+    if not row["text"] == left["text"] == right["text"]:
+        return "disputed", REASONS[row["id"]]
+    if left["ok"] is not True or right["ok"] is not True:
+        return (
+            "uncertain",
+            "Literal readings agree but at least one reader marks an unresolved physical ambiguity.",
+        )
+    return "confirmed", "Both readers support the exact keyed string including all internal spaces."
+
+
+def adjudicate(stage, answers, spec, prior):
+    path = ROOT / stage
+    previous = ROOT / prior / "withhold.json"
+    if KEYS[stage] != spec["key"]:
+        raise ValueError("Changed audio or key")
+    copies = []
+    for label, sha in LEDGERS[stage].items():
+        ledger = path / (label + ".jsonl")
+        if digest(ledger) != sha:
+            raise ValueError("Changed reader ledger")
+        rows = list(map(json.loads, ledger.read_bytes().splitlines()))
+        lookup = {r["id"]: r for r in rows}
+        if len(rows) != len(answers) or answers.keys() != lookup.keys():
+            raise ValueError("Missing or repeated answer")
+        copies.append(lookup)
+    if len(copies) != 2:
+        raise ValueError("Need two reads")
+    clips = json.loads(previous.read_bytes())["clips"]
+    audit = []
+    counts = Counter()
+    for ident, row in sorted(answers.items()):
+        a, b = (d[ident] for d in copies)
+        decision, reason = outcome(row, a, b)
+        counts[decision] += 1
+        audit.append(
+            dict(
+                id=row["id"],
+                anonymous=ident,
+                part=row["part"],
+                split=row["split"],
+                initial=row["text"],
+                first=a["text"],
+                second=b["text"],
+                decision=decision,
+                reason=reason,
+            )
+        )
+        if decision != "confirmed":
+            clips.append(
+                dict(
+                    id=row["id"],
+                    pcm_sha256=row["pcm_sha256"],
+                    text=row["text"],
+                    part=row["part"],
+                    decision=decision,
+                )
+            )
+    if len({c["id"] for c in clips}) != len(clips):
+        raise ValueError("Already withheld")
+    write(path / "audit.json", dict(key=spec["key"], ledgers=LEDGERS[stage], counts=counts, clips=audit))
+    write(
+        path / "withhold.json",
+        dict(previous=digest(previous), audit=digest(path / "audit.json"), clips=clips),
+    )
+    print(counts, "cumulative exclusions", len(clips))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("tag")
+    p.add_argument("folder", type=Path)
+    p.add_argument("stage")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--subset", type=Path)
+    p.add_argument("--after", help="Previous completed stage, to adjudicate two sealed ledgers")
+    a = p.parse_args()
+    if a.out and a.after:
+        p.error("Separate blinded pack preparation from opening the completed reads")
+    selected = None if not a.subset else json.loads(a.subset.read_bytes())["clips"]
+    answers = question(a.folder, a.tag, a.out, selected)
+    spec = selection(answers, a.tag)
+    stage = ROOT / a.stage
+    if a.out:
+        stage.mkdir(exist_ok=False)
+        write(stage / "selection.json", spec)
+    if json.loads((stage / "selection.json").read_bytes()) != spec:
+        raise ValueError("Changed sample")
+    print(spec["key"], len(answers), Counter(r["split"] for r in answers.values()))
+    if a.after:
+        adjudicate(a.stage, answers, spec, a.after)
+
+
+if __name__ == "__main__":
+    main()

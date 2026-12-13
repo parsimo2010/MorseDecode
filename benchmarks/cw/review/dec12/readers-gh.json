@@ -1,0 +1,32 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-readers-gh.zip",
+      "members": {
+        "reader-g/evaluation.json": "f099d97dee91938b53ab1d4d98975185c0cdc4725fc29b986ee499900d7f8eb9",
+        "reader-g/reader-g-source.zip": "5e98b2a9baed268733cbeef5ba1120ebd61e476a90bc23b039b9a8a0c2543a60",
+        "reader-g/synthetic-report.md": "509d6954e6b68fefa93522e6ca4d321f7270ce2fedf232ce3f33109a36af8033",
+        "reader-h/reader-h-method.zip": "51855b01b484624d91734be0775cdc65d6f52195c9cfef46f7692fc82dfebda7",
+        "reader-h/synthetic-results.json": "7ee777ab2fa1184ff64a2b4db7908d1e608541725733d123c5220438afd25efe",
+        "reader-h/synthetic-results.md": "c42c3bd071359f7129c9218e86ef1f5c902d4fca62457b363c44c5d058fb6ec0"
+      },
+      "sha256": "584dd88981d2de6a7cf412a95eea3f687fc3014a3d7d11ac67ecd91f40235659",
+      "size": 143443
+    },
+    {
+      "asset": "review-cw-gh-calibration.zip",
+      "members": {
+        "reader-g/reader-new-reads.jsonl.gz": "246d83e0507f3f14a9cbbda4b3551857e79efb5141fa66f918331e7de090f8be",
+        "reader-h/reader-new-reads.jsonl.gz": "6b2f8249e2214ba7bf775268cd17c0924eb49c463f6e5349a337de989c36aee4",
+        "reader-new/faint-freeze.json": "c09d8011d8531a958319266b14b3a38c58f33697694cd97a5ff3d266f304dd1d",
+        "reader-new/faint-model.json": "4a6055db506c4ff148e6d8112cd252c2d1f914ee176cbacfc4f568a089ea6e34",
+        "reader-new/faint-proposals.json": "5fc153c3881b84a737700c1e75f17d9f85bf884ce7676d973ed6a08075c810bb",
+        "reader-new/faint-proposals.jsonl.gz": "fca07f761a11857d3f932a654a45b75449245cd804f00168b36cd2fd98b0974f",
+        "reader-new/faint-train.jsonl.gz": "8f754bf4fc8a5ea028c29df7a476448510952f9b7a0adecd8afe8c17835076f7"
+      },
+      "sha256": "ce9979877abc6d52a380417e99b46261be6f1cb2183646f4204a3ec8f44c7209",
+      "size": 12839690
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

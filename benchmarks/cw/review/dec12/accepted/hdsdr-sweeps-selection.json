@@ -1,0 +1,38 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "choices": "57c5e4ec35d512dac66366d58093854e3b9aac95916170c031f8d57995f8def0",
+  "decisions": {
+    "train": {
+      "accepted_keys": 141,
+      "characters": 158,
+      "clips": 57,
+      "frames": 660479,
+      "isolated-after-split": 43,
+      "repeat": 316,
+      "reviewed_keys": 500
+    },
+    "valid": {
+      "accepted_keys": 2,
+      "characters": 2,
+      "clips": 1,
+      "frames": 11274,
+      "isolated-after-split": 3,
+      "repeat": 12,
+      "reviewed_keys": 17
+    }
+  },
+  "exclusions": [
+    "d9da6184f463e8d444353fd68a2c4daeca4bc212a18c7fb92f6e0a4f92672c17",
+    "eed1fc93c6b9712a1e203497a3a531ba97942e23493194c43d0eae899d70c2d3"
+  ],
+  "observations": {
+    "hdsdr-drift": {
+      "keys": 517,
+      "ledger": "550394318d0de878c2d9b84d7ae9d9808310f9353801fc0040621e5cf6bf6a92",
+      "observations": 178,
+      "reader_lock": "065d368fd83c82d95392a45ba5226d4fd3da4da7537a3e7eff017c7599fc0235",
+      "windows": 69096
+    }
+  },
+  "overlaps": "0ccd93769b88f91c531abc3a4d0b6a7bdc6b60921f36335d0a4f1e84af51b602"
+}

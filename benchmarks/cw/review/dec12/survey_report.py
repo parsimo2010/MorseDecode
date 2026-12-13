@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from .coverage import read_line
+from .publish import audit_stages
 from .resolve import load_json
 from .survey import ROOT, digest
 
@@ -104,7 +105,7 @@ def report(surveys, extensions, path):
     rows = {r["sha256"]: r for r in survey_rows(surveys)}
     grouped = defaultdict(Counter)
     withheld = {}
-    audit = ROOT / ("spot3" if "hdsdr-extra" in extensions else "spot") / "withhold.json"
+    audit = ROOT / audit_stages(extensions)[-1] / "withhold.json"
     if audit.exists():
         withheld = {c["id"]: c for c in load_json(audit)["clips"] if c["part"] in extensions}
     for name in extensions:

@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "historical-sweeps-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "d4e8401db4d768cdcb1731be4a59c4953626e1c49527e74810f8aa0dc45606ef",
+        "overlaps.jsonl.gz": "554a8801baa79f9491c1114489bf28615285502c3ecf44e47fde6b08c17f1c2c",
+        "screen.json": "40bbd74c10c7d6a8580d7ce81888fabb82008f409511cf478de3fc68e3da8828",
+        "screen.jsonl.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+        "summary.json": "1ae9517db3735c56118c4af72af5401e6f0ae5e1e8f955db4492a24dd69fc87f"
+      },
+      "sha256": "fe8dd8f773b2ef037a7f0af4bb9cae1c3f9239add569bf28d7ef2d442e4dc3d4",
+      "size": 8407
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

@@ -1,0 +1,9 @@
+{
+  "previous": {
+    "noise": "b9b8c39262b86036c0d3783012ac02cf2515ede31d8ca4b92ef1f2c2387b97d0"
+  },
+  "registry": "b93bd35e258c61dd1877ece9dbeeb2419f4ac3a90c522370acd89b741a3371cc",
+  "threshold": 16,
+  "width": 184,
+  "implementation": "8d7ddf59d3eb18e66a10ddd8eed7d8d7fbdc977e94b17226e0136f8b2ceaeb4c"
+}

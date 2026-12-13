@@ -1,0 +1,21 @@
+{
+  "survey": "public-drift",
+  "passes": [
+    "36468962864c06ec545c46d7925bb08519a97d0a4521a28510448628ff456a04",
+    "c15a687a41e96a8480f1811c9f05ca016b67387db0f3989485c441b0c96e9883"
+  ],
+  "channels": 73,
+  "ids_sha256": "5355ffa40104692cd8a8d01e8a5908b76e07e451ebf94a80eabb958beb575cad",
+  "observations": [
+    {
+      "windows": 73,
+      "keys": 59,
+      "credible": 0
+    },
+    {
+      "windows": 73,
+      "keys": 41,
+      "credible": 24
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "choices": "d4e8401db4d768cdcb1731be4a59c4953626e1c49527e74810f8aa0dc45606ef",
+  "decisions": {
+    "test": {
+      "prior-interval": 9,
+      "repeat": 2,
+      "reviewed_keys": 11
+    },
+    "train": {
+      "accepted_keys": 31,
+      "characters": 35,
+      "clips": 10,
+      "frames": 120303,
+      "isolated-after-split": 7,
+      "prior-interval": 19,
+      "repeat": 41,
+      "reviewed_keys": 98
+    },
+    "valid": {
+      "prior-interval": 2,
+      "repeat": 2,
+      "reviewed_keys": 4
+    }
+  },
+  "exclusions": [
+    "1ac48b9c4a88a7ebf3c7382738eef67a035eedfb151969dca01cb327bc23f92d"
+  ],
+  "observations": {
+    "legacy-drift": {
+      "keys": 113,
+      "ledger": "088ce46295df9d980fc9ad274750016e92613116f8b7e63d9c124a15d15f92ab",
+      "observations": 40,
+      "reader_lock": "99bd3ee78a5be8575513c006c518d1cf53043d7705a254933d0724fcacd0eefb",
+      "windows": 29620
+    },
+    "noise-drift": {
+      "ledger": "00e93c3ffdbe8ef96e974d4b160b83245ba2ef076701eed2eacf8b47eefd620d",
+      "reader_lock": "1d196059cad51cc6db79bd5c99d22766404e7a30ab42be32d89b7ab93366a5f4",
+      "windows": 286
+    },
+    "public-drift": {
+      "ledger": "45457f4f7a7a5b844d395a3926d5e7f2b29b0a01bbbd9793b5bdf136ec4fbd74",
+      "reader_lock": "96dd35ef8c901fd2be161cbeeab18dcc97ef4236e3e780c1c7f5a3836f5cc22e",
+      "windows": 73
+    }
+  },
+  "overlaps": "554a8801baa79f9491c1114489bf28615285502c3ecf44e47fde6b08c17f1c2c"
+}

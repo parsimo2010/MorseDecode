@@ -1,0 +1,32 @@
+{
+  "catalog": "4b3ad1829740b2dc9ed7c637ffb047aa7488b77b92dfd7edd355e171236199ab",
+  "choices": "57c5e4ec35d512dac66366d58093854e3b9aac95916170c031f8d57995f8def0",
+  "evidence": "7b34f93adb2e2d7dfb5fb675d55c5c995050a0da843918062856a6aab592ea94",
+  "pcm": "23d1960c44532b0a00bafb5ca0cc3e1108a16f903976545e449ff52fe38c0154",
+  "split": {
+    "train": {
+      "accepted_keys": 141,
+      "channels": 48,
+      "characters": 158,
+      "clips": 57,
+      "frames": 660479
+    },
+    "valid": {
+      "accepted_keys": 2,
+      "channels": 1,
+      "characters": 2,
+      "clips": 1,
+      "frames": 11274
+    }
+  },
+  "tags": {
+    "train": {
+      "low-snr": 26,
+      "unclassified": 30,
+      "varying-level": 1
+    },
+    "valid": {
+      "low-snr": 1
+    }
+  }
+}

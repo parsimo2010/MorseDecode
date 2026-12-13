@@ -1,0 +1,12 @@
+{
+  "catalog": "4b3ad1829740b2dc9ed7c637ffb047aa7488b77b92dfd7edd355e171236199ab",
+  "files": [
+    {
+      "asset": "hdsdr-sweeps-audio-001.zip",
+      "count": 58,
+      "sha256": "793f25710ce2326cbd042ab99161289e175757b8601a5eedc44ad4434f066083",
+      "size": 1236761
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

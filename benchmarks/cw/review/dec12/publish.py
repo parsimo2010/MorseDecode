@@ -163,6 +163,25 @@ def reviewed_exclusions(folder, stages):
     return prior, len(clips)
 
 
+def audit_stages(names):
+    """A later evidence round depends on the earlier cumulative manifest."""
+    rounds = [
+        ("hdsdr-extra", ["spot2", "spot3"]),
+        ("hdsdr-sweeps", ["spot4"]),
+        ("historical-sweeps", ["spot5"]),
+    ]
+    stages = ["spot"]
+    missing = None
+    for part, extra in rounds:
+        if part in names:
+            if missing:
+                raise ValueError("Cumulative exclusions also require " + missing)
+            stages.extend(extra)
+        else:
+            missing = part
+    return stages
+
+
 def index(root, names, output):
     catalog = [part(root / "corpus.json", root)]
     for name in names:
@@ -170,10 +189,7 @@ def index(root, names, output):
         catalog.append(part(path, root))
     manifest = dict(version=1, parts=catalog)
     if "hdsdr" in names and "historical" in names:
-        stages = ["spot"]
-        if "hdsdr-extra" in names:
-            stages.extend(["spot2", "spot3"])
-        path, count = reviewed_exclusions(root / "review" / "dec12", stages)
+        path, count = reviewed_exclusions(root / "review" / "dec12", audit_stages(names))
         manifest["withhold"] = dict(
             path=path.relative_to(root).as_posix(), sha256=digest(path), clips=count
         )

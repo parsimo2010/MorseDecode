@@ -102,3 +102,34 @@ def test_edge_evidence_requires_real_audio(tmp_path):
 
 def test_reject_single_mark_clock_inference():
     assert decision([{}], None) == "insufficient-pulses"
+
+
+@pytest.mark.parametrize("unit", [0.016, 0.067, 0.24])
+def test_integrating_complex_marks_and_annotating_gaps(tmp_path, unit):
+    from benchmarks.cw.review.dec12.faint_review import keep, review
+
+    a, b, duration, path = paired(tmp_path, literal="Q7 R3 67", unit=unit)
+    a["text"] = b["text"] = "Q7 R3 67"
+    result = review(a, b, duration, path)
+    assert len(result["agreed"]) == 1
+    group = result["agreed"][0]
+    assert group["text"] == "Q7 R3 67"
+    assert len(result["measurements"][0]) == 6
+    for row in result["measurements"][0]:
+        assert row["integrated_mid"] > 8 and row["consistency"] > 0.75
+    assert [g["text"] for g in keep(group, [1, 1, 1, 0, 1, 1])] == ["Q7 R", "67"]
+    with pytest.raises(ValueError, match="Incomplete"):
+        list(keep(group, [1] * 2))
+    group["keys"][1]["votes"] = 1
+    assert [g["text"] for g in keep(group, [1] * 6)] == ["Q7", "R3 67"]
+    b["id"] = "changed"
+    with pytest.raises(ValueError, match="Different"):
+        review(a, b, duration, path)
+
+
+def test_independent_integrators_reject_unkeyed(tmp_path):
+    from benchmarks.cw.review.dec12.faint_review import review
+
+    a, b, duration, path = paired(tmp_path, steady=True)
+    a["text"] = b["text"] = "Q7 X?"
+    assert not review(a, b, duration, path)["agreed"]
