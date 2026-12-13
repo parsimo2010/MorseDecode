@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "deep-gh-evidence-01.zip",
+      "members": {
+        "deep-gh-read-lock.json": "83f942b0f43f06640cd78e6668eaf990bde3af4a4d8980f97aa16482d7e29627",
+        "faint-proposed.json": "05a5421760e52f0db17b3162697a791edbc9f5dfb54764531d9c56ead79a6b24",
+        "faint-proposed.jsonl.gz": "d9c0603d2e1b803d05c6a742908fcabe76c2735e7fb54dccd1a5e526a4eff31e",
+        "faint.json": "3f163d10ddbceb02f90443e840578eeeee408d0d41e7b1157a449604e90e509e",
+        "faint.jsonl.gz": "1302a07037c3f046ac0fa943c97575f29b19656753409b7ef8ef0d968e6c8ff4",
+        "reader-g/reads.jsonl.gz": "10fc10f0910d1102d1cc13dfd2edc4eb779beb0b8b7cc7555614d9806711e85f",
+        "reader-h/reads.jsonl.gz": "24c897435f9f5dd8a0ded00e4c7d4e3103aa01bb0d62dbf3c5097c10b065be71"
+      },
+      "sha256": "0a971390395d47a3ed371ec56a59c01f84820f8491bc6006d977c5d8ddb953af",
+      "size": 83758779
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
