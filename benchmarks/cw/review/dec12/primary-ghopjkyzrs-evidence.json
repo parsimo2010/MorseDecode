@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "primary-ghopjkyzrs-evidence-01.zip",
+      "members": {
+        "joint-proposed.json": "1e4092cb9c3d8ad85de19b711d72e808f466bbe2771d5c30756c826a734a119a",
+        "joint-proposed.jsonl.gz": "03391076159bada2b37221c031dbb0669c6cc6ba35296134272ca59c1933736f",
+        "joint.json": "19fd6bd3fac58fdca8f4c5aefb9d2fc72d8873e941703f322e291078206e99af",
+        "joint.jsonl.gz": "af9225e50cdd7910ac7a4f457f6f0a24c5cdd744f10b4c312156f72cb646a473",
+        "primary-ghopjkyzrs-read-lock.json": "6fdac752eb72eb6a5655a0cd28f9c58dda667a76cfb4a1d465b575b3d2a4eca0"
+      },
+      "sha256": "2dc9cf10c56096f948d3352f6c76850957fd8c8d4a9def2132340ff5bf63b0ad",
+      "size": 84374479
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
