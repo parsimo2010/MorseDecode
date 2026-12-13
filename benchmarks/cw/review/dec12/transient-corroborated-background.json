@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "background": {
+        "carrier_peak_db": 8.68,
+        "contrast_db": 0.89,
+        "down_db": -13.98,
+        "marks": "...-----.",
+        "median_ms": 28.0,
+        "on_fraction": 0.222,
+        "phase_hz": 9.742,
+        "pulse_count": 9,
+        "tone": 700.237,
+        "troughs": 0.75,
+        "unit": 0.027924,
+        "units_mad": 0.074
+      },
+      "disposition": "injection-dependent",
+      "finding": "unclear-key-up",
+      "id": "b032771d39d60b5fbdc8dfd6125945b9dbd7adfa2998510270c642dc9cea3d64",
+      "index": 0,
+      "interruptions": [
+        0
+      ],
+      "keys": 2,
+      "outside": 0,
+      "snr": 12,
+      "style": "swing"
+    },
+    {
+      "background": {
+        "carrier_peak_db": 31.56,
+        "contrast_db": 24.9,
+        "down_db": -9.43,
+        "marks": ".-..---",
+        "median_ms": 68.0,
+        "on_fraction": 1.0,
+        "phase_hz": 0.135,
+        "pulse_count": 7,
+        "tone": 705.89,
+        "troughs": 1.0,
+        "unit": 0.068418,
+        "units_mad": 0.011
+      },
+      "disposition": "clear-background",
+      "finding": "supported",
+      "id": "4f62e6a118ad63676d8db890c379aebbdd9b48a3f33e3a4822e23ce51f69f81c",
+      "index": 0,
+      "interruptions": [],
+      "keys": 2,
+      "outside": 2,
+      "snr": -2,
+      "style": "hesitation"
+    },
+    {
+      "background": {
+        "carrier_peak_db": 40.43,
+        "contrast_db": 27.65,
+        "down_db": -4.09,
+        "marks": ".-..-.-----",
+        "median_ms": 68.67,
+        "on_fraction": 1.0,
+        "phase_hz": 0.072,
+        "pulse_count": 11,
+        "tone": 705.95,
+        "troughs": 1.0,
+        "unit": 0.068242,
+        "units_mad": 0.013
+      },
+      "disposition": "clear-background",
+      "finding": "supported",
+      "id": "4f62e6a118ad63676d8db890c379aebbdd9b48a3f33e3a4822e23ce51f69f81c",
+      "index": 1,
+      "interruptions": [],
+      "keys": 3,
+      "outside": 3,
+      "snr": -2,
+      "style": "hesitation"
+    },
+    {
+      "background": {
+        "carrier_peak_db": 32.89,
+        "contrast_db": 23.54,
+        "down_db": -8.66,
+        "marks": "-.-.-.-.-",
+        "median_ms": 68.67,
+        "on_fraction": 1.0,
+        "phase_hz": 0.1,
+        "pulse_count": 9,
+        "tone": 705.912,
+        "troughs": 1.0,
+        "unit": 0.068591,
+        "units_mad": 0.028
+      },
+      "disposition": "clear-background",
+      "finding": "supported",
+      "id": "4f62e6a118ad63676d8db890c379aebbdd9b48a3f33e3a4822e23ce51f69f81c",
+      "index": 2,
+      "interruptions": [],
+      "keys": 2,
+      "outside": 2,
+      "snr": -2,
+      "style": "hesitation"
+    }
+  ],
+  "groups": {
+    "clear-background": 3,
+    "injection-dependent": 1
+  },
+  "judgments": "21c078ee25fac59864f519013b4c84a327cd482634c192d126af8258e3d18c08",
+  "keys": {
+    "clear-background": 7,
+    "injection-dependent": 2
+  },
+  "truth": "49064c6a64238cb3893e45f7cade2976e89f4eb8fb2dc9719c8453b17283f060"
+}

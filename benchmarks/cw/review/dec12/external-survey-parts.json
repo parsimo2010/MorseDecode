@@ -1,0 +1,15 @@
+{
+  "parts": [
+    {
+      "file": "external-survey.jsonl.gz.001",
+      "sha256": "20a06002d41378a4c24b9232f068aa1c8a6f0724ba71419b9daf529711768568",
+      "size": 90000000
+    },
+    {
+      "file": "external-survey.jsonl.gz.002",
+      "sha256": "2c4d033761cc0066773b3c1c41ddceefa2d6d187b6c9289e45e5c034b1f0889a",
+      "size": 89790675
+    }
+  ],
+  "sha256": "db8b1d46cf873627abb9e9428ea617dcdd07e56e6cd1b3457dfbd6e0143e9a88"
+}

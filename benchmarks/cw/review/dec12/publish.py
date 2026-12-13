@@ -152,11 +152,17 @@ def index(root, names, output):
         path = root / "review" / "dec12" / "accepted" / (name + "-catalog.jsonl.gz")
         catalog.append(part(path, root))
     manifest = dict(version=1, parts=catalog)
-    path = root / "review" / "dec12" / "spot" / "withhold.json"
-    if path.exists() and "hdsdr" in names and "historical" in names:
+    spot = "spot2" if "hdsdr-extra" in names else "spot"
+    path = root / "review" / "dec12" / spot / "withhold.json"
+    if "hdsdr" in names and "historical" in names:
         excluded = load_json(path)
         if digest(path.with_name("audit.json")) != excluded["audit"]:
             raise ValueError("Spot check evidence changed")
+        if spot == "spot2":
+            prior = path.parents[1] / "spot" / "withhold.json"
+            clips = load_json(prior)["clips"]
+            if excluded["previous"] != digest(prior) or excluded["clips"][: len(clips)] != clips:
+                raise ValueError("Missing previous spot exclusions")
         manifest["withhold"] = dict(
             path=path.relative_to(root).as_posix(), sha256=digest(path), clips=len(excluded["clips"])
         )

@@ -1,0 +1,302 @@
+{
+  "catalog": "69a9d468c1ffa12070dc22bcb1e8f6387acf39c36226f919fc3d95d8958594c6",
+  "checked": 3641,
+  "evidence": "78500e0fd36052b510238f6277acc8e7ee9e3cdc8ab4ba80c2a669e63986d0c9",
+  "flags": [
+    {
+      "contrast_db": 23.28,
+      "correlation": -0.393,
+      "delta": -234.78,
+      "flag": true,
+      "id": "r12-4a24d610a29ca77d05eb",
+      "relative_db": 7.94,
+      "split": "train"
+    },
+    {
+      "contrast_db": 21.05,
+      "correlation": -0.3885,
+      "delta": 128.11,
+      "flag": true,
+      "id": "r12-3a67172111d4d97036b6",
+      "relative_db": 11.39,
+      "split": "train"
+    },
+    {
+      "contrast_db": 21.71,
+      "correlation": -0.5504,
+      "delta": -106.3,
+      "flag": true,
+      "id": "r12-1f840d88f9862434c8d7",
+      "relative_db": 6.63,
+      "split": "train"
+    },
+    {
+      "contrast_db": 20.94,
+      "correlation": -0.4452,
+      "delta": -75.25,
+      "flag": true,
+      "id": "r12-c8235325b76649502156",
+      "relative_db": -3.4,
+      "split": "train"
+    },
+    {
+      "contrast_db": 15.61,
+      "correlation": -0.4721,
+      "delta": 237.64,
+      "flag": true,
+      "id": "r12-31fd2304f07c749a16df",
+      "relative_db": -3.33,
+      "split": "train"
+    }
+  ],
+  "ledger": "4fb1f727386d88cc2397754d3ccaa5e6384c883baf9a6c620ae41aca0deccc3d",
+  "report": {
+    "guard": {
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 1,
+        "frames": 12126,
+        "low-snr": 1,
+        "primary": 1,
+        "symbols": 2
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 1,
+        "frames": 15225,
+        "low-snr": 1,
+        "primary": 1,
+        "symbols": 2
+      }
+    },
+    "train": {
+      "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+        "clips": 30,
+        "frames": 782253,
+        "low-snr": 5,
+        "nearby-carrier": 2,
+        "primary": 30,
+        "symbols": 79,
+        "unclassified": 23,
+        "uneven-elements": 1
+      },
+      "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+        "clips": 133,
+        "frames": 2868324,
+        "low-snr": 42,
+        "nearby-carrier": 3,
+        "primary": 133,
+        "symbols": 305,
+        "unclassified": 87,
+        "uneven-elements": 3
+      },
+      "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+        "clips": 43,
+        "frames": 529078,
+        "low-snr": 17,
+        "nearby-carrier": 1,
+        "primary": 43,
+        "slow": 2,
+        "symbols": 107,
+        "unclassified": 23
+      },
+      "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+        "clips": 1757,
+        "competing-peak": 10,
+        "fast": 150,
+        "frames": 18706257,
+        "low-snr": 441,
+        "nearby-carrier": 366,
+        "primary": 1752,
+        "slow": 4,
+        "stronger-neighbour": 155,
+        "symbols": 4413,
+        "transient": 5,
+        "unclassified": 976,
+        "uneven-elements": 4,
+        "varying-level": 26
+      },
+      "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+        "clips": 102,
+        "competing-peak": 2,
+        "frames": 1725521,
+        "low-snr": 54,
+        "nearby-carrier": 11,
+        "primary": 102,
+        "stronger-neighbour": 3,
+        "symbols": 226,
+        "unclassified": 39,
+        "uneven-elements": 2,
+        "varying-level": 1
+      },
+      "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2": {
+        "clips": 5,
+        "frames": 75388,
+        "low-snr": 2,
+        "primary": 5,
+        "symbols": 11,
+        "unclassified": 3
+      },
+      "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+        "clips": 172,
+        "competing-peak": 1,
+        "frames": 2775987,
+        "low-snr": 75,
+        "nearby-carrier": 5,
+        "primary": 172,
+        "stronger-neighbour": 5,
+        "symbols": 391,
+        "unclassified": 93,
+        "uneven-elements": 3,
+        "varying-level": 2
+      },
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 275,
+        "fast": 15,
+        "frames": 4180614,
+        "low-snr": 83,
+        "nearby-carrier": 20,
+        "primary": 275,
+        "slow": 1,
+        "stronger-neighbour": 4,
+        "symbols": 650,
+        "unclassified": 164,
+        "varying-level": 10
+      },
+      "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+        "clips": 341,
+        "competing-peak": 4,
+        "frames": 4723531,
+        "low-snr": 137,
+        "nearby-carrier": 47,
+        "primary": 341,
+        "stronger-neighbour": 23,
+        "symbols": 776,
+        "unclassified": 179,
+        "uneven-elements": 1,
+        "varying-level": 7
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 100,
+        "competing-peak": 1,
+        "frames": 1556597,
+        "low-snr": 51,
+        "nearby-carrier": 2,
+        "primary": 100,
+        "slow": 1,
+        "symbols": 218,
+        "unclassified": 46,
+        "uneven-elements": 2,
+        "varying-level": 1
+      },
+      "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+        "clips": 45,
+        "frames": 706382,
+        "low-snr": 20,
+        "nearby-carrier": 4,
+        "primary": 45,
+        "symbols": 95,
+        "unclassified": 23,
+        "varying-level": 1
+      },
+      "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+        "clips": 98,
+        "competing-peak": 7,
+        "frames": 1303598,
+        "low-snr": 42,
+        "nearby-carrier": 61,
+        "primary": 98,
+        "stronger-neighbour": 35,
+        "symbols": 228,
+        "unclassified": 25,
+        "varying-level": 5
+      },
+      "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+        "clips": 39,
+        "competing-peak": 1,
+        "frames": 532916,
+        "low-snr": 17,
+        "nearby-carrier": 4,
+        "primary": 39,
+        "stronger-neighbour": 3,
+        "symbols": 82,
+        "unclassified": 18,
+        "uneven-elements": 1,
+        "varying-level": 1
+      },
+      "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+        "clips": 76,
+        "frames": 1116557,
+        "low-snr": 36,
+        "nearby-carrier": 1,
+        "primary": 76,
+        "stronger-neighbour": 1,
+        "symbols": 176,
+        "unclassified": 38,
+        "uneven-elements": 2
+      },
+      "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+        "clips": 49,
+        "frames": 740941,
+        "low-snr": 21,
+        "nearby-carrier": 6,
+        "primary": 49,
+        "slow": 2,
+        "stronger-neighbour": 1,
+        "symbols": 103,
+        "unclassified": 22,
+        "varying-level": 1
+      },
+      "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+        "clips": 263,
+        "competing-peak": 2,
+        "frames": 3694678,
+        "low-snr": 87,
+        "nearby-carrier": 17,
+        "primary": 262,
+        "stronger-neighbour": 9,
+        "symbols": 627,
+        "transient": 1,
+        "unclassified": 160,
+        "uneven-elements": 1,
+        "varying-level": 9
+      }
+    },
+    "valid": {
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 72,
+        "frames": 1265505,
+        "low-snr": 20,
+        "nearby-carrier": 3,
+        "primary": 72,
+        "symbols": 158,
+        "unclassified": 46,
+        "uneven-elements": 2,
+        "varying-level": 1
+      },
+      "6e8cce450d693b1cfa1e878abdc8e62111656f0d066a9a942e5211dc7469cb9b": {
+        "clips": 2,
+        "frames": 27085,
+        "low-snr": 2,
+        "primary": 2,
+        "symbols": 4
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 36,
+        "frames": 573721,
+        "low-snr": 9,
+        "nearby-carrier": 3,
+        "primary": 36,
+        "stronger-neighbour": 1,
+        "symbols": 78,
+        "unclassified": 23,
+        "varying-level": 4
+      },
+      "be3e96d04df3781729a092702955ca8fa8b32f3277b5fd1d8dd68e02b3a7a16c": {
+        "clips": 1,
+        "frames": 20860,
+        "primary": 1,
+        "symbols": 3,
+        "varying-level": 1
+      }
+    }
+  }
+}

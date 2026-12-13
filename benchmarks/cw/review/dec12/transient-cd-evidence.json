@@ -1,0 +1,24 @@
+{
+  "parts": [
+    {
+      "asset": "transient-cd-evidence-01.zip",
+      "members": {
+        "controls.jsonl": "49064c6a64238cb3893e45f7cade2976e89f4eb8fb2dc9719c8453b17283f060",
+        "corroborated-controls.json": "e7171d261fb73b63e3b729fc759cef59b06f57cc7b4a8fb4d874c61f8366bce6",
+        "corroborated-controls.jsonl.gz": "21c078ee25fac59864f519013b4c84a327cd482634c192d126af8258e3d18c08",
+        "corroborated.json": "ea8a46288d6ca70df1b348202c309ecb52088584f9dbd754524666b7e9cf4382",
+        "corroborated.jsonl.gz": "b098710393433eb42dba20cde8c7af794c17f58bdeb14fa0f216e0f866712720",
+        "reader-c/reads.jsonl.gz": "a96eb59cdf4731c7a95a519450f37de3e923e24523433f48e94ab93d20bf0ee8",
+        "reader-d/reads.jsonl.gz": "90ccc7c8921f8d2bce9dbfecfe1a15606fde6e5d6db91a6d53d702f74e60c982",
+        "supplement-controls.json": "5cfae000cad6fab52a00d4683e0c4267c39e6d7044c46c43874509a0fe9e929a",
+        "supplement-controls.jsonl.gz": "a8f56bd39e0e531950466aa6c2cbcc047d6c38746f7806bf9129a51ddfeab106",
+        "supplement.json": "06e69b86119e64ded1ca470799eded379c32408b85907c82a52bb0152c3c6d60",
+        "supplement.jsonl.gz": "663727096751dfcf1fc96ec3e5a94a62a95c673757cc72914c1ccf8dab81ec23",
+        "transient-cd-read-lock.json": "61ae029bc66f6586a6fdd4191619badd3a932428d9047013f929d4c640fd95fa"
+      },
+      "sha256": "4d631a5c24bd03bbd5c88595da265db497945a317b8134e8e91fcc315d14ffd0",
+      "size": 73551795
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

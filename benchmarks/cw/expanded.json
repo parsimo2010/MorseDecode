@@ -20,12 +20,19 @@
       "path": "review/dec12/accepted/historical-catalog.jsonl.gz",
       "recordings": 8423,
       "sha256": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45"
+    },
+    {
+      "clips": 3641,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-extra-catalog.jsonl.gz",
+      "recordings": 3111,
+      "sha256": "69a9d468c1ffa12070dc22bcb1e8f6387acf39c36226f919fc3d95d8958594c6"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 14,
-    "path": "review/dec12/spot/withhold.json",
-    "sha256": "83e48fae9ba7d96b0f7d0eb7f5c9ba4c138cff5ab92807d9baea2c0a88285340"
+    "clips": 18,
+    "path": "review/dec12/spot2/withhold.json",
+    "sha256": "f18bf68c7389573f44fd0cc63dbfc4e695224306fd67b7c6b2df7e2d050d170e"
   }
 }

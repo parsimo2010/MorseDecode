@@ -1,0 +1,12 @@
+{
+  "catalog": "69a9d468c1ffa12070dc22bcb1e8f6387acf39c36226f919fc3d95d8958594c6",
+  "files": [
+    {
+      "asset": "hdsdr-extra-audio-001.zip",
+      "count": 3641,
+      "sha256": "d7111c85f57594857c690ed3039719a3d47d32712496128ab853621f0409f8b1",
+      "size": 91107531
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

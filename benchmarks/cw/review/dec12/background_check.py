@@ -14,7 +14,7 @@ from .publish import write
 from .survey import AUDIO, RATE, REGISTRY, ROOT, block, digest, fft_block, render
 
 
-def audit(directory, inputs, judgments):
+def audit(directory, inputs, judgments, truth=None):
     reg = {row["sha256"]: row for row in json.loads(REGISTRY.read_bytes())}
     cases = []
     groups = Counter()
@@ -24,7 +24,17 @@ def audit(directory, inputs, judgments):
         row = entry["expected"]
         return row["source"], row["start"]
 
-    trials = sorted(read_line(judgments), key=by_source)
+    if truth is None:
+        trials = sorted(read_line(judgments), key=by_source)
+    else:
+        with truth.open("rb") as f:
+            targets = {r["id"]: r for r in map(json.loads, f)}
+        trials = sorted(
+            (dict(expected=targets.pop(r["id"]), reading=r) for r in read_line(judgments)),
+            key=by_source,
+        )
+        if targets:
+            raise ValueError("Incomplete control ledger")
     for (sha, origin), it in groupby(trials, key=by_source):
         trials_here = [j for j in it if j["reading"]["agreed"]]
         if not trials_here:
@@ -70,6 +80,8 @@ def audit(directory, inputs, judgments):
                     )
                 )
     result = dict(judgments=digest(judgments), groups=groups, keys=checks, cases=cases)
+    if truth:
+        result["truth"] = digest(truth)
     write(directory, result)
     print(groups, checks, Counter(case["disposition"] for case in cases if case["snr"] < 0), flush=True)
 
@@ -79,5 +91,6 @@ if __name__ == "__main__":
     ap.add_argument("judgments", type=Path)
     ap.add_argument("--input", type=Path, default=Path.home() / "Documents/HDSDR")
     ap.add_argument("--out", type=Path, default=ROOT / "transient-background.json")
+    ap.add_argument("--truth", type=Path, help="Separate anonymous truth map for corroborated controls")
     args = ap.parse_args()
-    audit(args.out, args.input, args.judgments)
+    audit(args.out, args.input, args.judgments, args.truth)

@@ -104,7 +104,7 @@ def report(surveys, extensions, path):
     rows = {r["sha256"]: r for r in survey_rows(surveys)}
     grouped = defaultdict(Counter)
     withheld = {}
-    audit = ROOT / "spot/withhold.json"
+    audit = ROOT / ("spot2" if "hdsdr-extra" in extensions else "spot") / "withhold.json"
     if audit.exists():
         withheld = {c["id"]: c for c in load_json(audit)["clips"] if c["part"] in extensions}
     for name in extensions:
