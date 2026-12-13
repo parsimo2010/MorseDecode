@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "burst-yz-evidence-01.zip",
+      "members": {
+        "burst-yz-read-lock.json": "a507a10943cd9fa63e1326af34d2908ac02614a0ffe334a3afb16fc034dbe157",
+        "quiet-proposed.json": "db4dfde57ae306981f9008e2d943f6a1319d58aa0640abac23b02227ae89942c",
+        "quiet-proposed.jsonl.gz": "55aa34ef67d2f6e9cfb868ad766866ea4b2d09f69520b7213ffbb5e421ff2e68",
+        "quiet.json": "639f7d953eb2097d7e4b42d54846b47472e7141b1918854b181ac3fdbfbe0cfe",
+        "quiet.jsonl.gz": "8abaa756b3b50e9c337ba1e6b6e64de62ad9e1b87f02ab44f33e43a3214f9590",
+        "reader-y/reads.jsonl.gz": "1da2d5a587ab46da4732e9cba411358a6bb53500a7ee71352a7d39701e1f3d20",
+        "reader-z/reads.jsonl.gz": "c36c7c0bd14f0beafc46c1d577c023fc5da04ca777a9d1e3c86df763699da084"
+      },
+      "sha256": "29c1994c1aef2c4a6ea5cf6a89776fe9bb2081b42436c58cd1fe605b64f6060b",
+      "size": 19290199
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
