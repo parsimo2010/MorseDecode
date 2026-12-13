@@ -1,0 +1,22 @@
+{
+  "survey": "public",
+  "passes": [
+    "16cd714366a79d5f98c56380a7dac2c38656ea1b840961b027df9b38ab898257",
+    "118435a85b13294dabd0d16e6112d44a3480134e57da21a47308e5841d596d43"
+  ],
+  "readers": "op",
+  "channels": 5794,
+  "ids_sha256": "107b0028dfe29a9cad1d7f17224a8b51fe05c1e36ed404c7e4109dd32a1969f7",
+  "observations": [
+    {
+      "windows": 5794,
+      "keys": 6858,
+      "credible": 460
+    },
+    {
+      "windows": 5794,
+      "keys": 9863,
+      "credible": 411
+    }
+  ]
+}

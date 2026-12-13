@@ -1,0 +1,22 @@
+{
+  "survey": "legacy-drift",
+  "passes": [
+    "c308d326b38eb7980396e2649d3b4e07737df3257f8759befe8e7df5bd395488",
+    "7bfe26cc596e2a2b2a06e12f4d6cb4809ed3dd3b45e207d49cd2c97e1958518e"
+  ],
+  "readers": "op",
+  "channels": 29620,
+  "ids_sha256": "88399089c4f31bd09d812a414d50f4d35734234fa2a1d1a28cea77aaffb92106",
+  "observations": [
+    {
+      "windows": 29620,
+      "keys": 17895,
+      "credible": 5820
+    },
+    {
+      "windows": 29620,
+      "keys": 15051,
+      "credible": 6250
+    }
+  ]
+}
