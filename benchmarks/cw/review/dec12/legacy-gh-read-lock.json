@@ -1,0 +1,22 @@
+{
+  "survey": "legacy",
+  "passes": [
+    "6c1a3deb008d39552aea6f0879bde72df4fa80143b272cc420fde7d03c7d63b2",
+    "e8da20b3606fc8f2d6bacddb699a84bab325b7a2c26fb2b46e3f9817afb3804b"
+  ],
+  "readers": "gh",
+  "channels": 222542,
+  "ids_sha256": "e175e7a2e9b02e39a08d435635e8f31cecbfba224bb6c9b0b9008f8fd74c5934",
+  "observations": [
+    {
+      "windows": 222542,
+      "keys": 1023307,
+      "credible": 269332
+    },
+    {
+      "windows": 222542,
+      "keys": 989967,
+      "credible": 274759
+    }
+  ]
+}
