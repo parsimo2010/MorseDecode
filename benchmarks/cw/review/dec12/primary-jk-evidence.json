@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "asset": "primary-jk-evidence-01.zip",
+      "members": {
+        "controls.jsonl": "4422ece53d597376e32659aa44dfa8509489082f7476d383ef553ab8f1e2a174",
+        "primary-jk-read-lock.json": "bf849368e6d82783e698688b8eb15702b12f76a5aebfb5c6f92ac615c66dbcb5",
+        "reader-j/reads.jsonl.gz": "017e271f3fa27d93b4e6457148695b092489d7078997eee75184fecddf43edac",
+        "reader-k/reads.jsonl.gz": "e6ba144f03206117a01ab5794644e7e7cb8c520995ed345c6fa23042ed076e5e",
+        "swing-proposed.json": "6b8ce247f027fac1a43d0d3eb31cbd593ddf9964883fa10b0a9f659b16df3380",
+        "swing-proposed.jsonl.gz": "1a81d1ee18f33d10cfc4e6f786e22594547c532d2aa2bd2c3a05ff3c7c7f2d55",
+        "swing.json": "0d7033d6c23d72ab7f1ef556db68ad9b0f9570fa243bd700770c6c1da87068f3",
+        "swing.jsonl.gz": "5ee96103f65705ba4132ae815dc444d4c6bb402193337026052772acf9661f71"
+      },
+      "sha256": "d7de897797511c3cbf59cd8c86c3111676d4b8d3e558eb4d98cdb9e0cba0a0bc",
+      "size": 584366138
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
