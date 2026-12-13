@@ -41,12 +41,19 @@
       "path": "review/dec12/accepted/historical-sweeps-catalog.jsonl.gz",
       "recordings": 9,
       "sha256": "34a7d5cec559b9d904ce4c11be899b3526ee018949049d18e81949f0085bf342"
+    },
+    {
+      "clips": 518,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-deep-catalog.jsonl.gz",
+      "recordings": 463,
+      "sha256": "8abc7e66dac7a581faa63d165fedb0f9499192ac5b0e1170baf44a9093e0af56"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 75,
-    "path": "review/dec12/spot5/withhold.json",
-    "sha256": "c3fede6e515510869e379cb91a340937b76ff1ff0949195f31bdc85f4f80bf49"
+    "clips": 81,
+    "path": "review/dec12/spot6/withhold.json",
+    "sha256": "4e934fde2de8eefad5fb97c9f90aa7c5208428ec1669118a462009a18deee7ea"
   }
 }

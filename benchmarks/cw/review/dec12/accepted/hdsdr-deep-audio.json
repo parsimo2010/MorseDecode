@@ -1,0 +1,12 @@
+{
+  "catalog": "8abc7e66dac7a581faa63d165fedb0f9499192ac5b0e1170baf44a9093e0af56",
+  "files": [
+    {
+      "asset": "hdsdr-deep-audio-001.zip",
+      "count": 518,
+      "sha256": "328ecde385f6d337ba5d373fbc42cfc26e4bfab9d17f609dbcf6b87fb38b9d41",
+      "size": 10361503
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

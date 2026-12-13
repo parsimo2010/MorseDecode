@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot6": {
+        "s": "b4e08110ba94e30a9ffb06e46e5ec77e44cd445a11857815f8992e3501012ce2",
+        "t": "ecaed0b53cb19e103535748a6faac8fe5ac11c52468d9f53517b4381f88afc6f",
+    },
     "spot4": {
         "m": "fc3d9ba4a0bdeea43ecefa0d59062fbe7b65603484dc309b2dfccc9bbffc979a",
         "n": "33c5698e1d7e0b5851a46bb81af66350c5e1d84672c638113bf2b4cdebad5178",
@@ -23,11 +27,13 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot6": "8938130939b9136505ba67c74e2bc93a4a8d7aa108df43c003cd16293665655d",
     "spot4": "eef75993825386274061e40446c1d6ad89d9a38dd847c2181c9ccf7e6c793b06",
     "spot5": "bef17684bb292ee45335cabcbb2352f0b80bd303159ba9c4792ed60439dc1e49",
 }
 
 REASONS = {
+    "r12-123df77796d5c3ef8589": "Two short marks or a faded dash at 364–506 ms. The valley persists at 41–50% of flank amplitude with phase continuity. Neither reader resolves BK versus KK.",
     "r12-330b43eab1ba6550ed6f": "A possible 132–176 ms dot would join ER into ...-. Both readers report too little evidence for deciding.",
     "r12-cab9677635e31ee88b86": "The opening 41–89 ms burst fits a dot in duration but disagrees in phase with the following keying. Both EE2 and E2 are possible.",
     "r12-104cf516fe408eb522db": "Six dashes in two clear groups. The final 247 ms pause falls between typical letter and word lengths. Both readers flag this gap.",
