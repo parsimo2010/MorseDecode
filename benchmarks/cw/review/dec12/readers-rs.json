@@ -1,0 +1,39 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-readers-rs.zip",
+      "members": {
+        "benchmarks/cw/review/dec12/carrier_tracking.py": "0e90e65b6af925eefd8a9d6d0ca581eb0c42ceb2f4f9d890e6d525fa71de9845",
+        "benchmarks/cw/review/dec12/tracked_methods.py": "1f2809d12e39003f6a84491b6b414cc2b4ca61983cce846f5c1d3d4adaceff3c",
+        "benchmarks/cw/review/dec12/tracked_review.py": "5b852478ac7ecca2a26749e1ebc6430b6f2cfac665c1f7d424876e334582823b",
+        "reader-r/frozen/reader.py": "1d5ac31ed72351bdc81f4966e3a85d226b98bcea9ad606b735b6f2fa69a4a493",
+        "reader-s/frozen/reader.py": "3aa3d5a5c0ad84cc77e8d64d0275463a17d3d5cb1579629cb7596a1498d144f8"
+      },
+      "sha256": "0eed298f600aa808c5fa35d625cfc3946a7a404aa9c74d758e8890813bd0f044",
+      "size": 7693
+    },
+    {
+      "asset": "review-cw-rs-calibration.zip",
+      "members": {
+        "reader-m/reader-tracked-reads.jsonl.gz": "f1c6b3e1af0206cb3609613d9b248ec19928c5685dd05ab9d4084afa5b90e6ae",
+        "reader-n/reader-tracked-reads.jsonl.gz": "2d1889392f6fb12f729dc11708833dcbba2b2e6ba09ced952228250b5ce4957f",
+        "reader-r/reader-tracked-more-reads.jsonl.gz": "e59fe554617b5acda871cf22f4a1fb087232202f82a8d91a5542991292abde42",
+        "reader-r/reader-tracked-reads.jsonl.gz": "eb168232a33e960a524f3ba341f8e66cfeb119d2b3d6cdf7aafe314d806b02dc",
+        "reader-s/reader-tracked-more-reads.jsonl.gz": "2f2ccf64b324fc81cdc5fceee3a79840b3eaaa31ed20888e02deca7ce1503f31",
+        "reader-s/reader-tracked-reads.jsonl.gz": "9faae1ee41502d5d66a51377b184555f6bc4efd7528c8fff745ee0a93b92bbb3",
+        "reader-tracked-more/gaps.jsonl.gz": "aa86913861ded9d75a81fc256f2ef963fcf663d0f6a38fbde5650ac13d8df6df",
+        "reader-tracked-more/marks.jsonl.gz": "0da4d5c539aab7589ca8ab53237d9cf03ce86d53eb310dc3085e9aeeec28b529",
+        "reader-tracked-more/tracked-freeze.json": "021d6299f6f26a49b4747ed3d3c1b098d5d09dc8eac8d32a0d518cccdef89c86",
+        "reader-tracked-more/tracked-proposals.json": "855a2be6720cf9ee0d27209b014e5c5e2a6f35fb0471b783b55d52863209b645",
+        "reader-tracked-more/tracked-proposals.jsonl.gz": "bbe167004248569b477d048d0f9283d74d08bd1eec94d1f1393a4185f348925b",
+        "reader-tracked-more/truth.jsonl": "ce40af952c0416dc7e2ac67eda90237365ee0abeebc3a2329119a2d110b2f710",
+        "reader-tracked/tracked-evidence.jsonl.gz": "6b39543822635c4129572e4dd0bc0751fff9890a8bf4a00eba98d494d3e2fbf2",
+        "reader-tracked/tracked-freeze.json": "becde65d8a840c88429ac4d88d85b158fe0f5a208a87960f549cfee4e51ee5f6",
+        "reader-tracked/truth.jsonl": "5510fee563f42f3f73e14615e0b994965346872740f05f7b3029132c072a3e0b"
+      },
+      "sha256": "a4d73208b8b15c92496250a2c95159ee770c69b36e7777f76da135c40de574ee",
+      "size": 220557126
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
