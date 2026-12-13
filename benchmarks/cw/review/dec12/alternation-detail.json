@@ -1,0 +1,1033 @@
+{
+  "context": "c613e78c41dc553628a961d03fda4a93f5e6d4924205ae0f36159dacefbd171e",
+  "observations": [
+    {
+      "aperture": {
+        "contrast_db": 20.89,
+        "delta_hz": 112.33,
+        "gap_fraction": 1.0,
+        "id": "r12-788334368211433ea680",
+        "mark_fraction": 1.0,
+        "marks": 15,
+        "relative_db": 1.05,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.8804,
+        "id": "r12-788334368211433ea680",
+        "interior": -0.9877,
+        "overall": -0.9054,
+        "priority": true,
+        "vicinity": -0.99
+      },
+      "crop": {
+        "exclusive": 0.862,
+        "milliseconds": 1565,
+        "neither": 0.0,
+        "simultaneous": 0.0479
+      },
+      "id": "r12-788334368211433ea680",
+      "part": "external",
+      "switches": {
+        "fraction": 0.9818,
+        "opposite": 323,
+        "sampled_changes": 329
+      },
+      "vicinity": {
+        "exclusive": 0.7427,
+        "milliseconds": 5566,
+        "neither": 0.0645,
+        "simultaneous": 0.0345
+      },
+      "withheld": true
+    },
+    {
+      "aperture": {
+        "contrast_db": 6.31,
+        "delta_hz": 128.2,
+        "gap_fraction": 0.8571,
+        "id": "r12-c10258b000dba77c3c12",
+        "mark_fraction": 0.7931,
+        "marks": 29,
+        "relative_db": -9.42,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.2991,
+        "id": "r12-c10258b000dba77c3c12",
+        "interior": -0.5122,
+        "overall": -0.4044,
+        "priority": true,
+        "vicinity": -0.4873
+      },
+      "crop": {
+        "exclusive": 0.4712,
+        "milliseconds": 4730,
+        "neither": 0.0909,
+        "simultaneous": 0.1323
+      },
+      "id": "r12-c10258b000dba77c3c12",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1552,
+        "opposite": 43,
+        "sampled_changes": 277
+      },
+      "vicinity": {
+        "exclusive": 0.3677,
+        "milliseconds": 8731,
+        "neither": 0.2964,
+        "simultaneous": 0.0633
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 7.87,
+        "delta_hz": 81.25,
+        "gap_fraction": 0.8,
+        "id": "r12-f6197677fc50be540174",
+        "mark_fraction": 0.875,
+        "marks": 16,
+        "relative_db": -4.93,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0908,
+        "id": "r12-f6197677fc50be540174",
+        "interior": -0.2769,
+        "overall": -0.267,
+        "priority": true,
+        "vicinity": -0.2739
+      },
+      "crop": {
+        "exclusive": 0.5552,
+        "milliseconds": 2556,
+        "neither": 0.1694,
+        "simultaneous": 0.1827
+      },
+      "id": "r12-f6197677fc50be540174",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1012,
+        "opposite": 17,
+        "sampled_changes": 168
+      },
+      "vicinity": {
+        "exclusive": 0.2132,
+        "milliseconds": 6556,
+        "neither": 0.6681,
+        "simultaneous": 0.0784
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 8.68,
+        "delta_hz": 268.01,
+        "gap_fraction": 1.0,
+        "id": "r12-6ff737658053c48cfd1c",
+        "mark_fraction": 0.75,
+        "marks": 4,
+        "relative_db": 2.07,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": 0.1509,
+        "id": "r12-6ff737658053c48cfd1c",
+        "interior": -0.244,
+        "overall": -0.3042,
+        "priority": true,
+        "vicinity": -0.3484
+      },
+      "crop": {
+        "exclusive": 0.511,
+        "milliseconds": 591,
+        "neither": 0.1438,
+        "simultaneous": 0.2555
+      },
+      "id": "r12-6ff737658053c48cfd1c",
+      "part": "external",
+      "switches": {
+        "fraction": 0.081,
+        "opposite": 23,
+        "sampled_changes": 284
+      },
+      "vicinity": {
+        "exclusive": 0.4733,
+        "milliseconds": 4555,
+        "neither": 0.2318,
+        "simultaneous": 0.135
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 6.64,
+        "delta_hz": -152.03,
+        "gap_fraction": 1.0,
+        "id": "r12-48bb95a4c9d1f728ab00",
+        "mark_fraction": 0.8,
+        "marks": 5,
+        "relative_db": 3.53,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.2029,
+        "id": "r12-48bb95a4c9d1f728ab00",
+        "interior": -0.6277,
+        "overall": -0.3906,
+        "priority": true,
+        "vicinity": -0.4945
+      },
+      "crop": {
+        "exclusive": 0.5908,
+        "milliseconds": 699,
+        "neither": 0.113,
+        "simultaneous": 0.0901
+      },
+      "id": "r12-48bb95a4c9d1f728ab00",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1429,
+        "opposite": 25,
+        "sampled_changes": 175
+      },
+      "vicinity": {
+        "exclusive": 0.3885,
+        "milliseconds": 4700,
+        "neither": 0.4366,
+        "simultaneous": 0.0432
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 10.06,
+        "delta_hz": -90.55,
+        "gap_fraction": 1.0,
+        "id": "r12-a1c20f0fd71a48faa5e3",
+        "mark_fraction": 0.75,
+        "marks": 4,
+        "relative_db": 2.07,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.3128,
+        "id": "r12-a1c20f0fd71a48faa5e3",
+        "interior": -0.4786,
+        "overall": -0.2622,
+        "priority": true,
+        "vicinity": -0.2836
+      },
+      "crop": {
+        "exclusive": 0.4735,
+        "milliseconds": 528,
+        "neither": 0.1705,
+        "simultaneous": 0.1098
+      },
+      "id": "r12-a1c20f0fd71a48faa5e3",
+      "part": "external",
+      "switches": {
+        "fraction": 0.4911,
+        "opposite": 55,
+        "sampled_changes": 112
+      },
+      "vicinity": {
+        "exclusive": 0.5195,
+        "milliseconds": 4379,
+        "neither": 0.2473,
+        "simultaneous": 0.0512
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 10.14,
+        "delta_hz": -215.73,
+        "gap_fraction": 0.7692,
+        "id": "r12-7a74de68f1411c921481",
+        "mark_fraction": 0.9259,
+        "marks": 27,
+        "relative_db": -8.52,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.2089,
+        "id": "r12-7a74de68f1411c921481",
+        "interior": -0.5259,
+        "overall": -0.3901,
+        "priority": true,
+        "vicinity": -0.4555
+      },
+      "crop": {
+        "exclusive": 0.5696,
+        "milliseconds": 4872,
+        "neither": 0.1287,
+        "simultaneous": 0.0608
+      },
+      "id": "r12-7a74de68f1411c921481",
+      "part": "external",
+      "switches": {
+        "fraction": 0.24,
+        "opposite": 6,
+        "sampled_changes": 25
+      },
+      "vicinity": {
+        "exclusive": 0.5442,
+        "milliseconds": 8873,
+        "neither": 0.2421,
+        "simultaneous": 0.0294
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 16.28,
+        "delta_hz": -200.65,
+        "gap_fraction": 1.0,
+        "id": "r12-c31868026afd8860c965",
+        "mark_fraction": 1.0,
+        "marks": 5,
+        "relative_db": -4.39,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0762,
+        "id": "r12-c31868026afd8860c965",
+        "interior": -0.3907,
+        "overall": -0.2913,
+        "priority": true,
+        "vicinity": -0.3025
+      },
+      "crop": {
+        "exclusive": 0.4521,
+        "milliseconds": 991,
+        "neither": 0.0343,
+        "simultaneous": 0.1372
+      },
+      "id": "r12-c31868026afd8860c965",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2447,
+        "opposite": 23,
+        "sampled_changes": 94
+      },
+      "vicinity": {
+        "exclusive": 0.4307,
+        "milliseconds": 3065,
+        "neither": 0.0421,
+        "simultaneous": 0.1941
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 8.12,
+        "delta_hz": -215.62,
+        "gap_fraction": 1.0,
+        "id": "r12-fc87431966b3ae643a14",
+        "mark_fraction": 0.8,
+        "marks": 5,
+        "relative_db": -2.06,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0704,
+        "id": "r12-fc87431966b3ae643a14",
+        "interior": -0.225,
+        "overall": -0.3171,
+        "priority": true,
+        "vicinity": -0.2438
+      },
+      "crop": {
+        "exclusive": 0.2804,
+        "milliseconds": 920,
+        "neither": 0.0207,
+        "simultaneous": 0.3337
+      },
+      "id": "r12-fc87431966b3ae643a14",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2761,
+        "opposite": 37,
+        "sampled_changes": 134
+      },
+      "vicinity": {
+        "exclusive": 0.435,
+        "milliseconds": 4545,
+        "neither": 0.0345,
+        "simultaneous": 0.1921
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 21.72,
+        "delta_hz": -90.6,
+        "gap_fraction": 1.0,
+        "id": "r12-5ebf6ab21489091f717a",
+        "mark_fraction": 1.0,
+        "marks": 5,
+        "relative_db": 10.62,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.156,
+        "id": "r12-5ebf6ab21489091f717a",
+        "interior": -0.68,
+        "overall": -0.1738,
+        "priority": true,
+        "vicinity": -0.3871
+      },
+      "crop": {
+        "exclusive": 0.5934,
+        "milliseconds": 696,
+        "neither": 0.0057,
+        "simultaneous": 0.1839
+      },
+      "id": "r12-5ebf6ab21489091f717a",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2644,
+        "opposite": 46,
+        "sampled_changes": 174
+      },
+      "vicinity": {
+        "exclusive": 0.39,
+        "milliseconds": 4697,
+        "neither": 0.327,
+        "simultaneous": 0.0545
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 16.16,
+        "delta_hz": -90.91,
+        "gap_fraction": 0.75,
+        "id": "r12-e33284576ac9d446285a",
+        "mark_fraction": 1.0,
+        "marks": 5,
+        "relative_db": 3.69,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.1007,
+        "id": "r12-e33284576ac9d446285a",
+        "interior": -0.4647,
+        "overall": -0.2856,
+        "priority": true,
+        "vicinity": -0.3778
+      },
+      "crop": {
+        "exclusive": 0.6312,
+        "milliseconds": 789,
+        "neither": 0.1458,
+        "simultaneous": 0.071
+      },
+      "id": "r12-e33284576ac9d446285a",
+      "part": "external",
+      "switches": {
+        "fraction": 0.201,
+        "opposite": 42,
+        "sampled_changes": 209
+      },
+      "vicinity": {
+        "exclusive": 0.2664,
+        "milliseconds": 4790,
+        "neither": 0.3424,
+        "simultaneous": 0.0664
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 6.06,
+        "delta_hz": -121.92,
+        "gap_fraction": 1.0,
+        "id": "r12-012d1664aec086dec5d1",
+        "mark_fraction": 0.75,
+        "marks": 4,
+        "relative_db": 16.9,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": 0.0025,
+        "id": "r12-012d1664aec086dec5d1",
+        "interior": -0.4099,
+        "overall": -0.2897,
+        "priority": true,
+        "vicinity": -0.2919
+      },
+      "crop": {
+        "exclusive": 0.5766,
+        "milliseconds": 633,
+        "neither": 0.0427,
+        "simultaneous": 0.3096
+      },
+      "id": "r12-012d1664aec086dec5d1",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2609,
+        "opposite": 36,
+        "sampled_changes": 138
+      },
+      "vicinity": {
+        "exclusive": 0.255,
+        "milliseconds": 2718,
+        "neither": 0.2899,
+        "simultaneous": 0.1347
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 37.39,
+        "delta_hz": 206.38,
+        "gap_fraction": 1.0,
+        "id": "r12-db696e969b7d7132c234",
+        "mark_fraction": 1.0,
+        "marks": 4,
+        "relative_db": 15.48,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": 0.0508,
+        "id": "r12-db696e969b7d7132c234",
+        "interior": -0.5645,
+        "overall": -0.1261,
+        "priority": true,
+        "vicinity": -0.3127
+      },
+      "crop": {
+        "exclusive": 0.7638,
+        "milliseconds": 508,
+        "neither": 0.1142,
+        "simultaneous": 0.0453
+      },
+      "id": "r12-db696e969b7d7132c234",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2051,
+        "opposite": 112,
+        "sampled_changes": 546
+      },
+      "vicinity": {
+        "exclusive": 0.3289,
+        "milliseconds": 4509,
+        "neither": 0.3919,
+        "simultaneous": 0.112
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 26.0,
+        "delta_hz": -121.62,
+        "gap_fraction": 1.0,
+        "id": "r12-13910a9d1a0053a5064a",
+        "mark_fraction": 1.0,
+        "marks": 4,
+        "relative_db": 1.28,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0808,
+        "id": "r12-13910a9d1a0053a5064a",
+        "interior": -0.5804,
+        "overall": -0.1879,
+        "priority": true,
+        "vicinity": -0.3863
+      },
+      "crop": {
+        "exclusive": 0.703,
+        "milliseconds": 542,
+        "neither": 0.0867,
+        "simultaneous": 0.1218
+      },
+      "id": "r12-13910a9d1a0053a5064a",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1977,
+        "opposite": 85,
+        "sampled_changes": 430
+      },
+      "vicinity": {
+        "exclusive": 0.3421,
+        "milliseconds": 4543,
+        "neither": 0.0969,
+        "simultaneous": 0.2186
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 16.89,
+        "delta_hz": 143.7,
+        "gap_fraction": 1.0,
+        "id": "r12-3c0fb6207068ad7ca263",
+        "mark_fraction": 0.8571,
+        "marks": 7,
+        "relative_db": 2.37,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.1182,
+        "id": "r12-3c0fb6207068ad7ca263",
+        "interior": -0.5628,
+        "overall": -0.2845,
+        "priority": true,
+        "vicinity": -0.5106
+      },
+      "crop": {
+        "exclusive": 0.641,
+        "milliseconds": 844,
+        "neither": 0.0332,
+        "simultaneous": 0.1943
+      },
+      "id": "r12-3c0fb6207068ad7ca263",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1562,
+        "opposite": 20,
+        "sampled_changes": 128
+      },
+      "vicinity": {
+        "exclusive": 0.2974,
+        "milliseconds": 4845,
+        "neither": 0.5538,
+        "simultaneous": 0.0755
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 15.3,
+        "delta_hz": 97.06,
+        "gap_fraction": 1.0,
+        "id": "r12-2b696421422a3a29ed9f",
+        "mark_fraction": 0.75,
+        "marks": 4,
+        "relative_db": 1.11,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0558,
+        "id": "r12-2b696421422a3a29ed9f",
+        "interior": -0.5709,
+        "overall": -0.168,
+        "priority": true,
+        "vicinity": -0.4038
+      },
+      "crop": {
+        "exclusive": 0.7261,
+        "milliseconds": 639,
+        "neither": 0.0923,
+        "simultaneous": 0.0829
+      },
+      "id": "r12-2b696421422a3a29ed9f",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2165,
+        "opposite": 42,
+        "sampled_changes": 194
+      },
+      "vicinity": {
+        "exclusive": 0.4129,
+        "milliseconds": 4640,
+        "neither": 0.1787,
+        "simultaneous": 0.1478
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 25.99,
+        "delta_hz": 284.15,
+        "gap_fraction": 0.7273,
+        "id": "r12-18f00f94b44bfe131e31",
+        "mark_fraction": 0.75,
+        "marks": 12,
+        "relative_db": 0.65,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": 0.0322,
+        "id": "r12-18f00f94b44bfe131e31",
+        "interior": -0.4045,
+        "overall": -0.2602,
+        "priority": true,
+        "vicinity": -0.3395
+      },
+      "crop": {
+        "exclusive": 0.65,
+        "milliseconds": 1343,
+        "neither": 0.1608,
+        "simultaneous": 0.1415
+      },
+      "id": "r12-18f00f94b44bfe131e31",
+      "part": "external",
+      "switches": {
+        "fraction": 0.1179,
+        "opposite": 23,
+        "sampled_changes": 195
+      },
+      "vicinity": {
+        "exclusive": 0.361,
+        "milliseconds": 5344,
+        "neither": 0.4566,
+        "simultaneous": 0.1031
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 7.04,
+        "delta_hz": 96.25,
+        "gap_fraction": 0.7857,
+        "id": "r12-51af5b55ecba58027458",
+        "mark_fraction": 0.8,
+        "marks": 15,
+        "relative_db": 0.27,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.2017,
+        "id": "r12-51af5b55ecba58027458",
+        "interior": -0.3537,
+        "overall": -0.2867,
+        "priority": true,
+        "vicinity": -0.3607
+      },
+      "crop": {
+        "exclusive": 0.4605,
+        "milliseconds": 1913,
+        "neither": 0.162,
+        "simultaneous": 0.185
+      },
+      "id": "r12-51af5b55ecba58027458",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2215,
+        "opposite": 66,
+        "sampled_changes": 298
+      },
+      "vicinity": {
+        "exclusive": 0.3292,
+        "milliseconds": 5914,
+        "neither": 0.4163,
+        "simultaneous": 0.0884
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 10.01,
+        "delta_hz": 174.98,
+        "gap_fraction": 1.0,
+        "id": "r12-ba56b0fb13d3b172b646",
+        "mark_fraction": 1.0,
+        "marks": 4,
+        "relative_db": 0.91,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.0507,
+        "id": "r12-ba56b0fb13d3b172b646",
+        "interior": -0.5425,
+        "overall": -0.3151,
+        "priority": true,
+        "vicinity": -0.4403
+      },
+      "crop": {
+        "exclusive": 0.2656,
+        "milliseconds": 320,
+        "neither": 0.0,
+        "simultaneous": 0.2125
+      },
+      "id": "r12-ba56b0fb13d3b172b646",
+      "part": "external",
+      "switches": {
+        "fraction": 0.2434,
+        "opposite": 110,
+        "sampled_changes": 452
+      },
+      "vicinity": {
+        "exclusive": 0.2113,
+        "milliseconds": 4321,
+        "neither": 0.0139,
+        "simultaneous": 0.2865
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 13.48,
+        "delta_hz": 112.56,
+        "gap_fraction": 0.8333,
+        "id": "r12-d06f5f59f37119545346",
+        "mark_fraction": 1.0,
+        "marks": 7,
+        "relative_db": -4.81,
+        "trigger": false,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.3571,
+        "id": "r12-d06f5f59f37119545346",
+        "interior": -0.6989,
+        "overall": -0.7321,
+        "priority": true,
+        "vicinity": -0.7174
+      },
+      "crop": {
+        "exclusive": 0.7757,
+        "milliseconds": 6325,
+        "neither": 0.019,
+        "simultaneous": 0.0109
+      },
+      "id": "r12-d06f5f59f37119545346",
+      "part": "external",
+      "switches": {
+        "fraction": 0.8776,
+        "opposite": 43,
+        "sampled_changes": 49
+      },
+      "vicinity": {
+        "exclusive": 0.6777,
+        "milliseconds": 10326,
+        "neither": 0.0602,
+        "simultaneous": 0.0311
+      },
+      "withheld": true
+    },
+    {
+      "aperture": {
+        "contrast_db": 9.85,
+        "delta_hz": 128.09,
+        "gap_fraction": 0.8571,
+        "id": "r12-185c920aaf06bf7fd656",
+        "mark_fraction": 1.0,
+        "marks": 8,
+        "relative_db": -4.03,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.1012,
+        "id": "r12-185c920aaf06bf7fd656",
+        "interior": -0.5019,
+        "overall": -0.4464,
+        "priority": true,
+        "vicinity": -0.4798
+      },
+      "crop": {
+        "exclusive": 0.634,
+        "milliseconds": 9689,
+        "neither": 0.0034,
+        "simultaneous": 0.0446
+      },
+      "id": "r12-185c920aaf06bf7fd656",
+      "part": "external",
+      "switches": {
+        "fraction": 0.6806,
+        "opposite": 49,
+        "sampled_changes": 72
+      },
+      "vicinity": {
+        "exclusive": 0.5386,
+        "milliseconds": 13690,
+        "neither": 0.0603,
+        "simultaneous": 0.0506
+      },
+      "withheld": true
+    },
+    {
+      "aperture": {
+        "contrast_db": 17.81,
+        "delta_hz": 128.1,
+        "gap_fraction": 0.8889,
+        "id": "r12-cd23ac3b27157f88d413",
+        "mark_fraction": 1.0,
+        "marks": 10,
+        "relative_db": -1.16,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": -0.365,
+        "id": "r12-cd23ac3b27157f88d413",
+        "interior": -0.8161,
+        "overall": -0.777,
+        "priority": true,
+        "vicinity": -0.8072
+      },
+      "crop": {
+        "exclusive": 0.8902,
+        "milliseconds": 10047,
+        "neither": 0.0,
+        "simultaneous": 0.0031
+      },
+      "id": "r12-cd23ac3b27157f88d413",
+      "part": "external",
+      "switches": {
+        "fraction": 0.9367,
+        "opposite": 74,
+        "sampled_changes": 79
+      },
+      "vicinity": {
+        "exclusive": 0.8599,
+        "milliseconds": 14048,
+        "neither": 0.0,
+        "simultaneous": 0.0147
+      },
+      "withheld": true
+    },
+    {
+      "aperture": {
+        "contrast_db": 22.96,
+        "delta_hz": -356.27,
+        "gap_fraction": 1.0,
+        "id": "r12-9bcab5ae883bbd2653bb",
+        "mark_fraction": 1.0,
+        "marks": 4,
+        "relative_db": -1.95,
+        "trigger": true,
+        "width": 160
+      },
+      "context": {
+        "derivative": 0.2254,
+        "id": "r12-9bcab5ae883bbd2653bb",
+        "interior": -0.5815,
+        "overall": -0.2094,
+        "priority": true,
+        "vicinity": -0.2748
+      },
+      "crop": {
+        "exclusive": 0.7241,
+        "milliseconds": 482,
+        "neither": 0.0436,
+        "simultaneous": 0.1639
+      },
+      "id": "r12-9bcab5ae883bbd2653bb",
+      "part": "hdsdr",
+      "switches": {
+        "fraction": 0.1079,
+        "opposite": 15,
+        "sampled_changes": 139
+      },
+      "vicinity": {
+        "exclusive": 0.232,
+        "milliseconds": 4483,
+        "neither": 0.6308,
+        "simultaneous": 0.0698
+      },
+      "withheld": false
+    },
+    {
+      "aperture": {
+        "contrast_db": 11.69,
+        "delta_hz": 190.64,
+        "gap_fraction": 1.0,
+        "id": "r12-85ede0d9bca463175d4e",
+        "mark_fraction": 1.0,
+        "marks": 6,
+        "relative_db": -1.91,
+        "trigger": true,
+        "width": 68
+      },
+      "context": {
+        "derivative": -0.8236,
+        "id": "r12-85ede0d9bca463175d4e",
+        "interior": -0.9481,
+        "overall": -0.8382,
+        "priority": true,
+        "vicinity": -0.8777
+      },
+      "crop": {
+        "exclusive": 0.7815,
+        "milliseconds": 302,
+        "neither": 0.0,
+        "simultaneous": 0.0397
+      },
+      "id": "r12-85ede0d9bca463175d4e",
+      "part": "hdsdr-timing",
+      "switches": {
+        "fraction": 0.9481,
+        "opposite": 621,
+        "sampled_changes": 655
+      },
+      "vicinity": {
+        "exclusive": 0.2975,
+        "milliseconds": 4303,
+        "neither": 0.3872,
+        "simultaneous": 0.0574
+      },
+      "withheld": true
+    },
+    {
+      "aperture": {
+        "contrast_db": 13.07,
+        "delta_hz": -200.13,
+        "gap_fraction": 1.0,
+        "id": "r12-46e655cfd27c68bc4aae",
+        "mark_fraction": 1.0,
+        "marks": 5,
+        "relative_db": -1.55,
+        "trigger": true,
+        "width": 68
+      },
+      "context": {
+        "derivative": -0.8467,
+        "id": "r12-46e655cfd27c68bc4aae",
+        "interior": -0.9427,
+        "overall": -0.8495,
+        "priority": true,
+        "vicinity": -0.8468
+      },
+      "crop": {
+        "exclusive": 0.7149,
+        "milliseconds": 221,
+        "neither": 0.0,
+        "simultaneous": 0.0543
+      },
+      "id": "r12-46e655cfd27c68bc4aae",
+      "part": "hdsdr-timing",
+      "switches": {
+        "fraction": 0.9258,
+        "opposite": 724,
+        "sampled_changes": 782
+      },
+      "vicinity": {
+        "exclusive": 0.4672,
+        "milliseconds": 4221,
+        "neither": 0.2018,
+        "simultaneous": 0.0723
+      },
+      "withheld": true
+    }
+  ],
+  "previous": "65c91ae26a25215e04117384d0e5e98ff7e987242a567337f0032c48de57fa95",
+  "screen": "9a21e0205f31c5b1574b6bdc0776b26a52aaff842738385c5b2eda52855b221a",
+  "script": "7707aca0c1dd67be6d5f056a19680b1b6e051bb04e0bf0d16e8645d26dabaa51"
+}
