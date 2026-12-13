@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "external-drift-evidence-01.zip",
+      "members": {
+        "decisions.json": "bfd60f9b57709b07820faa5f266d28de67c8a90eae4c28fc0915995b1ca39d66",
+        "decisions.jsonl.gz": "1dbf969fc9cead813fe8404e3136511d5058b460f476367fdac7c6e1176a79e1",
+        "external-drift-read-lock.json": "a4743ffe4f6179214fbc5e5a8c84909bbe76e93bda542aa756c716e7ca5f69ab",
+        "reader-a/reads.jsonl.gz": "6cab73cdc838344f37f5611092f8a02e740a6c08b863be66497d8a27d1b2143c",
+        "reader-b/reads.jsonl.gz": "49e1b4e7b17801097f9696f2f701ba5d37231df3e752086267ad18054b03838a"
+      },
+      "sha256": "f32f363cff7c2a7115857639e90dc2d9c941ba86f54d5201a474a2091379a47a",
+      "size": 7630016
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
