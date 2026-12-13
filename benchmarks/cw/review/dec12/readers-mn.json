@@ -1,0 +1,39 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-readers-mn.zip",
+      "members": {
+        "reader-m/evaluation.json": "1f55118f3c43de9e7262620c3bba9ca6c948a0ab0f131a57f58a02b30a7f29c0",
+        "reader-m/evaluation.md": "7bf327d85fbfa527b4e2094c95bab084661246dcb5ec97d6bd1c5708a6358905",
+        "reader-m/reader-m-method.zip": "72c46acae8227e3db9ed1c873b2963192324d8ed3bc2b452abdd77369b8686d2",
+        "reader-n/power-verification.md": "139219cb13f5280501a02ad37754e3116ebee3d9252cd17c9aa40a9278439aed",
+        "reader-n/reader-n-method.zip": "5d621f3e7d7718a39330cee5851d559e94909747fea9fbab3dee11a05058147b",
+        "reader-n/simulation-results.json": "543363d9d5ea052d19f8ee07091f41c2fc748b03c4334f3d4b678652a28b98b5",
+        "reader-n/synthetic-evaluation.md": "03b77b29c373eb484d210fbb0e476e095d7a6ffe81b02d948cee306d8d91e049"
+      },
+      "sha256": "ca214c5cc374b19f495c9d4dbb04bde5bc677445e7c229ba9551155e2580d659",
+      "size": 302827
+    },
+    {
+      "asset": "review-cw-mn-calibration.zip",
+      "members": {
+        "reader-integrated-more/gaps.jsonl.gz": "26f12c9fb6e0b511944cea46a1201bc7f1204ea6ce41097f01fff8fcf064b4e7",
+        "reader-integrated-more/integrated-freeze.json": "3db8105550b9208a013636b816dcb6f5bcaaa7da98dae5bed9e9bb28ecdacc3f",
+        "reader-integrated-more/integrated-proposals.json": "45a3bffdb66574606605f7e3a0a0a1f38c86c2d8dd8c6d587f0fbd42dacc64d4",
+        "reader-integrated-more/integrated-proposals.jsonl.gz": "40f976f91cba58a61d7666892365f7b73537994c4bc8f14aad360798eb31d7f0",
+        "reader-integrated-more/marks.jsonl.gz": "f0122781b3cb39b5225d206e5877edbe45bdc4c7c60c0ac4f8dd0b9ca0746c76",
+        "reader-integrated-more/truth.jsonl": "fd9f34bb3da9235c43c94af09aa604a93f1ff4c13f7bc21445e65d90a9d676c8",
+        "reader-integrated/integrated-evidence.jsonl.gz": "73b380e6115ac5376e8c0dbdf0e661f2e17dcb00c57a18c7c51897f4113b76f1",
+        "reader-integrated/integrated-freeze.json": "aa9800555f2bd45b3f14890b000bf8874914c5d3389d6bbe671999fc276abc50",
+        "reader-integrated/truth.jsonl": "80cdf7cd0a988be87b28f629de3234ff8ffc4709b96da096a8f37e0a913060d7",
+        "reader-m/reader-integrated-more-reads.jsonl.gz": "0e55e7c6cf3229ff71f0371ab623eaf1bf890f1cedf6563aa546fa5d93af2f4d",
+        "reader-m/reader-integrated-reads.jsonl.gz": "489689610f6526714cbd6eb308e602bfa7975210d614b969b81a89a4216938f3",
+        "reader-n/reader-integrated-more-reads.jsonl.gz": "42cb482424ab47d622e5f0035ba5d7b18645efda26c1e594f3d0fc2ed8b1a278",
+        "reader-n/reader-integrated-reads.jsonl.gz": "358882efc3d8917d9034c58599989c738bfbf9bf887891dc1ef9e238c3518a3d"
+      },
+      "sha256": "94559a30c66839016d6761993f423f19e777d2376d212c64682cd089fad5d2b9",
+      "size": 76114128
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
