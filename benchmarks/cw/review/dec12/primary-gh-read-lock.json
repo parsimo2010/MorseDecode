@@ -1,0 +1,24 @@
+{
+  "survey": "primary",
+  "passes": [
+    "f077108cca01b50d0c1ad9a0ed904030533ece2f2056db7b18128ac71e28e8c1",
+    "72f0ec440c3ea58d9d85b22655cf60929ad83b73e22aa93e418b30624cbe5034"
+  ],
+  "readers": "gh",
+  "channels": 134862,
+  "controls": 1176,
+  "controls_sha256": "4422ece53d597376e32659aa44dfa8509489082f7476d383ef553ab8f1e2a174",
+  "ids_sha256": "8ab4b52a708d73f17f6a648a9794288bc26b3748221b92720e45e4e2c0ee4989",
+  "observations": [
+    {
+      "windows": 136038,
+      "keys": 1400203,
+      "credible": 731290
+    },
+    {
+      "windows": 136038,
+      "keys": 1679290,
+      "credible": 753540
+    }
+  ]
+}
