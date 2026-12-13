@@ -9,3 +9,5 @@ benchmarks/cw/review/dec12/spot/*.json text eol=lf
 benchmarks/cw/review/dec12/spot/*.jsonl binary
 benchmarks/cw/review/dec12/spot*/*.json text eol=lf
 benchmarks/cw/review/dec12/spot*/*.jsonl binary
+benchmarks/cw/review/dec12/boundaries/*.json text eol=lf
+benchmarks/cw/review/dec12/boundaries/*.jsonl binary
