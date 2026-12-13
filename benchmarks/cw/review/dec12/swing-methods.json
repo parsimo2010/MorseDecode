@@ -1,0 +1,18 @@
+{
+  "j": {
+    "name": "reader-j-method.zip",
+    "method": "22a95c6df0d6a1bbffd0e7a888bb7e186e698259f3bf1e4e18d169f11c861c13",
+    "ledger": "2346bfabea5836c4b181670f4763673e94a231608176a97e7780da9e8bb84903",
+    "evaluation": {
+      "evaluation.json": "0889131ce7d1009a26bf23370f8e709bc2f656df801b65e800708cf42309cf82",
+      "evaluation.md": "ed31a5694238d35fa60c3d32743ef8fce72a101c7f69b5ca50397538abe5bc05",
+      "stress.json": "c50b3fde6bd83b18e4f392676ae9e56280324d8b4ec3f3eec1be092894f16fdb"
+    }
+  },
+  "k": {
+    "name": "reader-k-method.zip",
+    "method": "6b984e7c2347cd90f252939117c08d6e8b87a1c366452a8fc941d8ba61726a6f",
+    "ledger": "a794e372a8a7aa3998fecbd0b96d8b3ef7971366885bca072c87c0b80c971baa",
+    "evaluation": {}
+  }
+}
