@@ -13,3 +13,26 @@ Use all primary simulations and the first complete cycle of the additional [simu
 Freeze the [veto](veto.json) at SHA-256 `602d477fe7c6aa6e1f9bc0184714ff05ecab2fc6a951f074c425f3d244c9a48d`. Its portable scores match the fitted scikit-learn 1.10.0 model on all 37,421 calibration keys. Use a fixed score cutoff of 0.99. This score is a decision rule, without a guaranteed error bound. Interrupt a passage at each rejected key and each ambiguous gap. Hold back a gap under 4.9 local units classified as a space or over 5.1 classified as a nonspace. Do not use a run of fewer than two keys or four marks. Fragments up to three keys need the additional carrier and trough checks and mixed weighting. Keep the unfiltered marks and numerical reasons for rejection. No reference can be filled in by analogy to other messages.
 
 Run from the MorseDecode root with Python 3.14, NumPy and SciPy. Use separate input and work directories for each reader. `WORK` is the coordinator directory for the primary pack. Recreate the 2,718 anonymous challenges with `python -m benchmarks.cw.review.dec12.reader_controls WORK/reader-new --first 795000 --cycles 2`. Each reader gets only the audio directory. Copy the frozen ledgers to `WORK/reader-LETTER/reader-new-reads.jsonl.gz`. Run `python -m benchmarks.cw.review.dec12.corroboration MODE --work WORK` with modes `primary`, `new`, `fit` and `verify` in order. Only fitting requires scikit-learn. Run `python -m benchmarks.cw.review.dec12.apply_veto --out WORK --name primary` before resolving, with the same procedure for subsequent supplementary packs.
+
+## Verification
+
+[Held-back simulations](veto-check.json) · [reader sources](readers-cd.json) · [simulation measurements and readings manifest](reader-control-evidence.json) · [primary decisions](primary-cd-evidence.json)
+
+| Copy on the second independent cycle | Verified / accepted keys | Wrong / evaluated gaps | Negative windows with any copy |
+| --- | ---: | ---: | ---: |
+| Existing A and B | 5,587 / 5,689 | 41 / 4,563 | 0 / 225 |
+| Proposed additions before veto | 7,145 / 8,061 | 188 / 5,134 | 0 / 225 |
+| Additional copy retained | 1,898 / 1,899 | 6 / 1,449 | 0 / 225 |
+| Combined | 7,485 / 7,588 | 47 / 6,012 | 0 / 225 |
+
+This verifies 10.79% of the 69,363 planted symbols across 1,134 positive trials. It gives no guarantee against spurious keying or errors off air. At −8 dB no keys passed verification. At −5 dB four did, at −2 dB 29 did, and at +1 dB 192 did. Nine of 9,842 erratic keys and 4,627 of 15,663 regular keys were verified. The strong and regular bias persists even with access to the exact seeded channels. Use the detector injection results, the sealed uncertain attempts and these much lower copy rates together. In particular, an unscored time interval can carry real traffic.
+
+On the [primary calibration trials](primary-corroborated-audit.json), 1,142 of the 1,144 retained additions matched the planted pattern and pulse extents. One of 692 gaps differed from the generator. The physical review admitted 14,744 further key observations in 4,357 off-air primary windows before matching the original catalog and earlier accepted material. Many overlap existing copy.
+
+## Independent spot check
+
+Two further fresh-context readers used the blind review skill to inspect the sampled waveform of every clip independently, using phase, magnitude, spectra and mark timing without the proposed copy or any catalog access. These are direct readings on a stratified spot sample. The much larger full survey used independent offline algorithms written by the separate readers.
+
+The reproducible [selection script](spot_check.py) samples eight training clips in each of seven strata. The two extra readers [E](spot/e.jsonl) and [F](spot/f.jsonl) independently proposed identical text on all 56. They matched the initial reference on 52 of those, including 10 with at least one uncertain reading. There were three disagreements on word spaces and one on a letter. The [adjudication ledger](spot/audit.json) documents physical timing and longer context for every disagreement. One sender regularly leaves around 680 ms between letters and over 900 ms between words. A short clip can lose that distinction. In a different clip the phase holds through a dip that can sound like two short marks. These findings concern this sample, without a sampling-weight correction for the full corpus.
+
+Keep all 56 clips and original copies available for inspection. The [exclusions](spot/withhold.json) remove all 14 disputed or uncertain clips from scored catalogs and later training inventories, reducing the initial expansion by 45 keyed symbols. The original paired ledger, its release WAVs and the initial matched training study stay reproducible. The 14 are all from training regions. None alters any earlier benchmark or development denominator.

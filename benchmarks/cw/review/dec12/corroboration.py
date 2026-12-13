@@ -495,7 +495,7 @@ def evaluate(folder, model, limit):
         raise ValueError("Trailing measurements")
     for label, r in counts.items():
         print(label, dict(r["keyed"]), dict(r["negative"]), flush=True)
-    return dict(first_seed=796359, model=digest(model), limit=limit, measurements=counts, **meta)
+    return dict(first_seed=796359, model=digest(model), limit=limit, measurements=counts, inputs=meta)
 
 
 def main():

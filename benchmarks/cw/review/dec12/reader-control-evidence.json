@@ -1,0 +1,22 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-reader-calibration.zip",
+      "members": {
+        "calibration.jsonl.gz": "b589cfb069888460837253358562202b71f43940d2c19bfcea814934b2752344",
+        "reader-a/reader-new-reads.jsonl.gz": "2627f80b33f8427a04194a9df84f460a5d076f7f784d8861a3e6e61ba50021dd",
+        "reader-b/reader-new-reads.jsonl.gz": "2b01a61a8cf63866f9e7fd8376a741ecd9f442aeb5dd9178684af33acd994785",
+        "reader-c/reader-new-reads.jsonl.gz": "78c795228407426aa460bc063ae348817beba38b0d580f8eb8769dfe9b6a0bba",
+        "reader-d/reader-new-reads.jsonl.gz": "58f47e7de61ad2a957cf470651de56fcda6b8da0725a71827169affd6c70dcd6",
+        "reader-new/calibration.jsonl.gz": "c390f98f8fc833a3541c684c6a28f6b1a9a8d413017d46907d245b7f0eeff7e8",
+        "reader-new/proposals.jsonl.gz": "e1104b8cede6fe8194bfd1bc1b799ead78f8405e4213258d3c1f60a120eafd6d",
+        "reader-new/ready": "34e28585763ccded127d2e42fceae65eb20b16d3fc98e0851eaccd7e09f39e01",
+        "reader-new/review.json": "b5313b11165b3def2b213b1b79fe607cb4c5a4280d46cad9a49c3dbde261e5cd",
+        "reader-new/truth.jsonl": "43278b7a6245080e438ca65033ba787dd4c62b94e473332b45af2deab4e4e326"
+      },
+      "sha256": "7bee428e707cd72ee9a2cd1a6605a2f5152ae3fd4d2562c14a10011368e90669",
+      "size": 40169276
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

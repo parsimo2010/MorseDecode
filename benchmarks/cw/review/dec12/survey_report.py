@@ -96,6 +96,10 @@ def survey_rows(surveys):
 def report(surveys, extensions, path):
     rows = {r["sha256"]: r for r in survey_rows(surveys)}
     grouped = defaultdict(Counter)
+    withheld = {}
+    audit = ROOT / "spot/withhold.json"
+    if audit.exists():
+        withheld = {c["id"]: c for c in load_json(audit)["clips"] if c["part"] in extensions}
     for name in extensions:
         prefix = ROOT / "accepted" / name
         lock = load_json(prefix.with_name(name + "-lock.json"))
@@ -111,11 +115,17 @@ def report(surveys, extensions, path):
             for c in r["clips"]:
                 metrics = condition(c)
                 metrics[ch["split"]] = 1
-                grouped[src].update(metrics)
+                rejected = withheld.pop(c["id"], None)
+                if rejected is None:
+                    grouped[src].update(metrics)
+                elif rejected["pcm_sha256"] != c["pcm_sha256"] or rejected["text"] != c["text"]:
+                    raise ValueError("Spot check and recording ledger disagree")
                 counts.update(metrics)
         for k, j in (("keys", "accepted_keys"), ("clips", "clips"), ("samples", "frames")):
             if counts[k] != sum(r[j] for r in lock["split"].values()):
                 raise ValueError((k, counts[k], name))
+    if withheld:
+        raise ValueError("Unmatched spot check exclusions")
     lines = io.StringIO(newline="")
     writer = csv.DictWriter(
         lines,

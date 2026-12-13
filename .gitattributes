@@ -5,3 +5,5 @@ benchmarks/cw/review/dec12/*.gz binary
 benchmarks/cw/audio/*.wav binary
 benchmarks/cw/review/dec12/accepted/*.json text eol=lf
 benchmarks/cw/expanded*.json text eol=lf
+benchmarks/cw/review/dec12/spot/*.json text eol=lf
+benchmarks/cw/review/dec12/spot/*.jsonl binary

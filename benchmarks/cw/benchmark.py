@@ -55,6 +55,27 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def withhold(records, exclusions):
+    """Omit later disputed references while retaining the original sealed review trials."""
+    pending = {entry["id"]: entry for entry in exclusions}
+    if len(pending) != len(exclusions):
+        raise ValueError("Duplicate exclusion")
+    selected = []
+    for r in records:
+        kept = []
+        for c in r["clips"]:
+            x = pending.pop(c["id"], None)
+            if x is None:
+                kept.append(c)
+            elif (x["text"], x["pcm_sha256"]) != (c["text"], c["pcm_sha256"]):
+                raise ValueError("Reference changed since the blind spot check")
+        if kept:
+            selected.append(dict(r, clips=kept))
+    if pending:
+        raise ValueError("Unknown reference in exclusions")
+    return selected
+
+
 def corpus(path=CATALOG):
     data = json.loads(path.read_text(encoding="utf-8"))
     if "parts" in data:
@@ -79,6 +100,16 @@ def corpus(path=CATALOG):
             if len(records) != part["recordings"] or sum(len(r["clips"]) for r in records) != part["clips"]:
                 raise ValueError(f"Changed catalog counts for {file}")
             combined.extend(records)
+        if "withhold" in data:
+            item = data["withhold"]
+            f = (path.parent / item["path"]).resolve()
+            if not f.is_relative_to(path.parent.resolve()):
+                raise ValueError("Exclusions outside benchmark directory")
+            raw = checked(f.read_bytes().replace(b"\r\n", b"\n"), item["sha256"], f)
+            excluded = json.loads(raw)["clips"]
+            if len(excluded) != item["clips"]:
+                raise ValueError("Changed exclusion count")
+            combined = withhold(combined, excluded)
         data = dict(version=1, recordings=combined)
     validate(data)
     return data

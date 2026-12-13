@@ -1,0 +1,36 @@
+{
+  "total": {
+    "tiles": 4560,
+    "time_frequency_cells": 294710200000000,
+    "primary": 242398,
+    "channels": 928496,
+    "deep": 270619,
+    "transient": 102758,
+    "burst": 312721
+  },
+  "files": {
+    "gqrx_20261129_173639_135725860_10000000_fc.raw": {
+      "tiles": 2280,
+      "time_frequency_cells": 148832750000000,
+      "primary": 31236,
+      "channels": 192549,
+      "deep": 43628,
+      "transient": 48774,
+      "burst": 68911
+    },
+    "gqrx_20261129_174213_143656460_10000000_fc.raw": {
+      "tiles": 2280,
+      "time_frequency_cells": 145877450000000,
+      "primary": 211162,
+      "channels": 735947,
+      "deep": 226991,
+      "transient": 53984,
+      "burst": 243810
+    }
+  },
+  "unique_wavs": 928496,
+  "verified_pcm": false,
+  "survey_sha256": "0858e797902626f89fb5af9d1e20d4962a2cd93e41f175dfeea0281b4c4d032d",
+  "source_lock": "debc4aa3e2f080d448dbdcbd5673150cce78d0c5a854645a52acf4e95d081aaf",
+  "sorted_ids_sha256": "d3cdd91a08df6ea5f906a286e1dee508ac7d0ea9e626f69ba083c3ba6085b588"
+}

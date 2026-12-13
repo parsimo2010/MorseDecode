@@ -1,0 +1,9 @@
+{
+  "asset": "review-cw-readers-cd.zip",
+  "members": {
+    "reader-c/reader-c-source.zip": "edad5273cb85190b8769c795fc2778fc0377c50d9950f662f8a8a6e332955313",
+    "reader-d/reader-d-source.zip": "b1af2764f3640a94f348d7b870640ceb3ed1efd41681d36f75cc0d79ead368d5"
+  },
+  "sha256": "f39ccd449f83e3301b7990863215ad49868c8b65f7ffb5d5c154006bc7f1ba5d",
+  "size": 167768
+}

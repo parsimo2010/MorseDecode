@@ -151,7 +151,16 @@ def index(root, names, output):
     for name in names:
         path = root / "review" / "dec12" / "accepted" / (name + "-catalog.jsonl.gz")
         catalog.append(part(path, root))
-    write(root / output, dict(version=1, parts=catalog))
+    manifest = dict(version=1, parts=catalog)
+    path = root / "review" / "dec12" / "spot" / "withhold.json"
+    if path.exists() and "hdsdr" in names and "historical" in names:
+        excluded = load_json(path)
+        if digest(path.with_name("audit.json")) != excluded["audit"]:
+            raise ValueError("Spot check evidence changed")
+        manifest["withhold"] = dict(
+            path=path.relative_to(root).as_posix(), sha256=digest(path), clips=len(excluded["clips"])
+        )
+    write(root / output, manifest)
     data = benchmark.corpus(root / output)
     observed = Counter()
     samples = set()

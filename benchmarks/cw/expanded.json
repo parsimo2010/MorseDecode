@@ -22,5 +22,10 @@
       "sha256": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45"
     }
   ],
-  "version": 1
+  "version": 1,
+  "withhold": {
+    "clips": 14,
+    "path": "review/dec12/spot/withhold.json",
+    "sha256": "83e48fae9ba7d96b0f7d0eb7f5c9ba4c138cff5ab92807d9baea2c0a88285340"
+  }
 }

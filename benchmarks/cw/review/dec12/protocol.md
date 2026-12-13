@@ -116,3 +116,9 @@ The first historical selection at `0cbcfc2` used the receiver's nominal tuning w
 ### Per-source counts
 
 The [recording summary](recording-summary.csv) includes filenames, original SHA-256, seconds, proposals by pass, approved clips, non-space keyed symbols, split and measurement counts. The 13 additional HDSDR originals are marked `new`. The previously inventoried short file is `unused pre-run`. The four earlier partial searches are marked separately. Each candidate is a tuned time window. Several can cover the same transmission. Summed channel durations include simultaneous stations. Counts by signal strength, speed, and element variation overlap. The measurement columns identify their denominators. Only the time and frequency ranges of agreed copy have reference text. The three training receiver backgrounds have proposals with no verified copy.
+
+## Subsequent audits
+
+Use the [additional independent readers, simulations and direct blind spot checks](corroboration.md) to interpret the results above. The first HDSDR and historical ledgers remain available. The scored catalog now omits the 14 uncertain and disputed clips flagged in the additional spot check. The recorded totals in the earlier sections describe the initial paired pass. The per-source table uses the current approved copy.
+
+The [complete two-receiver 10 MHz search](wide-coverage.json) spans 4,560 disjoint time and frequency regions and 928,496 anonymous channels. The [rediscovery audit](wide-rediscovery.json) witnessed every one of the 1,376 earlier passages within 10 Hz over its entire time span. The primary pass alone covered 1,373 completely within 10 Hz. Coherent integration covered all three remaining gaps. This does not prove every faint new transmission was found.
