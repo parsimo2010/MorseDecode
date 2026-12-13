@@ -30,8 +30,15 @@ def initialize(directory, model, pair="gh"):
     if pair == "op":
         from . import timing_review
 
-        VETO = timing_review.load_models(model)
-        REVIEW, RETAIN = timing_review.review, timing_review.retained
+        REVIEW = timing_review.review
+        if "point" in model:
+            from . import timing_extension
+
+            VETO = timing_review.load_models(model["models"]), model["point"]
+            RETAIN = timing_extension.retained
+        else:
+            VETO = timing_review.load_models(model)
+            RETAIN = timing_review.retained
     else:
         VETO = Confidence(model)
         REVIEW, RETAIN = review, retained
@@ -120,11 +127,22 @@ def main():
     p.add_argument("--name", choices=PACKS, required=True)
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--timing", action="store_true")
+    p.add_argument(
+        "--expanded", action="store_true", help="Use the registered extended timing calibration"
+    )
     args = p.parse_args()
     pair, stem = ("op", "timing") if args.timing else ("gh", "faint")
-    model = ROOT / (stem + "-veto.json")
-    test = ROOT / (stem + "-check.json")
-    data = calibration(model, test, args.timing)
+    if args.expanded and not args.timing:
+        p.error("Expanded calibration requires --timing")
+    rule = "timing-expanded" if args.expanded else stem
+    model = ROOT / (rule + "-veto.json")
+    test = ROOT / (rule + "-check.json")
+    if args.expanded:
+        from . import timing_extension
+
+        data = timing_extension.verified_model(model, test)
+    else:
+        data = calibration(model, test, args.timing)
     directory = folder(args.out, args.name)
     freeze = ROOT / (args.name + "-" + pair + "-read-lock.json")
     ids = observations(directory, freeze, args.name, pair)
@@ -152,6 +170,7 @@ def main():
         limit=load_json(test)["limit"],
     )
     if args.timing:
+        report["calibration"] = rule
         report["gap_limit"] = load_json(test)["gap_limit"]
     write(directory / (stem + ".json"), report)
     print(totals, flush=True)

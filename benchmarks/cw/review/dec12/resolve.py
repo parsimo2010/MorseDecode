@@ -81,9 +81,12 @@ def index_groups(db, work, pack, stats, supplementary=False, faint=False, timing
         raise ValueError("Unsealed observations or decisions")
     stats[pack] = dict(reader_lock=digest(lock), ledger=report["ledger_sha256"])
     if pair:
+        rule = report.get("calibration", stem)
+        if rule != stem and not (timing and rule == "timing-expanded"):
+            raise ValueError("Unknown review calibration")
         if (
-            report["model"] != digest(ROOT / (stem + "-veto.json"))
-            or report["test"] != digest(ROOT / (stem + "-check.json"))
+            report["model"] != digest(ROOT / (rule + "-veto.json"))
+            or report["test"] != digest(ROOT / (rule + "-check.json"))
             or report["input_ledger"] != digest(directory / (stem + "-proposed.jsonl.gz"))
         ):
             raise ValueError("Changed reader calibration or original decisions")

@@ -1,0 +1,9 @@
+# Additional calibration for time-varying readers
+
+The [first control experiment](timing-readers.md) found good conditional accuracy and poor recovery on uneven timing. Preserve both independent readers, all original readings, and their acoustic proposal process unchanged. The additional check has six new cycles of the same factorial design and fresh waveform realizations. Run O and P independently on all 8,154 anonymous files before using any reference.
+
+The [extension](timing_extension.py) learns the mark veto with the original fit cycle and new seeds 908351–913786. Include observations of the preceding and following pulse evidence. Learn the gap veto only at verified adjacent marks, treating a missed intervening character as a negative. This separates symbol uncertainty from spacing error. Always split at reader spacing disagreement. Require additional physical support on short fragments.
+
+Compare the fourteen specified pairs of thresholds on 1,359 controls starting with 913787. Require ≥99.6% verified marks, ≤0.5% wrong gaps, zero missed intervening characters and zero negative windows triggered. Among feasible points, maximize the number of verified characters with four extra votes for ≤1 dB and one extra vote for swing, bug, hesitation or erratic keying. Break ties in favor of the earlier stricter point. Seal the choice and both reader ledgers, method hashes and training inputs before checking the last cycle at 915146–916504. Report errors against all attempted proposals as well as among retained symbols.
+
+Field reuse requires unchanged independent passes and evidence. The timing layer can only delete characters or cut passages. Never promote uncertain passages on the basis of linguistic plausibility, agreement with CWformer, or apparent utility for training. Further overlap checks, direct blind audits and exclusions apply before accepting clips.
