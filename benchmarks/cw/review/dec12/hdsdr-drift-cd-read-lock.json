@@ -1,0 +1,22 @@
+{
+  "survey": "hdsdr-drift",
+  "passes": [
+    "cc3d60d52557d2b470479fafcc78e69664bfc3d9da7588da69036fedd20d23ba",
+    "29d601b118ed64692c492202c26ce6e083a45b61269659a99dc4a84aecf47e05"
+  ],
+  "readers": "cd",
+  "channels": 69096,
+  "ids_sha256": "2a33a4ec0326c11ed458703bfc5f07d477660c5e90dd9a6e40758e46071568ea",
+  "observations": [
+    {
+      "windows": 69096,
+      "keys": 362790,
+      "credible": 110659
+    },
+    {
+      "windows": 69096,
+      "keys": 60728,
+      "credible": 47186
+    }
+  ]
+}
