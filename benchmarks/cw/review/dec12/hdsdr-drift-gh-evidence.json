@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-drift-gh-evidence-01.zip",
+      "members": {
+        "faint-proposed.json": "873257e593f59108500a8bca57d65f5a9a3a3af408ca3a6a5e9faea8133bebf4",
+        "faint-proposed.jsonl.gz": "dcb8915c636b8e9218ae223c4ca54d28fd1e27e212a73e9860e09575437a40d0",
+        "faint.json": "a3a0422f9c5d81cf9ee458dab5fb7f955dfead63668b75860d8c442bbffdcbde",
+        "faint.jsonl.gz": "f446aec3623cb15120726aab64f501d62a0d6baf988f2a8c1982bdd8a828dba2",
+        "hdsdr-drift-gh-read-lock.json": "272eb218a02349291c43f8d675c5e465bedcaf9b5b8d05b216153498a1877063",
+        "reader-g/reads.jsonl.gz": "d58940c81940d2ee7f0284ecdfcd9a6ce14d28f70044b7e4787e1b7ea28e9c30",
+        "reader-h/reads.jsonl.gz": "8425922c1ab41d1269b710c4af1f1c249f4786be600102d0a8e9003074633bf3"
+      },
+      "sha256": "23c21ea3d1ed5a948b308b5815038217490b30247ede94118bf62c82af6b2019",
+      "size": 12677525
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
