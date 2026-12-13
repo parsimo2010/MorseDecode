@@ -1,0 +1,22 @@
+{
+  "survey": "burst",
+  "passes": [
+    "8c98e65e52c8df7607c0a171f0787f32620ff982cab8ede36e1f37a5dbc3d64c",
+    "9b3f7e4d1dc3b1a0c394625b8600d35b2c147a5c4249b4f9c0c0d7c4a128ad12"
+  ],
+  "readers": "jk",
+  "channels": 95942,
+  "ids_sha256": "3e992f86afc3fc87d863e950e2e3155da4226d33345a8e2aba83e80c8f3e85c1",
+  "observations": [
+    {
+      "windows": 95942,
+      "keys": 52832,
+      "credible": 29397
+    },
+    {
+      "windows": 95942,
+      "keys": 312454,
+      "credible": 1890
+    }
+  ]
+}
