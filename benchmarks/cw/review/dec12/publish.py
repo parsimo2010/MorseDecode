@@ -163,6 +163,36 @@ def reviewed_exclusions(folder, stages):
     return prior, len(clips)
 
 
+def cumulative_stages(names, rounds):
+    """Verify the whole prefix even if hosted material is absent from an index."""
+    end = max((i + 1 for i, (name, _) in enumerate(rounds) if name in names), default=0)
+    stages = ["spot"]
+    for name, extra in rounds[:end]:
+        if name not in names and not hosted(name):
+            raise ValueError("Cumulative exclusions also require " + name)
+        stages.extend(extra)
+    return stages
+
+
+def hosted(name):
+    return name == "external" or name.startswith("external-")
+
+
+def exclusions_for_index(folder, names):
+    """Verify every earlier decision. Project only over omitted hosted groups."""
+    path, count = reviewed_exclusions(folder, audit_stages(names))
+    decisions = load_json(path)["clips"]
+    missing = {c["part"] for c in decisions if c["part"] not in names}
+    if not missing:
+        return path, count
+    if not all(hosted(n) for n in missing) or any(hosted(n) for n in names):
+        raise ValueError("Index omits some but not all hosted decisions or a required local group")
+    clips = [c for c in decisions if c["part"] in names]
+    scoped = path.with_name("local-only.json")
+    write(scoped, dict(cumulative=digest(path), omitted=sorted(missing), clips=clips))
+    return scoped, len(clips)
+
+
 def audit_stages(names):
     """A later evidence round depends on the earlier cumulative manifest."""
     rounds = [
@@ -174,16 +204,7 @@ def audit_stages(names):
         ("wide-sweeps", ["spot8"]),
         ("hdsdr-burst", ["spot9"]),
     ]
-    stages = ["spot"]
-    missing = None
-    for part, extra in rounds:
-        if part in names:
-            if missing:
-                raise ValueError("Cumulative exclusions also require " + missing)
-            stages.extend(extra)
-        else:
-            missing = part
-    return stages
+    return cumulative_stages(names, rounds)
 
 
 def index(root, names, output):
@@ -193,7 +214,7 @@ def index(root, names, output):
         catalog.append(part(path, root))
     manifest = dict(version=1, parts=catalog)
     if "hdsdr" in names and "historical" in names:
-        path, count = reviewed_exclusions(root / "review" / "dec12", audit_stages(names))
+        path, count = exclusions_for_index(root / "review" / "dec12", names)
         manifest["withhold"] = dict(
             path=path.relative_to(root).as_posix(), sha256=digest(path), clips=count
         )
