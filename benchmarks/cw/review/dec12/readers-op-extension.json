@@ -1,0 +1,29 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-op-extension.zip",
+      "members": {
+        "reader-confirm/evidence.jsonl.gz": "7c6cea30a5ff80d779ded768906a02fc4a2a94311d63495df926f87644384dcd",
+        "reader-confirm/timing-freeze.json": "ea118f6ec9e96b78b5529c521933668902bd1a76e563b199e448ef278442f7e6",
+        "reader-confirm/truth.jsonl": "f279479b54f5da841bfe2b999f50fdb68fa96c5a4dd37997ab14f456224a8771",
+        "reader-o/reader-confirm-reads.jsonl.gz": "12beaa7ba666cd5e4b41baa0d4dffe13db2092030f0c4bb846ee4b2144c06bde",
+        "reader-o/reader-timing-more-reads.jsonl.gz": "29239e0a374ffdba903a3b42b10bae045c0b4b085caae6c246d4f2fc0308a2d9",
+        "reader-p/reader-confirm-reads.jsonl.gz": "9f3b8ec37dd87447526d0fcb81fb6535b218576d6f112b82868e35570bb817b5",
+        "reader-p/reader-timing-more-reads.jsonl.gz": "0ea45f368cbe0ad4b62e9e3fd521ddfb6d308b9bdadb6954989b7919e4edfc10",
+        "reader-timing-more/extension-choice.json": "30e39c56d1e887abab340e9b170427048f4f7d6796cac3e8dacf9342332d9e18",
+        "reader-timing-more/extension-fit.json": "7ed3e2f786a963ad96e0a3cb52515e9043f5850f84d91f798d582dc47ce6f6aa",
+        "reader-timing-more/gaps.json": "a0896cd8c76931577ea8b9b529fdeaf56b044c3ce256612ed112e80f7e5ddd17",
+        "reader-timing-more/gaps.jsonl.gz": "cca97ce0b665acf22a3a6134000b04385f51368be5415616edf48f0d95fef324",
+        "reader-timing-more/marks.json": "e9300c63c2ce789814308ccb8d63fe82c41596df645445657d9f0fb6d987193c",
+        "reader-timing-more/marks.jsonl.gz": "2b7e725de2eb3f0bde3e5902a2534149f826dcac9d5d83ec09611462c898b574",
+        "reader-timing-more/timing-freeze.json": "9ca835fc488c0b8287391b2b854aa4398b913a86a543fce52dfc7ae25e909693",
+        "reader-timing-more/timing-proposals.json": "f84e1ad3104b177503790a445fe9102e49cbf8464a316546fc33a52052d57402",
+        "reader-timing-more/timing-proposals.jsonl.gz": "6d0c610580e7acf942c8851aa5473a986dfb9e987749f94c7ab09ea4a404f26e",
+        "reader-timing-more/truth.jsonl": "785f580509e23ac5af85d4461c5573b95a84faab0f3362e3f97fafb93103c08e"
+      },
+      "sha256": "8c36b4d0a3f348bdc5e90b19ad192221d1bcdadd926d66a0d002b0a3ec614fdf",
+      "size": 234891440
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

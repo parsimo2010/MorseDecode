@@ -44,6 +44,10 @@ def read_files(folder, work, name, supplement, faint=False, timing=False):
         obj = load_json(report)
         check(lock, obj["extra_lock" if supplement else "reader_lock"])
         check(ledger, obj["ledger_sha256"])
+        if stem == "timing":
+            from .confirmed_field import check_report
+
+            check_report(obj)
         yield report
         yield ledger
 

@@ -138,9 +138,11 @@ def main():
     model = ROOT / (rule + "-veto.json")
     test = ROOT / (rule + "-check.json")
     if args.expanded:
-        from . import timing_extension
+        from . import timing_confirm
 
-        data = timing_extension.verified_model(model, test)
+        # The initial choice did not meet its minimum precision. The same
+        # model uses the independently confirmed, stricter point only.
+        data = timing_confirm.verified_model(model, timing_confirm.TEST)
     else:
         data = calibration(model, test, args.timing)
     directory = folder(args.out, args.name)
@@ -172,6 +174,9 @@ def main():
     if args.timing:
         report["calibration"] = rule
         report["gap_limit"] = load_json(test)["gap_limit"]
+    if args.expanded:
+        report["confirmation"] = digest(timing_confirm.TEST)
+        report["limit"], report["gap_limit"] = data["point"]
     write(directory / (stem + ".json"), report)
     print(totals, flush=True)
 
