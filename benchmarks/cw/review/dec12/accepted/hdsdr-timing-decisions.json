@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-timing-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "922894e2bc92f28a4f0c1e90e80aacd1d415bcecc0087411ac3a1be9988e5ea4",
+        "overlaps.jsonl.gz": "bd4f0c2195551b80f7c0757110debe6e9584fb55a7529b04ca1e6a80ae07874c",
+        "screen.json": "f66b4898d91f39813235fc059375f10591f8d3e20faca657f555c03003b5d344",
+        "screen.jsonl.gz": "2b1b7ea91027a1dd19542a2d162890e08e1f8d7553fc5331a0f7dd03fbc1c6e0",
+        "summary.json": "589a795e3afec799ef66a1da6d6aa05ab93ac55b16788f30a7aaad42645c5c74"
+      },
+      "sha256": "1bf66c29319714fa8650b169a4c6ecfdfa0ccf6757cbb154bd35955e574eb074",
+      "size": 7339605
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

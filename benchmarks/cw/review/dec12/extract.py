@@ -71,6 +71,12 @@ def descriptor(src, c, path):
         key += ":timing"
     if c.get("quiet"):
         key += ":quiet"
+    if "reader_study" in c:
+        # Several independent pairs can recover disjoint spans of the same WAV.
+        study = c["reader_study"]
+        if not isinstance(study, str) or not study.isascii() or not study.isalnum():
+            raise ValueError("Invalid reader study")
+        key += ":reader:" + study
     name = "d12-" + hashlib.sha256(key.encode()).hexdigest()[:20]
     channel = dict(
         capture_file=src["file"],
@@ -109,6 +115,8 @@ def descriptor(src, c, path):
         channel["timing"] = True
     if c.get("quiet"):
         channel["quiet"] = True
+    if "reader_study" in c:
+        channel["reader_study"] = c["reader_study"]
     if src.get("frequency_uncertainty_hz"):
         channel["frequency_uncertainty_hz"] = src["frequency_uncertainty_hz"]
     recording = dict(

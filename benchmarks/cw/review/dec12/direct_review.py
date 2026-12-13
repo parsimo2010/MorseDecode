@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot13": {
+        "0": "3894a1843275c8b5eba674a9219a346edf51f45787d433976a0f195577acab41",
+        "9": "b8fbb59d74cbc1089aa94917829df23072ebb0d51022cf5f72765d067348e5c5",
+    },
     "spot12": {
         "7": "869907219b9cc584eb9864c49bf41ae85bc84adb4231e8b7cdebcd4fcb16c4e0",
         "8": "bf05cebcedfb63149cff23f5da239f1daf81e022c63a25d51e58e3f92bae67ba",
@@ -51,6 +55,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot13": "2fc32e044043403f4714add8930053d7de455e1b20d2c18c17c0faf6d23cd75c",
     "spot12": "27ed3aab068a1acf3f9d38b2c3d8ef00a8d7b98eac9e73195ebb4c78fb41d605",
     "spot11": "2e764829d33861669b0bdf5c52eed1aed38c6c5f53b644813fcda2d8dfc94c0c",
     "spot10": "a9d0c2c973fd097bb84922abc76988a149da1fb6c9dad761b3a59fbb739382ef",
@@ -63,6 +68,15 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-9afced4192e76692c680": "A 200 ms break after the first 37 ms mark measures about 5.5 units. Both rechecks favor a word break and one flags ambiguity.",
+    "r12-cc0db82e1a2c18ac5af6": "The 569–654 ms hold stays in phase at 700 Hz across a brief dip once the 642–645 Hz interference is separated. Both rechecks favor a single long mark where the initial copy split it.",
+    "r12-b2a282d86a04b75ad9a7": "An 82–83 ms gap among 48–50 ms units permits either four longs followed by a short, or two groups. Both rechecks flag the boundary.",
+    "r12-0d29a3677d4e2701f0ca": "The release around 420 ms at a local unit near 86 ms could mark a word break or a stretched letter gap. Both new readers flag the ambiguity.",
+    "r12-b2676e885df9be8fb1ad": "The two uncertain releases near 342 and 448 ms are both long at a 67 ms unit. Both new readers favor an internal space.",
+    "r12-85ede0d9bca463175d4e": "700 and 900 Hz alternate on a 10 ms grid. Apparent strokes of 21, 10, 51, 10, 40 and 40 ms do not establish a reliable Morse symbol.",
+    "r12-46e655cfd27c68bc4aae": "Complementary 500 and 700 Hz energy through the apparent 10 ms releases. The initial 21 ms pulse and repeated switching do not establish Morse.",
+    "r12-8573db80cd697c3e6f44": "Five taps precede a 311–320 ms gap near five nominal units. The readers differ on the word boundary.",
+    "r12-d7b407cc3de951577bfb": "After separating 750 Hz interference, both rechecks detect possible phase-consistent energy at 700 Hz from 360 to 400 ms inside the proposed word gap. Withhold the passage.",
     "r12-77aa35a2c5cab3398507": "A possible extra short at 900 ms after a 633 to 834 ms hold changes the second letter. The phase is ambiguous through the fade.",
     "r12-e5a50eb31e8ca72028d1": "Reader estimates diverge on the second group. One sees a short rather than a long after the pulse at 519 ms. The onsets at about 588 and 658 ms lie beside 646 Hz interference.",
     "r12-645ccd3a459c7f820a8a": "Both readers hear a joined BT separator and transcribe it as equals. The acoustic readings agree but the literal strings differ. Retain the exact-string rule.",

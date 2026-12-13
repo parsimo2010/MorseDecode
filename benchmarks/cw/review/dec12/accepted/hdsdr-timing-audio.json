@@ -1,0 +1,12 @@
+{
+  "catalog": "0e378fa67bbb8419ec9e82ba432f7753eff7e8fa9af43443867b3cbfd83a3647",
+  "files": [
+    {
+      "asset": "hdsdr-timing-audio-001.zip",
+      "count": 2873,
+      "sha256": "32db99c8163e2cdd904c15962d6bd7d3d8b796800483ff21594aa11041033b58",
+      "size": 81026512
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
