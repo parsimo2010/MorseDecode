@@ -31,8 +31,8 @@
   ],
   "version": 1,
   "withhold": {
-    "clips": 18,
-    "path": "review/dec12/spot2/withhold.json",
-    "sha256": "f18bf68c7389573f44fd0cc63dbfc4e695224306fd67b7c6b2df7e2d050d170e"
+    "clips": 62,
+    "path": "review/dec12/spot3/withhold.json",
+    "sha256": "d3fef9b5ffd6fd2a6f9267038a324579254babdd2e06669f01d68170f8f94c2e"
   }
 }

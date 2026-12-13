@@ -146,25 +146,36 @@ def package(source, name, assets):
     return files
 
 
+def reviewed_exclusions(folder, stages):
+    prior = None
+    clips = []
+    for stage in stages:
+        path = folder / stage / "withhold.json"
+        excluded = load_json(path)
+        if digest(path.with_name("audit.json")) != excluded["audit"]:
+            raise ValueError("Spot check evidence changed")
+        if prior and (excluded["previous"] != digest(prior) or excluded["clips"][: len(clips)] != clips):
+            raise ValueError("Missing previous spot exclusions")
+        clips = excluded["clips"]
+        prior = path
+    if prior is None or len({r["id"] for r in clips}) != len(clips):
+        raise ValueError("Invalid spot check chain")
+    return prior, len(clips)
+
+
 def index(root, names, output):
     catalog = [part(root / "corpus.json", root)]
     for name in names:
         path = root / "review" / "dec12" / "accepted" / (name + "-catalog.jsonl.gz")
         catalog.append(part(path, root))
     manifest = dict(version=1, parts=catalog)
-    spot = "spot2" if "hdsdr-extra" in names else "spot"
-    path = root / "review" / "dec12" / spot / "withhold.json"
     if "hdsdr" in names and "historical" in names:
-        excluded = load_json(path)
-        if digest(path.with_name("audit.json")) != excluded["audit"]:
-            raise ValueError("Spot check evidence changed")
-        if spot == "spot2":
-            prior = path.parents[1] / "spot" / "withhold.json"
-            clips = load_json(prior)["clips"]
-            if excluded["previous"] != digest(prior) or excluded["clips"][: len(clips)] != clips:
-                raise ValueError("Missing previous spot exclusions")
+        stages = ["spot"]
+        if "hdsdr-extra" in names:
+            stages.extend(["spot2", "spot3"])
+        path, count = reviewed_exclusions(root / "review" / "dec12", stages)
         manifest["withhold"] = dict(
-            path=path.relative_to(root).as_posix(), sha256=digest(path), clips=len(excluded["clips"])
+            path=path.relative_to(root).as_posix(), sha256=digest(path), clips=count
         )
     write(root / output, manifest)
     data = benchmark.corpus(root / output)

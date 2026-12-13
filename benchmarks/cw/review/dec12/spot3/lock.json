@@ -1,0 +1,9 @@
+{
+  "withhold": "f18bf68c7389573f44fd0cc63dbfc4e695224306fd67b7c6b2df7e2d050d170e",
+  "parts": {
+    "hdsdr": "ff2598028bced265bee1c1895f4dc2ec9cd464e22d10ff57ef114e3e7e7733a0",
+    "hdsdr-extra": "063b43f2ca94065bc61a7be206319f70ecc16474919b9587d37d00ff845c5b06"
+  },
+  "sha256": "b475d1f55611cdbaad59fc37aa197254421e28dab16c29f3082c29964939f050",
+  "count": 111
+}
