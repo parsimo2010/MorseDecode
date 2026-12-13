@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "asset": "transient-yz-evidence-01.zip",
+      "members": {
+        "controls.jsonl": "49064c6a64238cb3893e45f7cade2976e89f4eb8fb2dc9719c8453b17283f060",
+        "quiet-proposed.json": "ca0954fd216a8a2c12a95da9acda11c7bf420d32b66de7c91813f520ee97535d",
+        "quiet-proposed.jsonl.gz": "2fd01dad2ea3369dd432e95f1aa35bc21b7e522a67292b1f4f4502907a8db82e",
+        "quiet.json": "641fdec9e95ffbe567d51f2b0eb7c2ede32d00dc12663dbecf9ebc886a14ba5a",
+        "quiet.jsonl.gz": "1c28a330ee24612319be72fcdf434769c042ffd3c1a01abaeb9d8110956f7789",
+        "reader-y/reads.jsonl.gz": "5ccc420c9b31566cd6cfcf4e72ba3cb3a630792e7ec95e49a8b873525fa1748c",
+        "reader-z/reads.jsonl.gz": "d1fd3556254b4ca9cd67109959130c296a1462987d0d425505a55aa7edfdab69",
+        "transient-yz-read-lock.json": "c3e6e3c7cecc849199167f7624865de49dd4e61929eed2cada2689479a42d408"
+      },
+      "sha256": "48405d27dd42536ca9b84d8481b2c56118c848c85208785c444910b20dd1b313",
+      "size": 24823736
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
