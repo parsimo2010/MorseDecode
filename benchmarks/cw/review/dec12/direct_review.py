@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot16": {
+        "ee": "f4ff1ceb209fc0c08d3f56c2efe5288cebfabb7768a23f7ed10c95c96b048271",
+        "ff": "346c1f0ed062a4c04cfc957db08e9820fcd2d8b0b3670c84064005112196cd32",
+    },
     "spot15": {
         "cc": "e5d400bf7172bd16c009d6bcfa3a37a8ca77cc8831e5ed366dc8ca865836eaf3",
         "dd": "a731a143d89c127205fbd2ae28005bc8800fd4bb32d4915bad634aa538c1329d",
@@ -63,6 +67,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot16": "b5016aeff61638b27740016270577c3b4f299d8866634dcdb7cb5fd3f57988f4",
     "spot15": "a2e9b79c21d29d5ec6b5ecdfa8d0ca7b503037a58adbe606e744eedff1d26feb",
     "spot14": "e347575fa667a0f18bda79727682977fb84632065020d085768bfa46a83e6353",
     "spot13": "2fc32e044043403f4714add8930053d7de455e1b20d2c18c17c0faf6d23cd75c",
@@ -78,6 +83,9 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-84a6a7212060e529b7d8": "A weak fourth peak near 290 ms could be noise on a dot tail, a separate tap, or part of a disrupted longer mark.",
+    "r12-7ed7913b9541023f828c": "The second apparent hold dips near 390 ms and the weak pulse around 550 ms may belong inside a gap. Distinct opening groups remain plausible.",
+    "r12-e4ffb0f2bf1339f252ea": "Residual phase alignment near 855 to 893 ms makes a single dash and a pair of dots difficult to distinguish. This changes the second symbol.",
     "r12-648c5ddfa80056522387": "Faint taps at 1025 and 1170 ms change two possible groups and the 181 ms pause does not resolve the word boundary.",
     "r12-397703b804a368eba72a": "Both observers identify complementary 500 and 700 Hz switching at 10 ms boundaries including the short holes. Withhold as probable FSK.",
     "r12-1084a8bb829aaf5dd19a": "Both readings find a six-unit pause between the digit and four dots, supporting a word break absent from the initial text.",

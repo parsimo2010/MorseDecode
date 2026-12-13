@@ -209,6 +209,7 @@ def audit_stages(names):
         ("hdsdr-timing", ["spot13"]),
         ("historical-faint", ["spot14"]),
         ("historical-timing", ["spot15"]),
+        ("hdsdr-quiet", ["spot16"]),
     ]
     return cumulative_stages(names, rounds)
 

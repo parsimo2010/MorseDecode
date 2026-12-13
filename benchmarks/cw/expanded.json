@@ -104,12 +104,19 @@
       "path": "review/dec12/accepted/historical-timing-catalog.jsonl.gz",
       "recordings": 537,
       "sha256": "f0b5c5d5f13faa36e9bfdc2573c401991158048c605532950c41c732fecfc8ea"
+    },
+    {
+      "clips": 505,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-quiet-catalog.jsonl.gz",
+      "recordings": 486,
+      "sha256": "32494603cbf6b440485d67b73267b2cce92cd9ca8388be10695c0e15d8e239c6"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 180,
-    "path": "review/dec12/spot15/local-only.json",
-    "sha256": "5d24f8a51e65cd04d7b41fb39f90251d77380d654edba0626e3b129fcc7da196"
+    "clips": 206,
+    "path": "review/dec12/spot16/local-only.json",
+    "sha256": "0a29d9655dc27c6fde15f0e8974d12149946a78facd0d190cc64aa557a4f3b52"
   }
 }

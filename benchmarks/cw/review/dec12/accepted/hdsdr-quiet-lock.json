@@ -1,0 +1,41 @@
+{
+  "catalog": "32494603cbf6b440485d67b73267b2cce92cd9ca8388be10695c0e15d8e239c6",
+  "choices": "836a8612ff9f92c937fcac2c7e4f5329674b59e77d83a44d7d682cb395014180",
+  "evidence": "6a19f9cb469a737e9012d2ea9be14fad04c2a5ecf895977408ca4e0efc84b2e3",
+  "pcm": "5cdf961b5ed85469459358212db8c87014756d16b8ea6f6601d29d0500d92659",
+  "split": {
+    "train": {
+      "accepted_keys": 1032,
+      "channels": 470,
+      "characters": 1065,
+      "clips": 489,
+      "frames": 6441192
+    },
+    "valid": {
+      "accepted_keys": 36,
+      "channels": 16,
+      "characters": 36,
+      "clips": 16,
+      "frames": 249610
+    }
+  },
+  "tags": {
+    "train": {
+      "competing-peak": 1,
+      "fast": 10,
+      "low-snr": 309,
+      "nearby-carrier": 26,
+      "stronger-neighbour": 17,
+      "unclassified": 157,
+      "uneven-elements": 13,
+      "varying-level": 3
+    },
+    "valid": {
+      "low-snr": 4,
+      "nearby-carrier": 1,
+      "unclassified": 8,
+      "uneven-elements": 1,
+      "varying-level": 2
+    }
+  }
+}

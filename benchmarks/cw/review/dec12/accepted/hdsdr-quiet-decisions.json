@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-quiet-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "836a8612ff9f92c937fcac2c7e4f5329674b59e77d83a44d7d682cb395014180",
+        "overlaps.jsonl.gz": "d1b221b5e69d60158f4a41bfc95bb5e32a42afbb8020afbbd9e90e61428fef19",
+        "screen.json": "02852ac56adc333417be11a3208518e2f6b07459e76b037bbe0fc68e3f1f04d2",
+        "screen.jsonl.gz": "81100d00e58959fab011c940a02f4c8564e1a26db0a43895b3eb754e28d1e36f",
+        "summary.json": "05f700f9bab3e3b01596d5965f40807023ce526d9be7684a3f9913eaf2bddae4"
+      },
+      "sha256": "951e173919899b83b4615f9afaa4b8cd8b11c75f0c835357508b001fd79359f9",
+      "size": 3925993
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

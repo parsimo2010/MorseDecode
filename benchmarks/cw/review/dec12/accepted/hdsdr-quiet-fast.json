@@ -1,0 +1,390 @@
+{
+  "results": {
+    "local": {
+      "counts": {
+        "checked": 505,
+        "possible": 34,
+        "strong": 12,
+        "three_marks": 505
+      },
+      "examples": [
+        {
+          "contrast_db": 6.57,
+          "delta_hz": -137.55,
+          "gap_fraction": 0.7778,
+          "id": "r12-f762454988ccf391c593",
+          "mark_fraction": 0.8,
+          "marks": 10,
+          "relative_db": -3.74,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.74,
+          "delta_hz": 70.7,
+          "gap_fraction": 1.0,
+          "id": "r12-194512683b6367c83234",
+          "mark_fraction": 1.0,
+          "marks": 7,
+          "relative_db": -5.3,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.0,
+          "delta_hz": -121.83,
+          "gap_fraction": 0.75,
+          "id": "r12-ec187b31aa922abb146e",
+          "mark_fraction": 0.8889,
+          "marks": 9,
+          "relative_db": -4.81,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.08,
+          "delta_hz": 112.43,
+          "gap_fraction": 0.8,
+          "id": "r12-84a6a7212060e529b7d8",
+          "mark_fraction": 0.8333,
+          "marks": 6,
+          "relative_db": -7.11,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.49,
+          "delta_hz": 190.62,
+          "gap_fraction": 0.75,
+          "id": "r12-abc309e8c5c02b3b5671",
+          "mark_fraction": 0.8,
+          "marks": 5,
+          "relative_db": -7.33,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.53,
+          "delta_hz": 65.6,
+          "gap_fraction": 1.0,
+          "id": "r12-13f77216825bc4d68936",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -7.49,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.07,
+          "delta_hz": -215.5,
+          "gap_fraction": 0.8571,
+          "id": "r12-1dbb9ed64082e3849fff",
+          "mark_fraction": 0.7333,
+          "marks": 15,
+          "relative_db": 1.22,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.82,
+          "delta_hz": -136.96,
+          "gap_fraction": 0.75,
+          "id": "r12-5a28711bb1a39bb4d8f1",
+          "mark_fraction": 0.7778,
+          "marks": 9,
+          "relative_db": -7.08,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.84,
+          "delta_hz": -168.58,
+          "gap_fraction": 0.8571,
+          "id": "r12-9dcc780c440e2f2aba94",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -1.93,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.21,
+          "delta_hz": 66.47,
+          "gap_fraction": 0.8571,
+          "id": "r12-44831fb985381709b481",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -8.87,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.59,
+          "delta_hz": 81.33,
+          "gap_fraction": 1.0,
+          "id": "r12-8d988016bcc0e4942107",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -7.32,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.31,
+          "delta_hz": 190.67,
+          "gap_fraction": 0.7857,
+          "id": "r12-658ba1c0575598c95c87",
+          "mark_fraction": 0.8667,
+          "marks": 15,
+          "relative_db": -9.44,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.21,
+          "delta_hz": -168.76,
+          "gap_fraction": 0.8571,
+          "id": "r12-ab52bc34776d6d8175d1",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -6.14,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.59,
+          "delta_hz": 191.2,
+          "gap_fraction": 1.0,
+          "id": "r12-2cceb74b773c295efb40",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -4.91,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.81,
+          "delta_hz": 221.86,
+          "gap_fraction": 0.75,
+          "id": "r12-8be70149b5c4b439fffd",
+          "mark_fraction": 1.0,
+          "marks": 5,
+          "relative_db": -8.25,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 10.46,
+          "delta_hz": -184.39,
+          "gap_fraction": 1.0,
+          "id": "r12-b99d8e7b2ecec2926f73",
+          "mark_fraction": 1.0,
+          "marks": 7,
+          "relative_db": -3.11,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.86,
+          "delta_hz": 65.68,
+          "gap_fraction": 1.0,
+          "id": "r12-bbf231e23fb4fcd7209d",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -8.07,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.83,
+          "delta_hz": -137.42,
+          "gap_fraction": 0.8571,
+          "id": "r12-90a45f285b6ed2a546cf",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -6.76,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.09,
+          "delta_hz": -215.57,
+          "gap_fraction": 1.0,
+          "id": "r12-bed024375761b417e255",
+          "mark_fraction": 1.0,
+          "marks": 5,
+          "relative_db": -7.83,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.19,
+          "delta_hz": 143.82,
+          "gap_fraction": 1.0,
+          "id": "r12-919b382e8c6078b4e61b",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -6.58,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.15,
+          "delta_hz": -184.38,
+          "gap_fraction": 0.8571,
+          "id": "r12-ab911a5a744a3f3efc25",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -6.68,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.18,
+          "delta_hz": 127.94,
+          "gap_fraction": 1.0,
+          "id": "r12-11b2720ed6080fe16339",
+          "mark_fraction": 0.75,
+          "marks": 4,
+          "relative_db": -8.43,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.39,
+          "delta_hz": -215.32,
+          "gap_fraction": 0.8571,
+          "id": "r12-eb8080b06ff460d4dccc",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -9.53,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.86,
+          "delta_hz": 65.6,
+          "gap_fraction": 0.8571,
+          "id": "r12-d70222d20e09774cfb3a",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -5.8,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.21,
+          "delta_hz": -136.99,
+          "gap_fraction": 0.875,
+          "id": "r12-25be8caf1f3c163efbec",
+          "mark_fraction": 0.7778,
+          "marks": 9,
+          "relative_db": -6.8,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.06,
+          "delta_hz": 221.87,
+          "gap_fraction": 0.875,
+          "id": "r12-46ea7db9d07cc0f132b8",
+          "mark_fraction": 0.7778,
+          "marks": 9,
+          "relative_db": -5.0,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.69,
+          "delta_hz": 174.98,
+          "gap_fraction": 0.8,
+          "id": "r12-08c7e9cc407a0b0bb0b4",
+          "mark_fraction": 1.0,
+          "marks": 6,
+          "relative_db": -4.89,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.39,
+          "delta_hz": 128.04,
+          "gap_fraction": 0.8571,
+          "id": "r12-eabaf364b869322f7150",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -7.66,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.11,
+          "delta_hz": -184.37,
+          "gap_fraction": 0.8571,
+          "id": "r12-83614703bb100690f255",
+          "mark_fraction": 1.0,
+          "marks": 8,
+          "relative_db": -5.56,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 9.85,
+          "delta_hz": -74.84,
+          "gap_fraction": 0.8,
+          "id": "r12-24caa05ee104eeb07b7f",
+          "mark_fraction": 1.0,
+          "marks": 6,
+          "relative_db": -8.57,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.29,
+          "delta_hz": 174.97,
+          "gap_fraction": 0.8571,
+          "id": "r12-3542c4f6abe2a80e899d",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": 4.17,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 10.02,
+          "delta_hz": 67.29,
+          "gap_fraction": 1.0,
+          "id": "r12-4010479c14a43f8a3d55",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -7.41,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.19,
+          "delta_hz": -169.92,
+          "gap_fraction": 0.75,
+          "id": "r12-de61ecf4baa43569da44",
+          "mark_fraction": 0.7778,
+          "marks": 9,
+          "relative_db": -7.36,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.37,
+          "delta_hz": 65.52,
+          "gap_fraction": 1.0,
+          "id": "r12-820f0b29ad930afa819d",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -5.45,
+          "trigger": false,
+          "width": 160
+        }
+      ],
+      "lock": "8afd250942131d9d95a56584c20e778469c21a83bbc00ded486797e88c8f8dd0"
+    }
+  },
+  "script": "d844287d37566a452b88c2966ce9ec4d39fec88a11e46224f1c2f37aeba10704"
+}

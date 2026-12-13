@@ -1,0 +1,12 @@
+{
+  "catalog": "32494603cbf6b440485d67b73267b2cce92cd9ca8388be10695c0e15d8e239c6",
+  "files": [
+    {
+      "asset": "hdsdr-quiet-audio-001.zip",
+      "count": 505,
+      "sha256": "d34b13ae4894c0200e9dec2524208fae3917e565481cd070d73bbc38e402db6f",
+      "size": 12745330
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

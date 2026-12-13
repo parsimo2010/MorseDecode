@@ -1,0 +1,189 @@
+{
+  "catalog": "32494603cbf6b440485d67b73267b2cce92cd9ca8388be10695c0e15d8e239c6",
+  "checked": 505,
+  "evidence": "6a19f9cb469a737e9012d2ea9be14fad04c2a5ecf895977408ca4e0efc84b2e3",
+  "flags": [],
+  "ledger": "81100d00e58959fab011c940a02f4c8564e1a26db0a43895b3eb754e28d1e36f",
+  "report": {
+    "train": {
+      "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+        "clips": 2,
+        "frames": 27067,
+        "low-snr": 1,
+        "primary": 2,
+        "symbols": 4,
+        "unclassified": 1
+      },
+      "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+        "clips": 28,
+        "frames": 449534,
+        "low-snr": 16,
+        "primary": 28,
+        "symbols": 57,
+        "unclassified": 11,
+        "uneven-elements": 2
+      },
+      "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+        "clips": 5,
+        "frames": 45248,
+        "low-snr": 4,
+        "primary": 5,
+        "symbols": 11,
+        "unclassified": 1
+      },
+      "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+        "clips": 137,
+        "deep": 9,
+        "drift": 1,
+        "fast": 10,
+        "frames": 1382041,
+        "low-snr": 93,
+        "nearby-carrier": 12,
+        "primary": 127,
+        "stronger-neighbour": 9,
+        "symbols": 290,
+        "unclassified": 38,
+        "varying-level": 1
+      },
+      "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+        "clips": 35,
+        "deep": 2,
+        "frames": 612897,
+        "low-snr": 19,
+        "nearby-carrier": 3,
+        "primary": 33,
+        "stronger-neighbour": 2,
+        "symbols": 76,
+        "unclassified": 15,
+        "uneven-elements": 1
+      },
+      "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+        "clips": 54,
+        "deep": 1,
+        "frames": 836897,
+        "low-snr": 30,
+        "primary": 53,
+        "symbols": 119,
+        "unclassified": 21,
+        "uneven-elements": 3,
+        "varying-level": 1
+      },
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 36,
+        "deep": 1,
+        "frames": 479691,
+        "low-snr": 17,
+        "nearby-carrier": 2,
+        "primary": 35,
+        "symbols": 72,
+        "unclassified": 17,
+        "varying-level": 1
+      },
+      "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+        "burst": 1,
+        "clips": 73,
+        "deep": 4,
+        "frames": 963639,
+        "low-snr": 47,
+        "nearby-carrier": 3,
+        "primary": 68,
+        "stronger-neighbour": 2,
+        "symbols": 156,
+        "unclassified": 22,
+        "uneven-elements": 2
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 29,
+        "competing-peak": 1,
+        "deep": 2,
+        "frames": 432379,
+        "low-snr": 16,
+        "nearby-carrier": 1,
+        "primary": 27,
+        "stronger-neighbour": 1,
+        "symbols": 60,
+        "unclassified": 11,
+        "uneven-elements": 2
+      },
+      "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+        "clips": 10,
+        "frames": 144911,
+        "low-snr": 8,
+        "primary": 10,
+        "symbols": 20,
+        "unclassified": 2
+      },
+      "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+        "clips": 6,
+        "frames": 110945,
+        "low-snr": 3,
+        "nearby-carrier": 1,
+        "primary": 6,
+        "stronger-neighbour": 1,
+        "symbols": 14,
+        "unclassified": 3
+      },
+      "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+        "clips": 7,
+        "frames": 94673,
+        "low-snr": 3,
+        "primary": 7,
+        "symbols": 14,
+        "unclassified": 4
+      },
+      "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+        "clips": 23,
+        "deep": 1,
+        "frames": 313614,
+        "low-snr": 18,
+        "primary": 22,
+        "symbols": 46,
+        "unclassified": 4,
+        "uneven-elements": 1
+      },
+      "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+        "clips": 6,
+        "frames": 79699,
+        "low-snr": 5,
+        "nearby-carrier": 1,
+        "primary": 6,
+        "symbols": 12,
+        "unclassified": 1
+      },
+      "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+        "burst": 1,
+        "clips": 38,
+        "deep": 3,
+        "frames": 467957,
+        "low-snr": 29,
+        "nearby-carrier": 3,
+        "primary": 34,
+        "stronger-neighbour": 2,
+        "symbols": 81,
+        "unclassified": 6,
+        "uneven-elements": 2
+      }
+    },
+    "valid": {
+      "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+        "clips": 9,
+        "frames": 149326,
+        "low-snr": 2,
+        "nearby-carrier": 1,
+        "primary": 9,
+        "symbols": 22,
+        "unclassified": 5,
+        "uneven-elements": 1
+      },
+      "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+        "clips": 7,
+        "frames": 100284,
+        "low-snr": 2,
+        "primary": 7,
+        "symbols": 14,
+        "unclassified": 3,
+        "varying-level": 2
+      }
+    }
+  }
+}
