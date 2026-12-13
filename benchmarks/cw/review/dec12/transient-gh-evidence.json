@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "asset": "transient-gh-evidence-01.zip",
+      "members": {
+        "controls.jsonl": "49064c6a64238cb3893e45f7cade2976e89f4eb8fb2dc9719c8453b17283f060",
+        "faint-proposed.json": "f5a1653d6c37d6b45ed791a7d4890210eb7d26e14e9a978ff94f0df9ec10a580",
+        "faint-proposed.jsonl.gz": "161a330d5dc87e16558692a456f0a2602ce4f85571076ef99af769d8c70a9d3e",
+        "faint.json": "1b1df211533d80a22d87e8bfa7376299c0e7cf37a1fa625a862df4799abe78aa",
+        "faint.jsonl.gz": "6b2aa428464df3f4288f74aef5309dfcb6567ea1da7f5053acb0bbd6045df233",
+        "reader-g/reads.jsonl.gz": "a3b5955ee552cea977f08a314e8d7bc8e6e3d5b14be75810fd85d9bad05b8f12",
+        "reader-h/reads.jsonl.gz": "8a4c4d1bc043e86152d1b04368cbbbd849c57715e8d83e5736db57eed409d0eb",
+        "transient-gh-read-lock.json": "f2ad78c94aeeff9212e2fe3a4bab7060e6465192fd49fd17c85fb1477b6fd509"
+      },
+      "sha256": "7db3a6a30c3253484e61ef1e7f9f52e164988099a27606fc4227b48fc402af12",
+      "size": 34286498
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

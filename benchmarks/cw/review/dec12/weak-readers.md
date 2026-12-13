@@ -28,3 +28,5 @@ Run `python -m benchmarks.cw.review.dec12.faint_review ACTION --work WORK` with 
 ## Full field runs
 
 The [primary G and H lock](primary-gh-read-lock.json) covers all 134,862 first-pass channels and 1,176 hidden controls. The [evidence manifest](primary-gh-evidence.json) identifies the frozen attempts, including uncertain readings. Each window can contain the same signal as neighboring frequency or time windows. Even a surviving pair of readings is only a proposal until same-station overlap checks and the comparison against earlier verified intervals are complete.
+
+On the [intermittent pack](transient-gh-read-lock.json), G and H each attempted every one of the 118,523 anonymous field channels and 672 controls. At least one provisional character was recorded in 22,307 and 27,286 field channels, respectively. The [sealed ledger](transient-gh-evidence.json) retained 46 short groups with 196 keys in 27 field channels before removing overlaps. Most spectral hits on this pass did not yield a reliable paired reading.
