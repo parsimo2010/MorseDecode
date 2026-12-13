@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-rs-repeat.zip",
+      "members": {
+        "reader-r/reader-tracked-retest-reads.jsonl.gz": "4b71e68806951e9eb3b8466cb766fd01984777aa64351449c00c3ae89dae8632",
+        "reader-s/reader-tracked-retest-reads.jsonl.gz": "a699c2aab2ae347d740e2a1a6e6effedeb9aef50ca85d16c2f32a551009d2220",
+        "reader-tracked-retest/retest-freeze.json": "6c16c4a5980f6353489355141c88bcf86251a33bdd18338f62f54bf5c6ad5aac",
+        "reader-tracked-retest/retest.jsonl.gz": "22bb39cb98c14860ec50950e0a085eb26b012b7cde84bbe25fa3a2b8e9197c3f",
+        "reader-tracked-retest/truth.jsonl": "56d0942fbdf25a909ad80af2218c8bb70cf91ecd2e115830cf6f38f0546066a4"
+      },
+      "sha256": "5ca7ba987c57413fd92640bfcf1e9b73cc1ab8cb5763b92c0b3483a939352555",
+      "size": 68154194
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
