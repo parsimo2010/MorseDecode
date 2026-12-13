@@ -1,0 +1,41 @@
+{
+  "parts": [
+    {
+      "asset": "review-cw-joint-calibration.zip",
+      "members": {
+        "reader-g/reader-joint-more-reads.jsonl.gz": "c6477d45b2792d0e92c0b799507b4b09a4ecadb414c516ff2ed2884999eb5b47",
+        "reader-g/reader-joint-reads.jsonl.gz": "576d1d615f8975208d72d7fef739d0c8d8a2a7889846b7b93cb2259dd875080f",
+        "reader-h/reader-joint-more-reads.jsonl.gz": "b0fd5342dc272aed97562778d86336bf3614efb77d0e9f194ab5f9fbb43c8fff",
+        "reader-h/reader-joint-reads.jsonl.gz": "25037f2828fd07e1c46335fa8c3b61f1f39500fb7fe4a78f377193ab2fb6c9c6",
+        "reader-j/reader-joint-more-reads.jsonl.gz": "8f9b6c4b7be5782c7cd51884be18399ff6df75060013c07c82738f2893660472",
+        "reader-j/reader-joint-reads.jsonl.gz": "008f2b82cd1e92aed10f4aff67e6b2cf8311854c1254dc0a23f34253ca5c478b",
+        "reader-joint-more/gaps.jsonl.gz": "cbc7e6f155923468b6db81838a2395298834f69527a3f62ec64c76716f331cc4",
+        "reader-joint-more/joint-freeze.json": "316dd74efe3bfc90506603409a27ff18a9b15886b925137ad12d2d5a981ab73c",
+        "reader-joint-more/joint-judgments.jsonl.gz": "a909437c1d949ed4e11283d5a2d95f96956215879cb76a44012bddb01c94c944",
+        "reader-joint-more/joint-proposals.json": "b6da6361f5e487f1a00f7a27630e33c4421f5eb2586a14c38c0bbd60b62c48aa",
+        "reader-joint-more/marks.jsonl.gz": "a13cd198d5af6f3ccbe219f6e31443da6221371a9cf63d29487c9fe049dd664f",
+        "reader-joint-more/truth.jsonl": "3292c2b24641ad7cd1c089647acf7b9c25f9253339523c42cdcb5fd7f5ff20f7",
+        "reader-joint/joint-freeze.json": "b7cb90c2f5c082369b759bbe587057ef248d10da13e905cab12e3e6707bd624f",
+        "reader-joint/joint-judgments.jsonl.gz": "d8683d6f5af5115c790cbaa47484136f7306155b3086241b55ff844c5186332f",
+        "reader-joint/truth.jsonl": "3865eb325b9493d8720e254ac148262e0e9237db4f1f88a6355216dd259c69ac",
+        "reader-k/reader-joint-more-reads.jsonl.gz": "28d63823247e9a7178cc7bb939cc22253ae50eb6a742225ceb4bee0f1bd4c127",
+        "reader-k/reader-joint-reads.jsonl.gz": "fca24a167e0179698a619062dc82c7e7e461c136c3ba9a1312d211b6b706ccc5",
+        "reader-o/reader-joint-more-reads.jsonl.gz": "f18bf88aef8c7f54aa669c09e0bb9edde0c20615e4530aaa014b0e032f5f034a",
+        "reader-o/reader-joint-reads.jsonl.gz": "c2512346ba4d2ce1f5a149c60319ad9c12f4d886786f040ea72b373591481619",
+        "reader-p/reader-joint-more-reads.jsonl.gz": "7f9435388cad87792d9bf92923b665ea23690add2c0f47c7ab286a29e8355602",
+        "reader-p/reader-joint-reads.jsonl.gz": "45fa15d795b11a7ee5275d40b8dce0a36ff33daf9dfbdf813ec9ec659d166142",
+        "reader-r/reader-joint-more-reads.jsonl.gz": "53b8d4966b8ab4745688ee7bc42248988102f9f8fd99a2da76b9a94eaef8cb87",
+        "reader-r/reader-joint-reads.jsonl.gz": "44029083d736764d3f5fe1245417b42adc906b0757cc2eedfa0421eae483c6e2",
+        "reader-s/reader-joint-more-reads.jsonl.gz": "9614bc3021ccfcf5c9276956cf2178e99f34199a0424a92bb255e9c43eaa8770",
+        "reader-s/reader-joint-reads.jsonl.gz": "47ffa7638dfabdf6d59e74bc7c8072a7efadc1514931d8aa02fa0a2aa0be3ec2",
+        "reader-y/reader-joint-more-reads.jsonl.gz": "ac9561eba1996cd10f6ff1c33a864248c0f076af5d78e9aee9ef3ca80dc3eb6a",
+        "reader-y/reader-joint-reads.jsonl.gz": "82b6b384fe1e5f1549669ff99b8e90325fc61daab27025d933d128bf1d1674da",
+        "reader-z/reader-joint-more-reads.jsonl.gz": "dca0ab77881a756dfb6c710f9a5fd368d7491ec1ff43361e3ab1f5b242b07be1",
+        "reader-z/reader-joint-reads.jsonl.gz": "dfde99d64e427a27509d7e99d22b77b775336895c893b8f0d8ed3717a1edcc76"
+      },
+      "sha256": "630fdcbfe02c22421593c12dee5e49b92bb46fa09849c37e3dd9dd17d70fe6ee",
+      "size": 563397343
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
