@@ -24,6 +24,12 @@ Search the entire available recording. The helper uses overlapping time windows 
 
 Resume interrupted runs with the same inputs, manifest and settings. Confirm `blind/ready`, check `coverage.json` and inspect any missing or implausibly sparse frequency bands. Test with injected weak, intermittent, irregular and drifting carriers on separate copies when validating a new receiver. Include matched unmodified locations. A spectrum peak, a coverage count and a correct transcript measure different things. Report sensitivity and remaining blind spots.
 
+## Check sensitivity on a receiver
+
+Use `python scripts/check_sensitivity.py INPUT inventory.json check.json --workers 2` with a new output path. For a source above 48 kHz, supply `--cache PACK` with its existing channelizer cache. Choose a representative source file or a folder of the registered originals. Only an explicitly designated `train` partition containing at least 40 seconds is eligible. Preserve existing test, development and guard regions. For a separate new study, designate a background for this purpose before measuring it. Set `--stations` to at most the usable slice bandwidth divided by 750 Hz. Four stations fit an 8 kHz mono recording.
+
+The default grid spans 504 six- and 24-second probes, 3 through 96 WPM and −14 through +4 dB of nominal keyed power relative to an estimated 250 Hz noise band. It includes abrupt speed changes, erratic marks, uneven dashes, swinging timing, hesitation, fading and drift. No copies are written into the review queue. Compare `hit / trials` with `free_hit / free`, which excludes locations already occupied in the unchanged background. A hit means a proposal within 10 Hz, irrespective of whether the message is readable. The probes are a development diagnostic. Do not infer absolute completeness or use them as off-air labels.
+
 ## Hand off for blind review
 
 Give each independent reader only `PACK/blind/audio` and the intended pitch of 700 Hz with allowance for small offsets and drift. Use `$review-cw` to derive literal timed copies independently, then reconcile. Keep `captures.json`, `tiles`, `survey.jsonl.gz`, prior references and all mappings with the coordinator. No labels, paths or receiver metadata belong in filenames or WAV headers. The stem hashes the bytes `8000/2/` followed by the mono 16-bit PCM. One alias may map to multiple source intervals.

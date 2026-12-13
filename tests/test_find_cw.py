@@ -121,3 +121,48 @@ def test_guard_and_coverage(tmp_path):
     with pytest.raises(ValueError):
         finder.check_registry(source)
     assert dsp.RATE == 48000
+
+
+def test_signal_checks_include_extremes_and_uncertain_coincidences():
+    import check_sensitivity as check
+
+    rng = np.random.default_rng(43)
+    for speed in (3, 96):
+        for style in check.STYLES:
+            y, count, drift = check.keyed(rng, speed, 6, style)
+            assert len(y) == 6 * dsp.RATE and count >= 1 and abs(drift) <= 6
+            assert np.max(np.abs(y)) > 0.2
+    tag = dict(style="bug", snr=-8, speed=55, seconds=6)
+    report = check.summarize(
+        [
+            dict(tag, background=False, first_hit="burst"),
+            dict(tag, background=True, first_hit="primary"),
+            dict(tag, background=False, first_hit=None),
+        ]
+    )
+    assert report["all"] == report["SNR -8"]
+    assert report["all"]["free_hit"] == 1
+    assert report["all"]["free"] == 2
+    assert report["bug"]["hit"] == 2
+    assert report["bug"]["unmodified"] == 1
+
+
+def test_sensitivity_cannot_overwrite_or_use_unassigned_audio(tmp_path, monkeypatch):
+    import check_sensitivity as check
+
+    signal = np.zeros(8000 * 41, dtype=np.float32)
+    path = tmp_path / "quiet.wav"
+    sf.write(path, signal, 8000)
+    src = finder.identify(path)
+    src.update(streams=[0], partition=[[0, len(signal), "valid"]])
+    manifest = tmp_path / "source.json"
+    finder.store_json(manifest, [src])
+    out = tmp_path / "test.json"
+    monkeypatch.setattr(sys, "argv", ["check", str(path), str(manifest), str(out)])
+    with pytest.raises(SystemExit):
+        check.main()
+    assert not out.exists()
+    out.write_bytes(b"original")
+    with pytest.raises(SystemExit):
+        check.main()
+    assert out.read_bytes() == b"original"
