@@ -498,6 +498,25 @@
         "clips": 10,
         "keys": 31
       }
+    },
+    "wide-selected": {
+      "by_source": {
+        "25955bf1ee154546728f7d25b642972c92624f9ea7f78482ad437567d5e05dcf": {
+          "clips": 2089,
+          "images": 0,
+          "keys": 8088
+        },
+        "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030": {
+          "clips": 4487,
+          "images": 0,
+          "keys": 15954
+        }
+      },
+      "choices": "d70bc0615e7dc77a5dee872613fc9fada7a110f24512bf638f3d60d5307b5a8a",
+      "counts": {
+        "clips": 6576,
+        "keys": 24042
+      }
     }
   },
   "previous": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"

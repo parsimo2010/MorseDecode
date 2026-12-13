@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot7": {
+        "u": "62a9c2788b51d33e502bfb406d0fe686591822f64a0f075b62c9a38fe2e5fb09",
+        "v": "6bd8657fb9874f5d2ac8aaa871d0891180929c4257d00f2098b7f54d691fefd6",
+    },
     "spot6": {
         "s": "b4e08110ba94e30a9ffb06e46e5ec77e44cd445a11857815f8992e3501012ce2",
         "t": "ecaed0b53cb19e103535748a6faac8fe5ac11c52468d9f53517b4381f88afc6f",
@@ -27,12 +31,17 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot7": "da71b597f479c2ebe2fb350f692603ef23f41b667b6eb4bc2c48c4f5f334aa49",
     "spot6": "8938130939b9136505ba67c74e2bc93a4a8d7aa108df43c003cd16293665655d",
     "spot4": "eef75993825386274061e40446c1d6ad89d9a38dd847c2181c9ccf7e6c793b06",
     "spot5": "bef17684bb292ee45335cabcbb2352f0b80bd303159ba9c4792ed60439dc1e49",
 }
 
 REASONS = {
+    "r12-ad00ec46ec1003a251bb": "A nearby 646 Hz carrier and a very weak fourth short near 280 ms leave the count and the gap after three shorts unresolved.",
+    "r12-5ef24bae942879e42fff": "Both new readers hear a single 130 ms mark followed by a dot, with continuous phase through the dip near 260 ms. That supports N where the initial readers split the long into two short marks. Withhold the conflicting copy.",
+    "r12-024ad852d040b1449198": "The 240 to 260 ms pause after Q is intermediate between the letter and word durations for 56 ms dots. A brief opposite-phase spike prevents a clean boundary decision.",
+    "r12-8f9486cdc5e9e27c9332": "The disputed short near 310 ms is roughly 13 dB below the clearer marks. Its presence would join two characters. Nearby 589 Hz traffic impairs the measurement.",
     "r12-123df77796d5c3ef8589": "Two short marks or a faded dash at 364–506 ms. The valley persists at 41–50% of flank amplitude with phase continuity. Neither reader resolves BK versus KK.",
     "r12-330b43eab1ba6550ed6f": "A possible 132–176 ms dot would join ER into ...-. Both readers report too little evidence for deciding.",
     "r12-cab9677635e31ee88b86": "The opening 41–89 ms burst fits a dot in duration but disagrees in phase with the following keying. Both EE2 and E2 are possible.",

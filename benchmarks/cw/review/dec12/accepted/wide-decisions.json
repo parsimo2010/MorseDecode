@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "wide-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "d70bc0615e7dc77a5dee872613fc9fada7a110f24512bf638f3d60d5307b5a8a",
+        "overlaps.jsonl.gz": "8b90edbcda5f91a0e4e1b10d9b0a193bb79141b3d19fa34cee474e039bab9a9c",
+        "screen.json": "c214ddd2dcfac5c6dd3ae1f300af5e048a53df4be2117b5e87b4a282e623b379",
+        "screen.jsonl.gz": "a2b9d1485d209fd636aaec680f9aef784abb7105302a4d42ac6f3eb526e98193",
+        "summary.json": "05b72481fbf6b84ad9944b6bd0147d0752aa38ed3f568922f623caacd6915057"
+      },
+      "sha256": "d1d52588aa4149b824ad7ffb60ba6fedc9365cf9d02d678b72b7840e885caa68",
+      "size": 3490408
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

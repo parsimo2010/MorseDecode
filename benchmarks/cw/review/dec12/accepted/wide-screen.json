@@ -1,0 +1,179 @@
+{
+  "catalog": "de30a1b9f34487ff2ae3dcb0173c2eeee01e9e92e4f8dbd96e32f372f06734dc",
+  "checked": 6576,
+  "evidence": "63d71f2a9df23eea1c6f3da40925455e6f8c77750f4c0be76b322ef2add0c72e",
+  "flags": [
+    {
+      "contrast_db": 7.76,
+      "correlation": -0.3881,
+      "delta": 238.16,
+      "flag": true,
+      "id": "r12-1fa8a50da52a3890c7c2",
+      "relative_db": -7.86,
+      "split": "train"
+    },
+    {
+      "contrast_db": 16.91,
+      "correlation": -0.4767,
+      "delta": 80.51,
+      "flag": true,
+      "id": "r12-7a56c51f3e23c029efa4",
+      "relative_db": 6.82,
+      "split": "train"
+    },
+    {
+      "contrast_db": 19.35,
+      "correlation": -0.3864,
+      "delta": 206.62,
+      "flag": true,
+      "id": "r12-a1b1707e8daa7d653591",
+      "relative_db": 6.91,
+      "split": "train"
+    },
+    {
+      "contrast_db": 16.4,
+      "correlation": -0.435,
+      "delta": 190.7,
+      "flag": true,
+      "id": "r12-f3a9fdf678f0060801d7",
+      "relative_db": 7.16,
+      "split": "train"
+    },
+    {
+      "contrast_db": 18.74,
+      "correlation": -0.5169,
+      "delta": 97.27,
+      "flag": true,
+      "id": "r12-7d26acb11ce206a2d8c0",
+      "relative_db": 9.93,
+      "split": "train"
+    },
+    {
+      "contrast_db": 7.86,
+      "correlation": -0.4404,
+      "delta": -184.37,
+      "flag": true,
+      "id": "r12-dd69d09bbb74955cbb9e",
+      "relative_db": -5.91,
+      "split": "train"
+    },
+    {
+      "contrast_db": 7.14,
+      "correlation": -0.5235,
+      "delta": 112.29,
+      "flag": true,
+      "id": "r12-8110ec3cf818ce375919",
+      "relative_db": -3.88,
+      "split": "train"
+    },
+    {
+      "contrast_db": 21.08,
+      "correlation": -0.5274,
+      "delta": -215.6,
+      "flag": true,
+      "id": "r12-ec2753509f4ce4b557da",
+      "relative_db": 3.95,
+      "split": "train"
+    },
+    {
+      "contrast_db": 6.64,
+      "correlation": -0.4573,
+      "delta": 112.28,
+      "flag": true,
+      "id": "r12-dd8f105dee55226bbe0d",
+      "relative_db": -7.57,
+      "split": "train"
+    },
+    {
+      "contrast_db": 18.89,
+      "correlation": -0.4324,
+      "delta": -231.27,
+      "flag": true,
+      "id": "r12-c339dba86a11fdf5e7ec",
+      "relative_db": 2.31,
+      "split": "train"
+    },
+    {
+      "contrast_db": 17.83,
+      "correlation": -0.3736,
+      "delta": 234.84,
+      "flag": true,
+      "id": "r12-4054f96aa9ebfce415b5",
+      "relative_db": 2.27,
+      "split": "train"
+    },
+    {
+      "contrast_db": 13.46,
+      "correlation": -0.4747,
+      "delta": 221.48,
+      "flag": true,
+      "id": "r12-782500045cb73e41839d",
+      "relative_db": 2.53,
+      "split": "train"
+    },
+    {
+      "contrast_db": 11.58,
+      "correlation": -0.4337,
+      "delta": -122.55,
+      "flag": true,
+      "id": "r12-f1819d99c84d4ec3bb6f",
+      "relative_db": 1.0,
+      "split": "train"
+    },
+    {
+      "contrast_db": 7.55,
+      "correlation": -0.6057,
+      "delta": -107.06,
+      "flag": true,
+      "id": "r12-727482e43b88e9f71d5d",
+      "relative_db": -7.19,
+      "split": "train"
+    },
+    {
+      "contrast_db": 8.88,
+      "correlation": -0.4251,
+      "delta": -121.61,
+      "flag": true,
+      "id": "r12-9703f230ec03a68021ef",
+      "relative_db": 2.09,
+      "split": "train"
+    }
+  ],
+  "ledger": "a2b9d1485d209fd636aaec680f9aef784abb7105302a4d42ac6f3eb526e98193",
+  "report": {
+    "train": {
+      "25955bf1ee154546728f7d25b642972c92624f9ea7f78482ad437567d5e05dcf": {
+        "clips": 2089,
+        "deep": 67,
+        "fast": 58,
+        "frames": 28208117,
+        "low-snr": 484,
+        "nearby-carrier": 47,
+        "primary": 2020,
+        "stronger-neighbour": 10,
+        "symbols": 8088,
+        "transient": 2,
+        "unclassified": 1487,
+        "uneven-elements": 15,
+        "varying-level": 23
+      },
+      "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030": {
+        "burst": 2,
+        "clips": 4487,
+        "competing-peak": 9,
+        "deep": 137,
+        "fast": 88,
+        "frames": 56322414,
+        "low-snr": 1598,
+        "nearby-carrier": 1899,
+        "primary": 4339,
+        "stronger-neighbour": 425,
+        "symbols": 15954,
+        "transient": 9,
+        "unclassified": 1781,
+        "uneven-elements": 35,
+        "varying-level": 28
+      }
+    }
+  }
+}

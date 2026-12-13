@@ -48,12 +48,19 @@
       "path": "review/dec12/accepted/hdsdr-deep-catalog.jsonl.gz",
       "recordings": 463,
       "sha256": "8abc7e66dac7a581faa63d165fedb0f9499192ac5b0e1170baf44a9093e0af56"
+    },
+    {
+      "clips": 6576,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/wide-catalog.jsonl.gz",
+      "recordings": 3616,
+      "sha256": "de30a1b9f34487ff2ae3dcb0173c2eeee01e9e92e4f8dbd96e32f372f06734dc"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 81,
-    "path": "review/dec12/spot6/withhold.json",
-    "sha256": "4e934fde2de8eefad5fb97c9f90aa7c5208428ec1669118a462009a18deee7ea"
+    "clips": 94,
+    "path": "review/dec12/spot7/withhold.json",
+    "sha256": "f27ebcd814b7bbd47f7df80c3a4ddd750967185df18f37ae96710e34340ae417"
   }
 }

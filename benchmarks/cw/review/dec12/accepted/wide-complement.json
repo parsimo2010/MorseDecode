@@ -1,0 +1,80 @@
+{
+  "flagged": [
+    {
+      "id": "r12-1fa8a50da52a3890c7c2",
+      "overall": 0.0245,
+      "strongest": -0.0759
+    },
+    {
+      "id": "r12-7a56c51f3e23c029efa4",
+      "overall": 0.2027,
+      "strongest": 0.0639
+    },
+    {
+      "id": "r12-a1b1707e8daa7d653591",
+      "overall": -0.0142,
+      "strongest": -0.1821
+    },
+    {
+      "id": "r12-f3a9fdf678f0060801d7",
+      "overall": -0.1157,
+      "strongest": -0.508
+    },
+    {
+      "id": "r12-7d26acb11ce206a2d8c0",
+      "overall": 0.0763,
+      "strongest": -0.0721
+    },
+    {
+      "id": "r12-dd69d09bbb74955cbb9e",
+      "overall": -0.0176,
+      "strongest": -0.0838
+    },
+    {
+      "id": "r12-8110ec3cf818ce375919",
+      "overall": 0.0269,
+      "strongest": -0.1393
+    },
+    {
+      "id": "r12-ec2753509f4ce4b557da",
+      "overall": 0.0151,
+      "strongest": -0.2545
+    },
+    {
+      "id": "r12-dd8f105dee55226bbe0d",
+      "overall": 0.0216,
+      "strongest": -0.0578
+    },
+    {
+      "id": "r12-c339dba86a11fdf5e7ec",
+      "overall": 0.0093,
+      "strongest": -0.128
+    },
+    {
+      "id": "r12-4054f96aa9ebfce415b5",
+      "overall": 0.0124,
+      "strongest": -0.0891
+    },
+    {
+      "id": "r12-782500045cb73e41839d",
+      "overall": 0.0068,
+      "strongest": -0.0969
+    },
+    {
+      "id": "r12-f1819d99c84d4ec3bb6f",
+      "overall": 0.0109,
+      "strongest": -0.0931
+    },
+    {
+      "id": "r12-727482e43b88e9f71d5d",
+      "overall": 0.0506,
+      "strongest": -0.0345
+    },
+    {
+      "id": "r12-9703f230ec03a68021ef",
+      "overall": -0.0411,
+      "strongest": -0.2129
+    }
+  ],
+  "screen": "c214ddd2dcfac5c6dd3ae1f300af5e048a53df4be2117b5e87b4a282e623b379"
+}

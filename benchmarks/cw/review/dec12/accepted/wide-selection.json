@@ -1,0 +1,29 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "choices": "d70bc0615e7dc77a5dee872613fc9fada7a110f24512bf638f3d60d5307b5a8a",
+  "decisions": {
+    "train": {
+      "accepted_keys": 24042,
+      "characters": 27049,
+      "clips": 6576,
+      "contested-overlap": 1,
+      "frames": 84530531,
+      "isolated-after-split": 1059,
+      "prior-interval": 9420,
+      "repeat": 4625,
+      "reviewed_keys": 65286,
+      "simultaneous-image": 26139
+    }
+  },
+  "exclusions": [],
+  "observations": {
+    "wide": {
+      "keys": 65286,
+      "ledger": "7e2f1713ad3ff88af8df2d6d7182ec002da0f87deede0fe5b61e87b491f87c14",
+      "observations": 15911,
+      "reader_lock": "4821fd5bde26d4dea94d7010b8d4b22b228f2dd9185be703b07c2079dc66a1e3",
+      "windows": 928496
+    }
+  },
+  "overlaps": "8b90edbcda5f91a0e4e1b10d9b0a193bb79141b3d19fa34cee474e039bab9a9c"
+}

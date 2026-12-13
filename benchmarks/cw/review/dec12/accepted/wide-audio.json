@@ -1,0 +1,12 @@
+{
+  "catalog": "de30a1b9f34487ff2ae3dcb0173c2eeee01e9e92e4f8dbd96e32f372f06734dc",
+  "files": [
+    {
+      "asset": "wide-audio-001.zip",
+      "count": 6576,
+      "sha256": "91989fafa572bd50b1c1a73a8256dc1ddf090d8e0c49d6ac682003bf8e41d6bd",
+      "size": 162539780
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
