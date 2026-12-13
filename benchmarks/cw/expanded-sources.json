@@ -1,0 +1,94 @@
+{
+  "parts": [
+    {
+      "clips": 7740,
+      "format": "json",
+      "path": "corpus.json",
+      "recordings": 5346,
+      "sha256": "d9f8fc0805817d95d09a76a24ebf5d04a9027c64c603d915691bbf39e2c59bf9"
+    },
+    {
+      "clips": 80880,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-catalog.jsonl.gz",
+      "recordings": 29882,
+      "sha256": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7"
+    },
+    {
+      "clips": 19303,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/historical-catalog.jsonl.gz",
+      "recordings": 8423,
+      "sha256": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45"
+    },
+    {
+      "clips": 3641,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-extra-catalog.jsonl.gz",
+      "recordings": 3111,
+      "sha256": "69a9d468c1ffa12070dc22bcb1e8f6387acf39c36226f919fc3d95d8958594c6"
+    },
+    {
+      "clips": 58,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-sweeps-catalog.jsonl.gz",
+      "recordings": 49,
+      "sha256": "4b3ad1829740b2dc9ed7c637ffb047aa7488b77b92dfd7edd355e171236199ab"
+    },
+    {
+      "clips": 10,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/historical-sweeps-catalog.jsonl.gz",
+      "recordings": 9,
+      "sha256": "34a7d5cec559b9d904ce4c11be899b3526ee018949049d18e81949f0085bf342"
+    },
+    {
+      "clips": 518,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-deep-catalog.jsonl.gz",
+      "recordings": 463,
+      "sha256": "8abc7e66dac7a581faa63d165fedb0f9499192ac5b0e1170baf44a9093e0af56"
+    },
+    {
+      "clips": 6576,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/wide-catalog.jsonl.gz",
+      "recordings": 3616,
+      "sha256": "de30a1b9f34487ff2ae3dcb0173c2eeee01e9e92e4f8dbd96e32f372f06734dc"
+    },
+    {
+      "clips": 1,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/wide-sweeps-catalog.jsonl.gz",
+      "recordings": 1,
+      "sha256": "1b1c2bd91c2d1447d7a8d81e498c228dba827bf8f35ea64e80e85cf24da3ebcb"
+    },
+    {
+      "clips": 4,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/hdsdr-burst-catalog.jsonl.gz",
+      "recordings": 4,
+      "sha256": "f6f30ee6e412d3665a211fe9f4dbd080e30f4b357be2f3f4a118d97f242df516"
+    },
+    {
+      "clips": 1139,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/historical-extra-catalog.jsonl.gz",
+      "recordings": 1006,
+      "sha256": "78dce2e257e6b8104e2862558d27170bb3c3a3c4adbb22578c7b1e7a4567fa90"
+    },
+    {
+      "clips": 92554,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/external-catalog.jsonl.gz",
+      "recordings": 32856,
+      "sha256": "719139971e712448add4ed75e8ca1467c6defc368d74183a1b505353edd9c08d"
+    }
+  ],
+  "version": 1,
+  "withhold": {
+    "clips": 129,
+    "path": "review/dec12/spot11/withhold.json",
+    "sha256": "5814fcf14d009f5ce2d17a7ecf09848245bb6ec128a5379542f43bd9fe5f380f"
+  }
+}

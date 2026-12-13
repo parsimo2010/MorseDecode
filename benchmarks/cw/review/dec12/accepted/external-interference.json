@@ -1,0 +1,127 @@
+{
+  "clips": [
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-788334368211433ea680",
+      "part": "external",
+      "pcm_sha256": "b7750dc9485a9ad3b6f7d01615f22ac303a836f6584ffc6ab9356e7727271c3c",
+      "reason": "Strong complementary energy on a second frequency about 112 Hz above the candidate. Independent keying cannot be established.",
+      "split": "train",
+      "text": "NFFTH"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-6d1c45022f580d13eb96",
+      "part": "external",
+      "pcm_sha256": "efb3feb732e0dc0fb10e587fe88d337d6b9459b3772962570ac3b37357852b00",
+      "reason": "Strong complementary energy on a second frequency about 112 Hz above the candidate. Independent keying cannot be established.",
+      "split": "train",
+      "text": "GRANDI TA"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-89528fe0f30c7899989f",
+      "part": "external",
+      "pcm_sha256": "94fa56bbb83191c6cc5a1918d3b23acea4954d4e8056fa3407ec9837934c89d9",
+      "reason": "Strong complementary energy on a second frequency about 112 Hz above the candidate. Independent keying cannot be established.",
+      "split": "train",
+      "text": "TTO VE"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-26b8ed3a778f209ffbb3",
+      "part": "external",
+      "pcm_sha256": "08e76fd5cd4309371f075c1328c1902a2c89b1635403d67c2f75d11d11f1f612",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "XB"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-6e9500d2f03fbd35161f",
+      "part": "external",
+      "pcm_sha256": "dbbadb3b77a37fa0bc7282b16c146da2f294637e543414d2e67966f3239a9dff",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "E T N<AS>"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-33588ea45fd733af9d3e",
+      "part": "external",
+      "pcm_sha256": "bdc6a0c60089dd06933ad1e680fbf0d163b63951c3939f2ce9ae68e4afd2d039",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "BE"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-555c37bc264239db48af",
+      "part": "external",
+      "pcm_sha256": "4734c8b267f484d3c983118957c38828a9c301dea6ac6ea32efc9eeb5b18e074",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "AB"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-d06f5f59f37119545346",
+      "part": "external",
+      "pcm_sha256": "b3394d45cccb5b80ed690c94a11e99a32ca04a1c3a9c5850f9215cd7f9476582",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "N<AS>"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-185c920aaf06bf7fd656",
+      "part": "external",
+      "pcm_sha256": "6072e4e776b47f3e275973be955abe878fd078f7b44eb93a43e73505053ef930",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "T N<AS>"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-2ef3052b490ddf71baff",
+      "part": "external",
+      "pcm_sha256": "eb216626faaf93dbbb9aa2fff8738780c54f020b7189370a9ba5161bafd13357",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "BE"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-d0f074d14d3c02d61396",
+      "part": "external",
+      "pcm_sha256": "1919759577226320eed85f65d267a64be201b78f7322248019d503e61edbcfe1",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "BE"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-cd23ac3b27157f88d413",
+      "part": "external",
+      "pcm_sha256": "9d19132da7d323025a8fc3daa773cd4f8950455e7a2758309d6b19523804917a",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "N<AS>TEE"
+    },
+    {
+      "decision": "alternate-modulation",
+      "id": "r12-f163fcc78adbe77591ba",
+      "part": "external",
+      "pcm_sha256": "6d63ec295c2d68e928d4699aa50fd3dd3ce3f964b7d3902c44ac61ec2eb062dd",
+      "reason": "Stepped multitone activity visible across apparent gaps on the full channel waterfall. One bin alone mimics very slow on-off keying.",
+      "split": "test",
+      "text": "BE T N"
+    }
+  ],
+  "evidence": {
+    "complement": "06f02d392ba79714d6067e12abcd9bf30f0804f82319d11a3b2d96a458094b4d",
+    "lock": "7f2cb480fa951d9a667884a19d2ebaffa625e9ffcbbedcec82567a60dce425eb",
+    "modulation": "f490a6ba187ed7f98e2ad8db710c50c324357daaa44475a05a6f542b9e243dc3",
+    "screen": "c26990f30a8e2143a2d8bd2faa47c274ae8b8d1fbd0c41cd55216acf067bd5cd"
+  }
+}

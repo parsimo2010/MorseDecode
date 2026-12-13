@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot11": {
+        "5": "b3c2f9db960f2970cd2a794fd9151abc1f2937092c5e053eae5b6931b24f6ec1",
+        "6": "e48c13b6b53ac5646498caaf2c95df9b9389b5a9cf547472bfe539f0c4df2827",
+    },
     "spot10": {
         "3": "6463c5517274713016bff4f1d35197f9ea78d3bf726d8328938cafbde5533599",
         "4": "b0d34b52cb413d6d464bc3e5eac07a5d753531160fc76112458e739ce6ab005e",
@@ -43,6 +47,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot11": "2e764829d33861669b0bdf5c52eed1aed38c6c5f53b644813fcda2d8dfc94c0c",
     "spot10": "a9d0c2c973fd097bb84922abc76988a149da1fb6c9dad761b3a59fbb739382ef",
     "spot9": "622d10eb7ffc539e21a32fe71ff6eb364f831dae0b97689096dc148487d9cc47",
     "spot8": "be2f3a80f6ccdd6b3d4152714d128f4a911ea6942f42d83b295317565d7e62d1",
@@ -53,6 +58,19 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-645ccd3a459c7f820a8a": "Both readers hear a joined BT separator and transcribe it as equals. The acoustic readings agree but the literal strings differ. Retain the exact-string rule.",
+    "r12-bf1e295c17553536017a": "The 186 ms pause lies between 137 and 267 ms breaks. The readers disagree about the extra space.",
+    "r12-3cbd176a73fe0c41069d": "Both extra readers hear shorter boundaries at about 145 ms and one much longer break at 230 ms.",
+    "r12-cdd1e53a492a4a2257cb": "The rests span 220 to 543 ms on a 22 ms clock. The readers disagree about whether all four separate words.",
+    "r12-e6e36cb248ae9e92968e": "The second group is the same joined BT sign in both notations. Both readers flag the space before it as ambiguous.",
+    "r12-d1f71f360eca44e97d2d": "The initial short is followed by 444 ms of quiet. The 191 ms key-down and sudden last level change contradict a stable cadence.",
+    "r12-beef8e1e54c1a7cce5a2": "A nearby image preserves a possible short through the target dropout and the 420 ms pause has uncertain status.",
+    "r12-13cf8a795f39ca875d2e": "The two readers disagree within a broad fade around three seconds. The low image and the upper trace have unequal clarity.",
+    "r12-70f1c1625ec6e65b60eb": "Both extra readers trace the 700 Hz phase through the final level dip next to a keyed 609 Hz signal. Three long marks conflict with the proposed final group.",
+    "r12-c4a9ff3c01015fdbc400": "Both extra readers hear a word break across 150 ms on a roughly 21 ms clock. A strong adjacent tone obscures a possible additional short.",
+    "r12-e312c4962acc9f6f2f3a": "At about 47 ms per unit, fading makes it hard to establish whether the early peaks in the last group are separate.",
+    "r12-feb078837fa9b8f2807f": "Breaks near 200 ms fall between clear letter and word rests. The readers disagree on three such spaces.",
+    "r12-b606b3556f66420e2453": "Two longer holds after the pause are plausible. The first coincides with much louder modulation, so sender identity and length are doubtful.",
     "r12-ad00ec46ec1003a251bb": "A nearby 646 Hz carrier and a very weak fourth short near 280 ms leave the count and the gap after three shorts unresolved.",
     "r12-5ef24bae942879e42fff": "Both new readers hear a single 130 ms mark followed by a dot, with continuous phase through the dip near 260 ms. That supports N where the initial readers split the long into two short marks. Withhold the conflicting copy.",
     "r12-024ad852d040b1449198": "The 240 to 260 ms pause after Q is intermediate between the letter and word durations for 56 ms dots. A brief opposite-phase spike prevents a clean boundary decision.",
@@ -161,9 +179,22 @@ def adjudicate(stage, answers, spec, prior):
                     decision=decision,
                 )
             )
+    extra = {}
+    if stage == "spot11":
+        from .modulation_decisions import adjudicated
+
+        challenge = ROOT / "accepted" / "external-interference.json"
+        result = adjudicated(ROOT / "accepted")
+        if result != json.loads(challenge.read_bytes()):
+            raise ValueError("Changed interference evidence")
+        clips.extend(result["clips"])
+        extra["interference"] = dict(excluded=len(result["clips"]), sha256=digest(challenge))
     if len({c["id"] for c in clips}) != len(clips):
         raise ValueError("Already withheld")
-    write(path / "audit.json", dict(key=spec["key"], ledgers=LEDGERS[stage], counts=counts, clips=audit))
+    write(
+        path / "audit.json",
+        dict(key=spec["key"], ledgers=LEDGERS[stage], counts=counts, clips=audit, **extra),
+    )
     write(
         path / "withhold.json",
         dict(previous=digest(previous), audit=digest(path / "audit.json"), clips=clips),

@@ -37,7 +37,7 @@ def strata(clip):
     yield "other"
 
 
-def draw(folder, count, seed):
+def draw(folder, count, seed, below=None):
     catalog = folder / "catalog.jsonl.gz"
     if digest(catalog) != load_json(folder / "lock.json")["catalog"]:
         raise ValueError("Changed original survey")
@@ -49,15 +49,20 @@ def draw(folder, count, seed):
             raise ValueError("Screen and survey differ")
         flags = {r["id"] for r in report["flags"]}
     pools = defaultdict(list)
+    required = {}
     for r in read_line(catalog):
         if r["channel"]["split"] != "train":
             continue
         for c in r["clips"]:
             key = "alternation" if c["id"] in flags else next(strata(c))
+            snr = c["measurements"].get("snr_250hz_db")
+            if below is not None and (key == "alternation" or snr is not None and snr <= below):
+                required[c["id"]] = "alternation" if key == "alternation" else "very_faint"
+                continue
             pools[key].append(c["id"])
-    if count <= 0 or count > sum(map(len, pools.values())):
+    if count <= 0 or not len(required) <= count <= len(required) + sum(map(len, pools.values())):
         raise ValueError("Insufficient training examples")
-    result = {}
+    result = required.copy()
     for values in pools.values():
         values.sort(key=lambda k: hashlib.sha256(f"{seed}:{k}".encode()).digest())
     order = (
@@ -77,7 +82,7 @@ def draw(folder, count, seed):
         for name in order:
             if pools[name] and len(result) < count:
                 result[pools[name].pop()] = name
-    return dict(
+    audit = dict(
         catalog=digest(catalog),
         screen=digest(stats) if stats.exists() else None,
         seed=seed,
@@ -85,6 +90,9 @@ def draw(folder, count, seed):
         clips=sorted(result),
         groups=result,
     )
+    if below is not None:
+        audit.update(include_all_at_or_below_db=below, required=len(required))
+    return audit
 
 
 if __name__ == "__main__":
@@ -93,7 +101,12 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--count", type=int, required=True)
     p.add_argument("--seed", type=int, required=True)
+    p.add_argument(
+        "--below",
+        type=float,
+        help="Include every train example at or below this SNR and all alternation flags",
+    )
     a = p.parse_args()
-    record = draw(a.folder, a.count, a.seed)
+    record = draw(a.folder, a.count, a.seed, a.below)
     write(a.out, record)
     print(record["counts"])
