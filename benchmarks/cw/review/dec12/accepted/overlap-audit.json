@@ -1,0 +1,223 @@
+{
+  "checks": {
+    "hdsdr-selected": {
+      "by_source": {
+        "099661d1592622fd786946cc2837b6814fb763f85c3fa43de1049ebd88748ae9": {
+          "clips": 582,
+          "images": 0,
+          "keys": 2629
+        },
+        "0ed586c290435ff36eeda3ec170459257351db90c2ffbfa8d7fac651067d7177": {
+          "clips": 3018,
+          "images": 0,
+          "keys": 14381
+        },
+        "12c6682e1b2df5de3ad74ae7c3bbd4ccfe5f6662bb493887a384873fd0305701": {
+          "clips": 688,
+          "images": 0,
+          "keys": 3570
+        },
+        "1b6d0a7200c8e986f916499aeb77ceb467e2ce7866ee9439afbc2f3eddcd9ba6": {
+          "clips": 32328,
+          "images": 0,
+          "keys": 181018
+        },
+        "2643d00ae718dded640dbbd92e7dbc93c2aa78f120e03bac200979d2d5d034fa": {
+          "clips": 2681,
+          "images": 0,
+          "keys": 12352
+        },
+        "441e538ff68e07b6db411488062731a799fc4ca94dc6c364b55fa1f1ae5f4db2": {
+          "clips": 98,
+          "images": 0,
+          "keys": 482
+        },
+        "48193075c4d75c3a778044259b026e52d2ee05b28d4b9a51c425faa5ce00bbd4": {
+          "clips": 4424,
+          "images": 0,
+          "keys": 22208
+        },
+        "5fead3790d9aa054a4e4298a5147d00f461cb485998aa39af3875ff1c4f3a6e9": {
+          "clips": 9558,
+          "images": 0,
+          "keys": 45828
+        },
+        "6e8cce450d693b1cfa1e878abdc8e62111656f0d066a9a942e5211dc7469cb9b": {
+          "clips": 24,
+          "images": 0,
+          "keys": 154
+        },
+        "7103239150369d6c40e6511dde534b97a6e0bd14b502de2a0c4640519c8d6649": {
+          "clips": 9413,
+          "images": 0,
+          "keys": 45284
+        },
+        "725c407e2a8e8a2aeac0d9b39e495eedae05077191c356bf8cac69e4638795e8": {
+          "clips": 3700,
+          "images": 0,
+          "keys": 18987
+        },
+        "a404cdd892996cc1f9df6193eb7e1c0f44fbb121a2fd46c0863b5fa1e358ea63": {
+          "clips": 1676,
+          "images": 0,
+          "keys": 7670
+        },
+        "b2ab80d1bba5904052b6cd3a44ac2bc3960e7aefc10cf424be7a60ecda1ec715": {
+          "clips": 2054,
+          "images": 0,
+          "keys": 9240
+        },
+        "be3e96d04df3781729a092702955ca8fa8b32f3277b5fd1d8dd68e02b3a7a16c": {
+          "clips": 23,
+          "images": 0,
+          "keys": 148
+        },
+        "c9b74e121cc58edf0082ee85b6059ced738c411cc824daeeed07a703e16faf53": {
+          "clips": 1523,
+          "images": 0,
+          "keys": 10057
+        },
+        "e934f32cff7e8af81d492f0776cf24370c8e9960dd9fb60f9c1c0374e94b2ba0": {
+          "clips": 2073,
+          "images": 0,
+          "keys": 12419
+        },
+        "f476f3a74f23ff0350d088eacdf760381d8d850f23c8691e99f45f3230ee3d76": {
+          "clips": 1368,
+          "images": 0,
+          "keys": 6019
+        },
+        "f62538f6899dc4945cb63aae40da46fcc9ac50e5ab46d1aae8d9be0997566aa9": {
+          "clips": 5649,
+          "images": 0,
+          "keys": 26815
+        }
+      },
+      "choices": "d9da6184f463e8d444353fd68a2c4daeca4bc212a18c7fb92f6e0a4f92672c17",
+      "counts": {
+        "clips": 80880,
+        "keys": 419261
+      }
+    },
+    "historical-selected": {
+      "by_source": {
+        "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+          "clips": 592,
+          "images": 0,
+          "keys": 1781
+        },
+        "1d213476de29cd5485ece961608aa35b47f26c6488f1a9d4aa07b8a9ccfb9285": {
+          "clips": 19,
+          "images": 0,
+          "keys": 94
+        },
+        "1fa471d01121b875b7e319e342b01f37762392174bfd3ecf962767f73ffed7a1": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        },
+        "2127534b588722e4b9c1be1eea470774ea8c22afd717aae9694ada5183e87cb8": {
+          "clips": 40,
+          "images": 0,
+          "keys": 194
+        },
+        "2f23e0560d6424f92e44539a26f1fef7c8b09f51276f7827f4e0fdea8015f2a6": {
+          "clips": 42,
+          "images": 0,
+          "keys": 124
+        },
+        "2f9cc6e431ef622bc9af07bae8f52cdc443f4d5060f0c9f0db8e2e81efa9a720": {
+          "clips": 1324,
+          "images": 0,
+          "keys": 5070
+        },
+        "48fe64e8da94f53cf481960c248049927343ada5fa8f372108a97424bd6fbb62": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        },
+        "4d66a49c12c24ec09fbf66c26668ae900749cb93e443b290c88eda50ec137efc": {
+          "clips": 471,
+          "images": 0,
+          "keys": 1721
+        },
+        "4f034931a6eef628b68c78d48fb1071bb227d94d94e4a52e0a670847fc2aca8d": {
+          "clips": 1935,
+          "images": 0,
+          "keys": 8024
+        },
+        "5150cc378264b8e2da0a691c0101ee80e7ff0b3348ac0afa4119022adb1f3286": {
+          "clips": 1357,
+          "images": 0,
+          "keys": 5424
+        },
+        "641a6d55b290e6a68b0317b134e3cfc23183b9d98fe4fdf25bbdfe7da456dc2f": {
+          "clips": 49,
+          "images": 0,
+          "keys": 200
+        },
+        "741467325596d0a187e4a7d0ac6167cb206b3f68814a1212948818bedf2ed9ba": {
+          "clips": 15,
+          "images": 0,
+          "keys": 65
+        },
+        "7f53db6b2534f5158ef8e91c2c097c9cb126090d2300d721d500a1e4dcf04f96": {
+          "clips": 1,
+          "images": 0,
+          "keys": 6
+        },
+        "8e86914e6c7b4fabaa05481e23fb9f350e37e6667c75d6a78fb5fc13402ec7d0": {
+          "clips": 54,
+          "images": 0,
+          "keys": 204
+        },
+        "a9ac46a4d3a89e8c5212e0ff51666ef75c3ee26bfea7f9ec3bca61f2206e4a0c": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        },
+        "aa50fb94789580c05c6b77c63431d413b8a83755e72a98a072f3da5c23c37433": {
+          "clips": 5296,
+          "images": 0,
+          "keys": 22096
+        },
+        "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4": {
+          "clips": 5305,
+          "images": 0,
+          "keys": 20885
+        },
+        "bdf1661c3563ca82653e3b3c6278156c91d8cbdee584a784d199590e926b8bd0": {
+          "clips": 1430,
+          "images": 0,
+          "keys": 5858
+        },
+        "d011ebeb5406262279b3ae15cae8ab9290a3c47728fc897a9eb784c336a7b83a": {
+          "clips": 2,
+          "images": 0,
+          "keys": 5
+        },
+        "d90942da8cbf6850b611c31235e5f5c0bd066d31aa0e3835e42dc9fcb9c216f7": {
+          "clips": 2,
+          "images": 0,
+          "keys": 9
+        },
+        "ed8241c8035a71441c3d6dd2ccdff59f79cbbee837f6b57af875b47ed2064993": {
+          "clips": 3,
+          "images": 0,
+          "keys": 9
+        },
+        "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd": {
+          "clips": 1363,
+          "images": 0,
+          "keys": 5420
+        }
+      },
+      "choices": "1ac48b9c4a88a7ebf3c7382738eef67a035eedfb151969dca01cb327bc23f92d",
+      "counts": {
+        "clips": 19303,
+        "keys": 77195
+      }
+    }
+  },
+  "previous": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"
+}

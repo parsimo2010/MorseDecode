@@ -1,8 +1,8 @@
 {
-  "catalog": "8427e9b559d2cbebc425164e8be1d67c111ff271c6b9a34349cebed1b53d3401",
-  "choices": "7424673f6f1c22a0129e86c344d2b76a76a9f34302e51f201102ff5d79516c2f",
-  "evidence": "72400f374eb9f9d14b89b5d8962fcc66411d35c73f7b16f71d2faeae88bb9ca4",
-  "pcm": "d34a8a9ca2745298dafb33ec45e1d5b6a0ea357f4646f92c02b95c3e1c2df8d6",
+  "catalog": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45",
+  "choices": "1ac48b9c4a88a7ebf3c7382738eef67a035eedfb151969dca01cb327bc23f92d",
+  "evidence": "011a9988c33631364f07afaf3715f52c8b920df8bbe51d598a4da6acbb0ed437",
+  "pcm": "7137426efee2b1b9b1a2fa027626d3085cf91cbd367ade14b75986ede71d1e38",
   "split": {
     "original_holdout": {
       "accepted_keys": 67,
@@ -19,18 +19,18 @@
       "frames": 12062286
     },
     "train": {
-      "accepted_keys": 70105,
-      "channels": 7520,
-      "characters": 81064,
-      "clips": 17357,
-      "frames": 291137015
+      "accepted_keys": 69913,
+      "channels": 7510,
+      "characters": 80828,
+      "clips": 17328,
+      "frames": 290107402
     },
     "valid": {
-      "accepted_keys": 5446,
+      "accepted_keys": 5434,
       "channels": 501,
-      "characters": 6754,
+      "characters": 6738,
       "clips": 1367,
-      "frames": 32718858
+      "frames": 32627892
     }
   },
   "tags": {
@@ -50,14 +50,14 @@
     },
     "train": {
       "competing-peak": 7,
-      "fast": 277,
-      "low-snr": 4530,
+      "fast": 278,
+      "low-snr": 4533,
       "nearby-carrier": 784,
       "slow": 51,
-      "stronger-neighbour": 212,
-      "unclassified": 11468,
+      "stronger-neighbour": 211,
+      "unclassified": 11436,
       "uneven-elements": 164,
-      "varying-level": 495
+      "varying-level": 496
     },
     "valid": {
       "fast": 2,

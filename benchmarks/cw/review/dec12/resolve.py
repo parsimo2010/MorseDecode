@@ -51,7 +51,9 @@ def history(path):
             center = hz
             if tone is not None and hz is None:
                 center = tone
-            elif ch and tone and abs(tone - ch["tone_hz"]) < 18:
+            elif ch and tone:
+                # Tuning is the center of the old passband. Even a perfect
+                # receiver can have been tuned tens of Hz off a known signal.
                 center += tone - ch["tone_hz"]
             table[src].append(
                 dict(

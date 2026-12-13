@@ -15,11 +15,11 @@
       "sha256": "ec3cd4275bd740c0c96c8226fe244c8c97a8449dbd0466456fec340a57b409f7"
     },
     {
-      "clips": 19332,
+      "clips": 19303,
       "format": "jsonl.gz",
-      "path": "review/dec12/accepted/previous-catalog.jsonl.gz",
-      "recordings": 8433,
-      "sha256": "8427e9b559d2cbebc425164e8be1d67c111ff271c6b9a34349cebed1b53d3401"
+      "path": "review/dec12/accepted/historical-catalog.jsonl.gz",
+      "recordings": 8423,
+      "sha256": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45"
     }
   ],
   "version": 1

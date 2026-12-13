@@ -99,3 +99,25 @@ def test_inexact_old_catalog_is_rejected(tmp_path):
     changed.write_text('{"version":1,"recordings":[]}')
     with pytest.raises(ValueError, match="pinned"):
         history(changed)
+
+
+def test_historic_transmitter_may_be_tuned_off_center(tmp_path, monkeypatch):
+    import json
+
+    from benchmarks.cw.review.dec12 import resolve
+
+    path = tmp_path / "previous.json"
+    c = dict(start_frame=8000, end_frame=24000, id="older", measurements=dict(tone_hz=672.45))
+    r = dict(
+        sha256="recording",
+        sample_rate=8000,
+        channel=dict(capture_sha256="capture", offset_hz=-3800, tone_hz=700),
+        clips=[c],
+    )
+    path.write_text(json.dumps(dict(recordings=[r])))
+    monkeypatch.setattr(resolve, "PINNED", resolve.digest(path))
+    records = resolve.history(path)["capture"]
+    assert records[0]["hz"] == -3827.55
+    t = resolve.Timeline(records)
+    assert t.exclusions([dict(t0=1.4, t1=1.8, hz=-3825, pattern=".-")])[0][0] == "prior-interval"
+    assert t.exclusions([dict(t0=1.4, t1=1.8, hz=-3800, pattern=".-")]) == {}

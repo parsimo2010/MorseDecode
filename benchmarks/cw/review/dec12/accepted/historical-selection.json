@@ -1,6 +1,6 @@
 {
   "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
-  "choices": "7424673f6f1c22a0129e86c344d2b76a76a9f34302e51f201102ff5d79516c2f",
+  "choices": "1ac48b9c4a88a7ebf3c7382738eef67a035eedfb151969dca01cb327bc23f92d",
   "decisions": {
     "original_holdout": {
       "accepted_keys": 67,
@@ -25,25 +25,25 @@
       "reviewed_keys": 9651
     },
     "train": {
-      "accepted_keys": 70105,
-      "characters": 81064,
-      "clips": 17357,
-      "frames": 291137015,
-      "isolated-after-split": 2529,
-      "prior-interval": 32871,
-      "repeat": 14234,
+      "accepted_keys": 69913,
+      "characters": 80828,
+      "clips": 17328,
+      "frames": 290107402,
+      "isolated-after-split": 2535,
+      "prior-interval": 33114,
+      "repeat": 14187,
       "reviewed_keys": 120430,
-      "simultaneous-image": 691
+      "simultaneous-image": 681
     },
     "valid": {
-      "accepted_keys": 5446,
-      "characters": 6754,
+      "accepted_keys": 5434,
+      "characters": 6738,
       "clips": 1367,
-      "frames": 32718858,
-      "isolated-after-split": 229,
-      "prior-interval": 3811,
+      "frames": 32627892,
+      "isolated-after-split": 230,
+      "prior-interval": 3825,
       "prior-unknown-pitch": 129,
-      "repeat": 1166,
+      "repeat": 1163,
       "reviewed_keys": 10781
     }
   },
@@ -64,5 +64,5 @@
       "windows": 5794
     }
   },
-  "overlaps": "526c360c0e8123be5e83924e3812a5fba97884987beb4a34c0285e572d5dc4bc"
+  "overlaps": "d116e675d8d49c5de8251e4ef7f62592234f802fd64fe39437de0ffb971c71b4"
 }

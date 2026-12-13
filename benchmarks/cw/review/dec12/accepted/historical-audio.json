@@ -1,0 +1,18 @@
+{
+  "catalog": "7ec6788cb08b3137f03cf0895e9ffaf0b5ad1b6f6082000ca67478ba585f1f45",
+  "files": [
+    {
+      "asset": "historical-audio-001.zip",
+      "count": 15902,
+      "sha256": "e0edb94efa3694780258b141561cc53f01f8869e456d9ab337c863b64c2594a7",
+      "size": 508543958
+    },
+    {
+      "asset": "historical-audio-002.zip",
+      "count": 3401,
+      "sha256": "35da9666f6b184f09d1d1092d88bac792e540cad688905cbd80fc24c4e42bc43",
+      "size": 126851925
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
