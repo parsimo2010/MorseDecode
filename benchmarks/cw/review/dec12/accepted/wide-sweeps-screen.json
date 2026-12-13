@@ -1,0 +1,18 @@
+{
+  "catalog": "1b1c2bd91c2d1447d7a8d81e498c228dba827bf8f35ea64e80e85cf24da3ebcb",
+  "checked": 1,
+  "evidence": "7c685a31546162caac4c9feeca69b10ff61e5e68a13fd96fb9ec2481a8247f22",
+  "flags": [],
+  "ledger": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+  "report": {
+    "train": {
+      "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030": {
+        "clips": 1,
+        "drift": 1,
+        "frames": 4699,
+        "symbols": 2,
+        "unclassified": 1
+      }
+    }
+  }
+}

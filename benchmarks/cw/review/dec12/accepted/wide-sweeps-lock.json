@@ -1,0 +1,20 @@
+{
+  "catalog": "1b1c2bd91c2d1447d7a8d81e498c228dba827bf8f35ea64e80e85cf24da3ebcb",
+  "choices": "7de1dfb9ed6d50d784bcd82783f43b3458b712f9efd574d3d8e65d7b00d61265",
+  "evidence": "7c685a31546162caac4c9feeca69b10ff61e5e68a13fd96fb9ec2481a8247f22",
+  "pcm": "dd8ea5962eefe0b5cc063d5f3a1d91370c694ff5b3ee6e68afde1d53482f8e45",
+  "split": {
+    "train": {
+      "accepted_keys": 2,
+      "channels": 1,
+      "characters": 2,
+      "clips": 1,
+      "frames": 4699
+    }
+  },
+  "tags": {
+    "train": {
+      "unclassified": 1
+    }
+  }
+}

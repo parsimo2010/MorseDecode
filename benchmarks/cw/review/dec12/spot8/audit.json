@@ -1,0 +1,23 @@
+{
+  "clips": [
+    {
+      "anonymous": "c126c0394465295f6aea5ed2cd953fb199cf4bb6561357b4ed2b3d8494759893",
+      "decision": "confirmed",
+      "first": "NN",
+      "id": "r12-59f2ec958c9c9ff6f394",
+      "initial": "NN",
+      "part": "wide-sweeps",
+      "reason": "Both readers support the exact keyed string including all internal spaces.",
+      "second": "NN",
+      "split": "train"
+    }
+  ],
+  "counts": {
+    "confirmed": 1
+  },
+  "key": "be2f3a80f6ccdd6b3d4152714d128f4a911ea6942f42d83b295317565d7e62d1",
+  "ledgers": {
+    "w": "fd39326c1e8e80b0b9fce952cb0aada406511188ddc9e2dd71f9bf0bd5cc1afb",
+    "x": "6820fb5a2764b3e106965859b6f5a33323969938f5b7b7f5a0d3d1bedf8f2814"
+  }
+}

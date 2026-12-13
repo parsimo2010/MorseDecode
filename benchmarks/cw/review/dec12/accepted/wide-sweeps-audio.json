@@ -1,0 +1,12 @@
+{
+  "catalog": "1b1c2bd91c2d1447d7a8d81e498c228dba827bf8f35ea64e80e85cf24da3ebcb",
+  "files": [
+    {
+      "asset": "wide-sweeps-audio-001.zip",
+      "count": 1,
+      "sha256": "59f69c020d547dc454241c152e1adb277118afa70b39aaa62a17fa878dd0d7b2",
+      "size": 9436
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

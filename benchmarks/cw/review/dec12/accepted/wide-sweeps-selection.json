@@ -1,0 +1,29 @@
+{
+  "catalog": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7",
+  "choices": "7de1dfb9ed6d50d784bcd82783f43b3458b712f9efd574d3d8e65d7b00d61265",
+  "decisions": {
+    "train": {
+      "accepted_keys": 2,
+      "characters": 2,
+      "clips": 1,
+      "frames": 4699,
+      "prior-interval": 2,
+      "repeat": 6,
+      "reviewed_keys": 12,
+      "simultaneous-image": 2
+    }
+  },
+  "exclusions": [
+    "d70bc0615e7dc77a5dee872613fc9fada7a110f24512bf638f3d60d5307b5a8a"
+  ],
+  "observations": {
+    "wide-drift": {
+      "keys": 12,
+      "ledger": "7ecc762bfdae8cc8fc6cca44aedd52e17affb25af1f0df24faefee57e7beabdf",
+      "observations": 5,
+      "reader_lock": "93a177b6e32b988f119101c761a6952134cbc3a482dbaa091f03b93a833fcdbb",
+      "windows": 130963
+    }
+  },
+  "overlaps": "b1d1e3db3256e108f3d157774a4a7be74336dacabd0b941e2df81d6cc827b353"
+}

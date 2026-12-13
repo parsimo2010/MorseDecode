@@ -517,6 +517,20 @@
         "clips": 6576,
         "keys": 24042
       }
+    },
+    "wide-sweeps-selected": {
+      "by_source": {
+        "85b289c9f8353f6b5ca8904aa78054a13716df4317bcbac0e3fa0788e7706030": {
+          "clips": 1,
+          "images": 0,
+          "keys": 2
+        }
+      },
+      "choices": "7de1dfb9ed6d50d784bcd82783f43b3458b712f9efd574d3d8e65d7b00d61265",
+      "counts": {
+        "clips": 1,
+        "keys": 2
+      }
     }
   },
   "previous": "646bd6852ede29229e07a4f3c5b8640eadde5bb608c566dc8402c8ae7a5cded7"

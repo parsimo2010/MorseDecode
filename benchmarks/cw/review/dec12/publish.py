@@ -171,6 +171,7 @@ def audit_stages(names):
         ("historical-sweeps", ["spot5"]),
         ("hdsdr-deep", ["spot6"]),
         ("wide", ["spot7"]),
+        ("wide-sweeps", ["spot8"]),
     ]
     stages = ["spot"]
     missing = None

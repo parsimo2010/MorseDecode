@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "wide-drift-evidence-01.zip",
+      "members": {
+        "decisions.json": "883d5bbc7ac6b963f118769451afa475eb1e775be23b89439a32fbbc038a4527",
+        "decisions.jsonl.gz": "7ecc762bfdae8cc8fc6cca44aedd52e17affb25af1f0df24faefee57e7beabdf",
+        "reader-a/reads.jsonl.gz": "b6dfba3f543a455e95b44fbfb7840416f41820209032490d1c3dc7025aee6235",
+        "reader-b/reads.jsonl.gz": "4a682c8e46d03ca0bd9f8f8fbce963b45ca42c858e651802da243e1e4a4dc37e",
+        "wide-drift-read-lock.json": "93a177b6e32b988f119101c761a6952134cbc3a482dbaa091f03b93a833fcdbb"
+      },
+      "sha256": "83e5f301984ca49487e966229cce93e787871fa363bcbdf3fb50263d54251b8c",
+      "size": 15351916
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
