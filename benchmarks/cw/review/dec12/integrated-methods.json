@@ -1,0 +1,21 @@
+{
+  "m": {
+    "name": "reader-m-method.zip",
+    "method": "72c46acae8227e3db9ed1c873b2963192324d8ed3bc2b452abdd77369b8686d2",
+    "ledger": "489689610f6526714cbd6eb308e602bfa7975210d614b969b81a89a4216938f3",
+    "evaluation": {
+      "evaluation.json": "1f55118f3c43de9e7262620c3bba9ca6c948a0ab0f131a57f58a02b30a7f29c0",
+      "evaluation.md": "7bf327d85fbfa527b4e2094c95bab084661246dcb5ec97d6bd1c5708a6358905"
+    }
+  },
+  "n": {
+    "name": "reader-n-method.zip",
+    "method": "5d621f3e7d7718a39330cee5851d559e94909747fea9fbab3dee11a05058147b",
+    "ledger": "358882efc3d8917d9034c58599989c738bfbf9bf887891dc1ef9e238c3518a3d",
+    "evaluation": {
+      "synthetic-evaluation.md": "03b77b29c373eb484d210fbb0e476e095d7a6ffe81b02d948cee306d8d91e049",
+      "simulation-results.json": "543363d9d5ea052d19f8ee07091f41c2fc748b03c4334f3d4b678652a28b98b5",
+      "power-verification.md": "139219cb13f5280501a02ad37754e3116ebee3d9252cd17c9aa40a9278439aed"
+    }
+  }
+}

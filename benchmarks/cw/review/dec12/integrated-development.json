@@ -1,0 +1,4080 @@
+{
+  "choice": 2,
+  "first_seed": 1154248,
+  "freeze": {
+    "freeze": {
+      "controls": "fd9f34bb3da9235c43c94af09aa604a93f1ff4c13f7bc21445e65d90a9d676c8",
+      "count": 8154,
+      "first": 1147453,
+      "passes": [
+        "0e55e7c6cf3229ff71f0371ab623eaf1bf890f1cedf6563aa546fa5d93af2f4d",
+        "42cb482424ab47d622e5f0035ba5d7b18645efda26c1e594f3d0fc2ed8b1a278"
+      ]
+    },
+    "ledger": "40f976f91cba58a61d7666892365f7b73537994c4bc8f14aad360798eb31d7f0",
+    "methods": {
+      "adjudicate": "cc9bfd764481ea491c8f3a5aaafbf7ab0819aa231a8b0347f2483ccca9a234a6",
+      "consensus": "f2e2110eab21f5a9b264b65157f339a76191fb61c3e69b2e7fdcb404499b1a52",
+      "corroboration": "bda2ac74c34bb042f6673dbf32102560dbf926091fa4ae8fdd0cdb3d91f3a4da",
+      "faint_review": "0a8fb94d63e66697d0de85163e601d51f7c1aa74e12aa171783870e3d05f37f0",
+      "independent_copy": "dd8dcb84eafe7d0b15b1d910e1bfe433ea119cc14830749a34b2644c23d5b8ad",
+      "integrated_features": "7768e9ad87e7e3e416cf0eb8ea92262bf71c8202d3b53c36d66954c634d26687",
+      "integrated_review": "df22ba855e78fd4786eb56117eefdaba080c41b714353cd89d4bbef02befa104",
+      "pair_reads": "f5e55298ef9fdb7d4634ae8bfb2dc2fa1794f47aa97b415f52d26a38f96d6c8f",
+      "quiet_features": "3f0f75f9c29e281152f1d457daebc1695b2af1765ce9813dc80be4f9707a7e24",
+      "quiet_retest": "cfa0da65eeb6d6ce77f70ba3554ecaa2313331200cc049c54ae7d927f50fbc33",
+      "quiet_review": "383a04f5c6cf031aaf1feb3447ecfcda205f6eed4588fd925e221c85fab1fba6",
+      "read_audit": "6096655c0cb5f6b0fa56ec4764a29247664b694f4d4e0a0b1cbb1777c3d23aa7",
+      "reader_controls": "c09aa774a0c948df859baeb0d214278be397439ecb1485a5be83a12d4f04069e",
+      "reading_ceiling": "1ae2a58c56ffcecaadee57c617852c60400eb5f4c03f34a1d5c006c4f640767b",
+      "registration": "c10b190cebd9ee6f7869b7c9f486e02ac8dd1bdfa242bd3a7bcecb7ec8af451f",
+      "resolve": "0bdd3e545d910c8a1c91baa1e7b62faee6bafa0d52d361f8e2c0630a6258dcae",
+      "timing_extension": "8683bdab6f740276cb3b0d4fb0fed624a5a0cf18508c7db58e49be7fd4fc5601",
+      "timing_review": "1df6b8be47d7cc647e3e8815760adb5d7befd89bed6e8a81b311d730cd170f3e"
+    }
+  },
+  "measurements": [
+    {
+      "fast": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 42875,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 23,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 8,
+        "expected": 69578,
+        "gaps": 15,
+        "groups": 8,
+        "verified": 23,
+        "windows": 1134
+      },
+      "level:-2": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9952,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 9955,
+        "gaps": 2,
+        "groups": 2,
+        "verified": 4,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 8,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 9952,
+        "gaps": 6,
+        "groups": 2,
+        "verified": 8,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 9921,
+        "gaps": 3,
+        "groups": 1,
+        "verified": 4,
+        "windows": 162
+      },
+      "level:5": {
+        "accepted": 7,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 3,
+        "expected": 9975,
+        "gaps": 4,
+        "groups": 3,
+        "verified": 7,
+        "windows": 162
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 17,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 6,
+        "expected": 2918,
+        "gaps": 11,
+        "groups": 6,
+        "verified": 17,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 2,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 3339,
+        "gaps": 1,
+        "groups": 1,
+        "verified": 2,
+        "windows": 126
+      },
+      "speed:23": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 4834,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 6533,
+        "gaps": 3,
+        "groups": 1,
+        "verified": 4,
+        "windows": 126
+      },
+      "speed:43": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9079,
+        "windows": 126
+      },
+      "speed:5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 1055,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 14330,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 17,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 6,
+        "expected": 1863,
+        "gaps": 11,
+        "groups": 6,
+        "verified": 17,
+        "windows": 126
+      },
+      "timing:bug": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9993,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 15595,
+        "gaps": 3,
+        "groups": 1,
+        "verified": 4,
+        "windows": 189
+      },
+      "timing:hesitation": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 8232,
+        "windows": 189
+      },
+      "timing:regular": {
+        "accepted": 19,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 15629,
+        "gaps": 12,
+        "groups": 7,
+        "verified": 19,
+        "windows": 189
+      },
+      "timing:swing": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 10198,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 23,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 8,
+        "expected": 69578,
+        "gaps": 15,
+        "groups": 8,
+        "verified": 23,
+        "windows": 1359
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 39730,
+        "gaps": 2,
+        "groups": 2,
+        "verified": 4,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 26116,
+        "gaps": 2,
+        "groups": 2,
+        "verified": 4,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 6,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 3,
+        "expected": 42875,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 102,
+        "any_exact": 12,
+        "detected": 12,
+        "exact_groups": 34,
+        "expected": 69578,
+        "gaps": 68,
+        "groups": 34,
+        "verified": 102,
+        "windows": 1134
+      },
+      "level:-2": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9952,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 11,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 3,
+        "expected": 9955,
+        "gaps": 8,
+        "groups": 3,
+        "verified": 11,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 28,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 8,
+        "expected": 9952,
+        "gaps": 20,
+        "groups": 8,
+        "verified": 28,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 41,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 13,
+        "expected": 9921,
+        "gaps": 28,
+        "groups": 13,
+        "verified": 41,
+        "windows": 162
+      },
+      "level:5": {
+        "accepted": 22,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 10,
+        "expected": 9975,
+        "gaps": 12,
+        "groups": 10,
+        "verified": 22,
+        "windows": 162
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 39,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 12,
+        "expected": 2918,
+        "gaps": 27,
+        "groups": 12,
+        "verified": 39,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 4,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 3339,
+        "gaps": 2,
+        "groups": 2,
+        "verified": 4,
+        "windows": 126
+      },
+      "speed:23": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 4834,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 53,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 17,
+        "expected": 6533,
+        "gaps": 36,
+        "groups": 17,
+        "verified": 53,
+        "windows": 126
+      },
+      "speed:43": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9079,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 2,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 1055,
+        "gaps": 1,
+        "groups": 1,
+        "verified": 2,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 6,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 3,
+        "expected": 14330,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 37,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 11,
+        "expected": 1863,
+        "gaps": 26,
+        "groups": 11,
+        "verified": 37,
+        "windows": 126
+      },
+      "timing:bug": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9993,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 42,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 13,
+        "expected": 15595,
+        "gaps": 29,
+        "groups": 13,
+        "verified": 42,
+        "windows": 189
+      },
+      "timing:hesitation": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 8232,
+        "windows": 189
+      },
+      "timing:regular": {
+        "accepted": 60,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 21,
+        "expected": 15629,
+        "gaps": 39,
+        "groups": 21,
+        "verified": 60,
+        "windows": 189
+      },
+      "timing:swing": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 10198,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 102,
+        "any_exact": 12,
+        "detected": 12,
+        "exact_groups": 34,
+        "expected": 69578,
+        "gaps": 68,
+        "groups": 34,
+        "verified": 102,
+        "windows": 1359
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 11,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 3,
+        "expected": 39730,
+        "gaps": 8,
+        "groups": 3,
+        "verified": 11,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 11,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 3,
+        "expected": 26116,
+        "gaps": 8,
+        "groups": 3,
+        "verified": 11,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 16,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 7,
+        "expected": 42875,
+        "gaps": 9,
+        "groups": 7,
+        "verified": 16,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 232,
+        "any_exact": 22,
+        "detected": 22,
+        "exact_groups": 73,
+        "expected": 69578,
+        "gaps": 159,
+        "groups": 73,
+        "verified": 232,
+        "windows": 1134
+      },
+      "level:-2": {
+        "accepted": 2,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 9952,
+        "gaps": 1,
+        "groups": 1,
+        "verified": 2,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 19,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 5,
+        "expected": 9955,
+        "gaps": 14,
+        "groups": 5,
+        "verified": 19,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 54,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 18,
+        "expected": 9952,
+        "gaps": 36,
+        "groups": 18,
+        "verified": 54,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 74,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 21,
+        "expected": 9921,
+        "gaps": 53,
+        "groups": 21,
+        "verified": 74,
+        "windows": 162
+      },
+      "level:5": {
+        "accepted": 83,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 28,
+        "expected": 9975,
+        "gaps": 55,
+        "groups": 28,
+        "verified": 83,
+        "windows": 162
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 66,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 18,
+        "expected": 2918,
+        "gaps": 48,
+        "groups": 18,
+        "verified": 66,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 18,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 7,
+        "expected": 3339,
+        "gaps": 11,
+        "groups": 7,
+        "verified": 18,
+        "windows": 126
+      },
+      "speed:23": {
+        "accepted": 2,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 4834,
+        "gaps": 1,
+        "groups": 1,
+        "verified": 2,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 122,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 37,
+        "expected": 6533,
+        "gaps": 85,
+        "groups": 37,
+        "verified": 122,
+        "windows": 126
+      },
+      "speed:43": {
+        "accepted": 8,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 3,
+        "expected": 9079,
+        "gaps": 5,
+        "groups": 3,
+        "verified": 8,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 20,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 7,
+        "expected": 1055,
+        "gaps": 13,
+        "groups": 7,
+        "verified": 20,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 16,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 7,
+        "expected": 14330,
+        "gaps": 9,
+        "groups": 7,
+        "verified": 16,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 46,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 11,
+        "expected": 1863,
+        "gaps": 35,
+        "groups": 11,
+        "verified": 46,
+        "windows": 126
+      },
+      "timing:bug": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9993,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 102,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 32,
+        "expected": 15595,
+        "gaps": 70,
+        "groups": 32,
+        "verified": 102,
+        "windows": 189
+      },
+      "timing:hesitation": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 8232,
+        "windows": 189
+      },
+      "timing:regular": {
+        "accepted": 130,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 41,
+        "expected": 15629,
+        "gaps": 89,
+        "groups": 41,
+        "verified": 130,
+        "windows": 189
+      },
+      "timing:swing": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 10198,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 232,
+        "any_exact": 22,
+        "detected": 22,
+        "exact_groups": 73,
+        "expected": 69578,
+        "gaps": 159,
+        "groups": 73,
+        "verified": 232,
+        "windows": 1359
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 21,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 6,
+        "expected": 39730,
+        "gaps": 15,
+        "groups": 6,
+        "verified": 21,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 21,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 6,
+        "expected": 26116,
+        "gaps": 15,
+        "groups": 6,
+        "verified": 21,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 27,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 12,
+        "expected": 42875,
+        "gaps": 15,
+        "groups": 12,
+        "verified": 27,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 355,
+        "any_exact": 33,
+        "detected": 34,
+        "exact_groups": 110,
+        "expected": 69578,
+        "gaps": 243,
+        "groups": 111,
+        "verified": 354,
+        "windows": 1134,
+        "wrong_extent": 1
+      },
+      "level:-2": {
+        "accepted": 3,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 9952,
+        "gaps": 2,
+        "groups": 1,
+        "verified": 3,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 23,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 7,
+        "expected": 9955,
+        "gaps": 16,
+        "groups": 7,
+        "verified": 23,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 102,
+        "any_exact": 10,
+        "detected": 10,
+        "exact_groups": 31,
+        "expected": 9952,
+        "gaps": 71,
+        "groups": 31,
+        "verified": 102,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 116,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 33,
+        "expected": 9921,
+        "gaps": 81,
+        "groups": 34,
+        "verified": 115,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:5": {
+        "accepted": 111,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 38,
+        "expected": 9975,
+        "gaps": 73,
+        "groups": 38,
+        "verified": 111,
+        "windows": 162
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 88,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 24,
+        "expected": 2918,
+        "gaps": 64,
+        "groups": 24,
+        "verified": 88,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 39,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 14,
+        "expected": 3339,
+        "gaps": 23,
+        "groups": 15,
+        "verified": 38,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:23": {
+        "accepted": 8,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 4834,
+        "gaps": 4,
+        "groups": 4,
+        "verified": 8,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 171,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 49,
+        "expected": 6533,
+        "gaps": 122,
+        "groups": 49,
+        "verified": 171,
+        "windows": 126
+      },
+      "speed:43": {
+        "accepted": 22,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 9079,
+        "gaps": 15,
+        "groups": 7,
+        "verified": 22,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 34,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 11,
+        "expected": 1055,
+        "gaps": 23,
+        "groups": 11,
+        "verified": 34,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 27,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 12,
+        "expected": 14330,
+        "gaps": 15,
+        "groups": 12,
+        "verified": 27,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 54,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 13,
+        "expected": 1863,
+        "gaps": 41,
+        "groups": 13,
+        "verified": 54,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 9993,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 161,
+        "any_exact": 12,
+        "detected": 12,
+        "exact_groups": 49,
+        "expected": 15595,
+        "gaps": 112,
+        "groups": 49,
+        "verified": 161,
+        "windows": 189
+      },
+      "timing:hesitation": {
+        "accepted": 2,
+        "any_exact": 0,
+        "detected": 1,
+        "exact_groups": 0,
+        "expected": 8232,
+        "groups": 1,
+        "verified": 1,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:regular": {
+        "accepted": 186,
+        "any_exact": 18,
+        "detected": 18,
+        "exact_groups": 58,
+        "expected": 15629,
+        "gaps": 128,
+        "groups": 58,
+        "verified": 186,
+        "windows": 189
+      },
+      "timing:swing": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 10198,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 355,
+        "any_exact": 33,
+        "detected": 34,
+        "exact_groups": 110,
+        "expected": 69578,
+        "gaps": 243,
+        "groups": 111,
+        "verified": 354,
+        "windows": 1359,
+        "wrong_extent": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 26,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 8,
+        "expected": 39730,
+        "gaps": 18,
+        "groups": 8,
+        "verified": 26,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 22,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 6,
+        "expected": 26116,
+        "gaps": 16,
+        "groups": 6,
+        "verified": 22,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 29,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 13,
+        "expected": 42875,
+        "gaps": 16,
+        "groups": 13,
+        "verified": 29,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 435,
+        "any_exact": 36,
+        "detected": 37,
+        "exact_groups": 127,
+        "expected": 69578,
+        "gaps": 305,
+        "groups": 129,
+        "verified": 433,
+        "windows": 1134,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "level:-2": {
+        "accepted": 5,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 2,
+        "expected": 9952,
+        "gaps": 3,
+        "groups": 2,
+        "verified": 5,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 33,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 7,
+        "expected": 9955,
+        "gaps": 26,
+        "groups": 7,
+        "verified": 33,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 122,
+        "any_exact": 11,
+        "detected": 11,
+        "exact_groups": 37,
+        "expected": 9952,
+        "gaps": 85,
+        "groups": 37,
+        "verified": 122,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 146,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 37,
+        "expected": 9921,
+        "gaps": 106,
+        "groups": 39,
+        "verified": 144,
+        "windows": 162,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 129,
+        "any_exact": 10,
+        "detected": 10,
+        "exact_groups": 44,
+        "expected": 9975,
+        "gaps": 85,
+        "groups": 44,
+        "verified": 129,
+        "windows": 162
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 95,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 23,
+        "expected": 2918,
+        "gaps": 72,
+        "groups": 23,
+        "verified": 95,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 47,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 15,
+        "expected": 3339,
+        "gaps": 30,
+        "groups": 16,
+        "verified": 46,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:23": {
+        "accepted": 26,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 11,
+        "expected": 4834,
+        "gaps": 15,
+        "groups": 11,
+        "verified": 26,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 206,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 55,
+        "expected": 6533,
+        "gaps": 150,
+        "groups": 56,
+        "verified": 205,
+        "windows": 126,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 32,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 10,
+        "expected": 9079,
+        "gaps": 22,
+        "groups": 10,
+        "verified": 32,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 36,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 11,
+        "expected": 1055,
+        "gaps": 25,
+        "groups": 11,
+        "verified": 36,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 29,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 13,
+        "expected": 14330,
+        "gaps": 16,
+        "groups": 13,
+        "verified": 29,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 59,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 12,
+        "expected": 1863,
+        "gaps": 47,
+        "groups": 12,
+        "verified": 59,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 12,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 5,
+        "expected": 9993,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 207,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 57,
+        "expected": 15595,
+        "gaps": 149,
+        "groups": 58,
+        "verified": 206,
+        "windows": 189,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 2,
+        "any_exact": 0,
+        "detected": 1,
+        "exact_groups": 0,
+        "expected": 8232,
+        "groups": 1,
+        "verified": 1,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:regular": {
+        "accepted": 214,
+        "any_exact": 19,
+        "detected": 19,
+        "exact_groups": 65,
+        "expected": 15629,
+        "gaps": 149,
+        "groups": 65,
+        "verified": 214,
+        "windows": 189
+      },
+      "timing:swing": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 10198,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 435,
+        "any_exact": 36,
+        "detected": 37,
+        "exact_groups": 127,
+        "expected": 69578,
+        "gaps": 305,
+        "groups": 129,
+        "verified": 433,
+        "windows": 1359,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 38,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 9,
+        "expected": 39730,
+        "gaps": 29,
+        "groups": 9,
+        "verified": 38,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 28,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 5,
+        "expected": 26116,
+        "gaps": 23,
+        "groups": 5,
+        "verified": 28,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 35,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 16,
+        "expected": 42875,
+        "gaps": 19,
+        "groups": 16,
+        "verified": 35,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 511,
+        "any_exact": 40,
+        "detected": 42,
+        "exact_groups": 151,
+        "expected": 69578,
+        "gaps": 355,
+        "groups": 154,
+        "verified": 508,
+        "windows": 1134,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "level:-2": {
+        "accepted": 7,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 3,
+        "expected": 9952,
+        "gaps": 4,
+        "groups": 3,
+        "verified": 7,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 38,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 9,
+        "expected": 9955,
+        "gaps": 29,
+        "groups": 9,
+        "verified": 38,
+        "windows": 162
+      },
+      "level:12": {
+        "accepted": 149,
+        "any_exact": 12,
+        "detected": 12,
+        "exact_groups": 47,
+        "expected": 9952,
+        "gaps": 102,
+        "groups": 47,
+        "verified": 149,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 166,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 43,
+        "expected": 9921,
+        "gaps": 120,
+        "groups": 45,
+        "verified": 164,
+        "windows": 162,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 151,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 49,
+        "expected": 9975,
+        "gaps": 100,
+        "groups": 50,
+        "verified": 150,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 104,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 25,
+        "expected": 2918,
+        "gaps": 79,
+        "groups": 25,
+        "verified": 104,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 59,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 19,
+        "expected": 3339,
+        "gaps": 38,
+        "groups": 20,
+        "verified": 58,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:23": {
+        "accepted": 34,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 14,
+        "expected": 4834,
+        "gaps": 20,
+        "groups": 14,
+        "verified": 34,
+        "windows": 126
+      },
+      "speed:31": {
+        "accepted": 239,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 63,
+        "expected": 6533,
+        "gaps": 173,
+        "groups": 65,
+        "verified": 237,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 40,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 14,
+        "expected": 9079,
+        "gaps": 26,
+        "groups": 14,
+        "verified": 40,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 45,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 13,
+        "expected": 1055,
+        "gaps": 32,
+        "groups": 13,
+        "verified": 45,
+        "windows": 126
+      },
+      "speed:55": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 11663,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 35,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 16,
+        "expected": 14330,
+        "gaps": 19,
+        "groups": 16,
+        "verified": 35,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 59,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 12,
+        "expected": 1863,
+        "gaps": 47,
+        "groups": 12,
+        "verified": 59,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 14,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 6,
+        "expected": 9993,
+        "gaps": 8,
+        "groups": 6,
+        "verified": 14,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 242,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 67,
+        "expected": 15595,
+        "gaps": 174,
+        "groups": 68,
+        "verified": 241,
+        "windows": 189,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 10,
+        "any_exact": 2,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 8232,
+        "gaps": 5,
+        "groups": 4,
+        "verified": 9,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:regular": {
+        "accepted": 243,
+        "any_exact": 20,
+        "detected": 21,
+        "exact_groups": 74,
+        "expected": 15629,
+        "gaps": 167,
+        "groups": 75,
+        "verified": 242,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 2,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 1,
+        "expected": 10198,
+        "gaps": 1,
+        "groups": 1,
+        "verified": 2,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 511,
+        "any_exact": 40,
+        "detected": 42,
+        "exact_groups": 151,
+        "expected": 69578,
+        "gaps": 355,
+        "groups": 154,
+        "verified": 508,
+        "windows": 1359,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 45,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 12,
+        "expected": 39730,
+        "gaps": 33,
+        "groups": 12,
+        "verified": 45,
+        "windows": 648
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 33,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 26,
+        "groups": 7,
+        "verified": 33,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 47,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 20,
+        "expected": 42875,
+        "gaps": 27,
+        "groups": 20,
+        "verified": 47,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 583,
+        "any_exact": 44,
+        "detected": 46,
+        "exact_groups": 164,
+        "expected": 69578,
+        "gaps": 412,
+        "groups": 168,
+        "verified": 579,
+        "windows": 1134,
+        "wrong_extent": 3,
+        "wrong_symbol": 1
+      },
+      "level:-2": {
+        "accepted": 9,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 5,
+        "groups": 4,
+        "verified": 9,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 47,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 9,
+        "expected": 9955,
+        "gaps": 36,
+        "groups": 10,
+        "verified": 46,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 164,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 51,
+        "expected": 9952,
+        "gaps": 113,
+        "groups": 51,
+        "verified": 164,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 182,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 44,
+        "expected": 9921,
+        "gaps": 135,
+        "groups": 46,
+        "verified": 180,
+        "windows": 162,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 181,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 56,
+        "expected": 9975,
+        "gaps": 123,
+        "groups": 57,
+        "verified": 180,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 110,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 26,
+        "expected": 2918,
+        "gaps": 84,
+        "groups": 26,
+        "verified": 110,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 63,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 18,
+        "expected": 3339,
+        "gaps": 43,
+        "groups": 19,
+        "verified": 62,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:23": {
+        "accepted": 47,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 16,
+        "expected": 4834,
+        "gaps": 29,
+        "groups": 17,
+        "verified": 46,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:31": {
+        "accepted": 268,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 69,
+        "expected": 6533,
+        "gaps": 196,
+        "groups": 71,
+        "verified": 266,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 48,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 15,
+        "expected": 9079,
+        "gaps": 33,
+        "groups": 15,
+        "verified": 48,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 49,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 13,
+        "expected": 1055,
+        "gaps": 36,
+        "groups": 13,
+        "verified": 49,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 11663,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 41,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 17,
+        "expected": 14330,
+        "gaps": 24,
+        "groups": 17,
+        "verified": 41,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 61,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 13,
+        "expected": 1863,
+        "gaps": 48,
+        "groups": 13,
+        "verified": 61,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 17,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 9993,
+        "gaps": 10,
+        "groups": 7,
+        "verified": 17,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 287,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 74,
+        "expected": 15595,
+        "gaps": 210,
+        "groups": 76,
+        "verified": 285,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 12,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 6,
+        "groups": 5,
+        "verified": 11,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:regular": {
+        "accepted": 261,
+        "any_exact": 20,
+        "detected": 21,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 183,
+        "groups": 77,
+        "verified": 260,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 10198,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 583,
+        "any_exact": 44,
+        "detected": 46,
+        "exact_groups": 164,
+        "expected": 69578,
+        "gaps": 412,
+        "groups": 168,
+        "verified": 579,
+        "windows": 1359,
+        "wrong_extent": 3,
+        "wrong_symbol": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 56,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 13,
+        "expected": 39730,
+        "gaps": 41,
+        "groups": 14,
+        "verified": 55,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 37,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 8,
+        "expected": 26116,
+        "gaps": 29,
+        "groups": 8,
+        "verified": 37,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 47,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 20,
+        "expected": 42875,
+        "gaps": 27,
+        "groups": 20,
+        "verified": 47,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 595,
+        "any_exact": 42,
+        "detected": 44,
+        "exact_groups": 154,
+        "expected": 69578,
+        "gaps": 434,
+        "groups": 158,
+        "verified": 591,
+        "windows": 1134,
+        "wrong_extent": 3,
+        "wrong_symbol": 1
+      },
+      "level:-2": {
+        "accepted": 12,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 8,
+        "groups": 4,
+        "verified": 12,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 48,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 9,
+        "expected": 9955,
+        "gaps": 37,
+        "groups": 10,
+        "verified": 47,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 163,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 48,
+        "expected": 9952,
+        "gaps": 115,
+        "groups": 48,
+        "verified": 163,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 188,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 40,
+        "expected": 9921,
+        "gaps": 145,
+        "groups": 42,
+        "verified": 186,
+        "windows": 162,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 184,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 53,
+        "expected": 9975,
+        "gaps": 129,
+        "groups": 54,
+        "verified": 183,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 108,
+        "any_exact": 12,
+        "detected": 12,
+        "exact_groups": 24,
+        "expected": 2918,
+        "gaps": 84,
+        "groups": 24,
+        "verified": 108,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 63,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 17,
+        "expected": 3339,
+        "gaps": 44,
+        "groups": 18,
+        "verified": 62,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:23": {
+        "accepted": 47,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 14,
+        "expected": 4834,
+        "gaps": 31,
+        "groups": 15,
+        "verified": 46,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:31": {
+        "accepted": 281,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 64,
+        "expected": 6533,
+        "gaps": 214,
+        "groups": 66,
+        "verified": 279,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 49,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 15,
+        "expected": 9079,
+        "gaps": 34,
+        "groups": 15,
+        "verified": 49,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 46,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 11,
+        "expected": 1055,
+        "gaps": 35,
+        "groups": 11,
+        "verified": 46,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 11663,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 41,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 17,
+        "expected": 14330,
+        "gaps": 24,
+        "groups": 17,
+        "verified": 41,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 62,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 13,
+        "expected": 1863,
+        "gaps": 49,
+        "groups": 13,
+        "verified": 62,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 16,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 6,
+        "expected": 9993,
+        "gaps": 10,
+        "groups": 6,
+        "verified": 16,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 293,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 65,
+        "expected": 15595,
+        "gaps": 225,
+        "groups": 67,
+        "verified": 291,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 13,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:regular": {
+        "accepted": 267,
+        "any_exact": 20,
+        "detected": 21,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 189,
+        "groups": 77,
+        "verified": 266,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 10198,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 595,
+        "any_exact": 42,
+        "detected": 44,
+        "exact_groups": 154,
+        "expected": 69578,
+        "gaps": 434,
+        "groups": 158,
+        "verified": 591,
+        "windows": 1359,
+        "wrong_extent": 3,
+        "wrong_symbol": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 60,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 13,
+        "expected": 39730,
+        "gaps": 45,
+        "groups": 14,
+        "verified": 59,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 37,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 30,
+        "groups": 7,
+        "verified": 37,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 47,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 19,
+        "expected": 42875,
+        "gaps": 28,
+        "groups": 19,
+        "verified": 47,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 616,
+        "any_exact": 43,
+        "detected": 45,
+        "exact_groups": 154,
+        "expected": 69578,
+        "gaps": 454,
+        "groups": 158,
+        "verified": 611,
+        "windows": 1134,
+        "wrong_extent": 4,
+        "wrong_symbol": 1
+      },
+      "level:-2": {
+        "accepted": 12,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 8,
+        "groups": 4,
+        "verified": 12,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 52,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 10,
+        "expected": 9955,
+        "gaps": 40,
+        "groups": 11,
+        "verified": 51,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 163,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 47,
+        "expected": 9952,
+        "gaps": 116,
+        "groups": 47,
+        "verified": 163,
+        "windows": 162
+      },
+      "level:23": {
+        "accepted": 201,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 41,
+        "expected": 9921,
+        "gaps": 156,
+        "groups": 43,
+        "verified": 198,
+        "windows": 162,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 188,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 52,
+        "expected": 9975,
+        "gaps": 134,
+        "groups": 53,
+        "verified": 187,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 119,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 25,
+        "expected": 2918,
+        "gaps": 94,
+        "groups": 25,
+        "verified": 119,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 64,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 17,
+        "expected": 3339,
+        "gaps": 44,
+        "groups": 18,
+        "verified": 62,
+        "windows": 126,
+        "wrong_extent": 2
+      },
+      "speed:23": {
+        "accepted": 53,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 15,
+        "expected": 4834,
+        "gaps": 36,
+        "groups": 16,
+        "verified": 52,
+        "windows": 126,
+        "wrong_extent": 1
+      },
+      "speed:31": {
+        "accepted": 282,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 63,
+        "expected": 6533,
+        "gaps": 216,
+        "groups": 65,
+        "verified": 280,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 51,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 15,
+        "expected": 9079,
+        "gaps": 36,
+        "groups": 15,
+        "verified": 51,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 57,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 12,
+        "expected": 1055,
+        "gaps": 45,
+        "groups": 12,
+        "verified": 57,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 11663,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 41,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 16,
+        "expected": 14330,
+        "gaps": 25,
+        "groups": 16,
+        "verified": 41,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 62,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 13,
+        "expected": 1863,
+        "gaps": 49,
+        "groups": 13,
+        "verified": 62,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 16,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 6,
+        "expected": 9993,
+        "gaps": 10,
+        "groups": 6,
+        "verified": 16,
+        "windows": 189
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 309,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 65,
+        "expected": 15595,
+        "gaps": 241,
+        "groups": 67,
+        "verified": 307,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 14,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189,
+        "wrong_extent": 2
+      },
+      "timing:regular": {
+        "accepted": 271,
+        "any_exact": 20,
+        "detected": 21,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 193,
+        "groups": 77,
+        "verified": 270,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 10198,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 616,
+        "any_exact": 43,
+        "detected": 45,
+        "exact_groups": 154,
+        "expected": 69578,
+        "gaps": 454,
+        "groups": 158,
+        "verified": 611,
+        "windows": 1359,
+        "wrong_extent": 4,
+        "wrong_symbol": 1
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 64,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 14,
+        "expected": 39730,
+        "gaps": 48,
+        "groups": 15,
+        "verified": 63,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 37,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 30,
+        "groups": 7,
+        "verified": 37,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 52,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 20,
+        "expected": 42875,
+        "gaps": 32,
+        "groups": 20,
+        "verified": 52,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 651,
+        "any_exact": 44,
+        "detected": 47,
+        "exact_groups": 156,
+        "expected": 69578,
+        "gaps": 486,
+        "groups": 161,
+        "verified": 645,
+        "windows": 1134,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "level:-2": {
+        "accepted": 12,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 8,
+        "groups": 4,
+        "verified": 12,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 58,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 11,
+        "expected": 9955,
+        "gaps": 45,
+        "groups": 12,
+        "verified": 57,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 175,
+        "any_exact": 13,
+        "detected": 14,
+        "exact_groups": 47,
+        "expected": 9952,
+        "gaps": 127,
+        "groups": 48,
+        "verified": 174,
+        "windows": 162,
+        "wrong_symbol": 1
+      },
+      "level:23": {
+        "accepted": 210,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 42,
+        "expected": 9921,
+        "gaps": 164,
+        "groups": 44,
+        "verified": 207,
+        "windows": 162,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 196,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 52,
+        "expected": 9975,
+        "gaps": 142,
+        "groups": 53,
+        "verified": 195,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 121,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 24,
+        "expected": 2918,
+        "gaps": 97,
+        "groups": 24,
+        "verified": 121,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 71,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 17,
+        "expected": 3339,
+        "gaps": 51,
+        "groups": 18,
+        "verified": 69,
+        "windows": 126,
+        "wrong_extent": 2
+      },
+      "speed:23": {
+        "accepted": 62,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 16,
+        "expected": 4834,
+        "gaps": 43,
+        "groups": 18,
+        "verified": 60,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:31": {
+        "accepted": 290,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 63,
+        "expected": 6533,
+        "gaps": 224,
+        "groups": 65,
+        "verified": 288,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 55,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 16,
+        "expected": 9079,
+        "gaps": 39,
+        "groups": 16,
+        "verified": 55,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 59,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 11,
+        "expected": 1055,
+        "gaps": 48,
+        "groups": 11,
+        "verified": 59,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 11663,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 46,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 17,
+        "expected": 14330,
+        "gaps": 29,
+        "groups": 17,
+        "verified": 46,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 62,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 13,
+        "expected": 1863,
+        "gaps": 49,
+        "groups": 13,
+        "verified": 62,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 20,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 6,
+        "expected": 9993,
+        "gaps": 13,
+        "groups": 7,
+        "verified": 19,
+        "windows": 189,
+        "wrong_symbol": 1
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 331,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 67,
+        "expected": 15595,
+        "gaps": 261,
+        "groups": 69,
+        "verified": 329,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 14,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189,
+        "wrong_extent": 2
+      },
+      "timing:regular": {
+        "accepted": 280,
+        "any_exact": 21,
+        "detected": 22,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 202,
+        "groups": 77,
+        "verified": 279,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 10198,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 651,
+        "any_exact": 44,
+        "detected": 47,
+        "exact_groups": 156,
+        "expected": 69578,
+        "gaps": 486,
+        "groups": 161,
+        "verified": 645,
+        "windows": 1359,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 70,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 15,
+        "expected": 39730,
+        "gaps": 53,
+        "groups": 16,
+        "verified": 69,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 38,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 31,
+        "groups": 7,
+        "verified": 38,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 52,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 20,
+        "expected": 42875,
+        "gaps": 32,
+        "groups": 20,
+        "verified": 52,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 671,
+        "any_exact": 44,
+        "detected": 47,
+        "exact_groups": 157,
+        "expected": 69578,
+        "gaps": 505,
+        "groups": 162,
+        "verified": 665,
+        "windows": 1134,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "level:-2": {
+        "accepted": 12,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 8,
+        "groups": 4,
+        "verified": 12,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 58,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 11,
+        "expected": 9955,
+        "gaps": 45,
+        "groups": 12,
+        "verified": 57,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 182,
+        "any_exact": 13,
+        "detected": 14,
+        "exact_groups": 47,
+        "expected": 9952,
+        "gaps": 134,
+        "groups": 48,
+        "verified": 181,
+        "windows": 162,
+        "wrong_symbol": 1
+      },
+      "level:23": {
+        "accepted": 220,
+        "any_exact": 10,
+        "detected": 11,
+        "exact_groups": 44,
+        "expected": 9921,
+        "gaps": 172,
+        "groups": 46,
+        "verified": 217,
+        "windows": 162,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 199,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 51,
+        "expected": 9975,
+        "gaps": 146,
+        "groups": 52,
+        "verified": 198,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 128,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 25,
+        "expected": 2918,
+        "gaps": 103,
+        "groups": 25,
+        "verified": 128,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 75,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 18,
+        "expected": 3339,
+        "gaps": 54,
+        "groups": 19,
+        "verified": 73,
+        "windows": 126,
+        "wrong_extent": 2
+      },
+      "speed:23": {
+        "accepted": 63,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 16,
+        "expected": 4834,
+        "gaps": 44,
+        "groups": 18,
+        "verified": 61,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:31": {
+        "accepted": 292,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 61,
+        "expected": 6533,
+        "gaps": 228,
+        "groups": 63,
+        "verified": 290,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 61,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 17,
+        "expected": 9079,
+        "gaps": 44,
+        "groups": 17,
+        "verified": 61,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 60,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 11,
+        "expected": 1055,
+        "gaps": 49,
+        "groups": 11,
+        "verified": 60,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 11663,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 46,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 17,
+        "expected": 14330,
+        "gaps": 29,
+        "groups": 17,
+        "verified": 46,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 68,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 14,
+        "expected": 1863,
+        "gaps": 54,
+        "groups": 14,
+        "verified": 68,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 26,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 9993,
+        "gaps": 18,
+        "groups": 8,
+        "verified": 25,
+        "windows": 189,
+        "wrong_symbol": 1
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 344,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 67,
+        "expected": 15595,
+        "gaps": 274,
+        "groups": 69,
+        "verified": 342,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 14,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189,
+        "wrong_extent": 2
+      },
+      "timing:regular": {
+        "accepted": 281,
+        "any_exact": 21,
+        "detected": 22,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 203,
+        "groups": 77,
+        "verified": 280,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 6,
+        "any_exact": 3,
+        "detected": 3,
+        "exact_groups": 3,
+        "expected": 10198,
+        "gaps": 3,
+        "groups": 3,
+        "verified": 6,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 671,
+        "any_exact": 44,
+        "detected": 47,
+        "exact_groups": 157,
+        "expected": 69578,
+        "gaps": 505,
+        "groups": 162,
+        "verified": 665,
+        "windows": 1359,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 70,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 15,
+        "expected": 39730,
+        "gaps": 53,
+        "groups": 16,
+        "verified": 69,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 38,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 31,
+        "groups": 7,
+        "verified": 38,
+        "windows": 360
+      }
+    },
+    {
+      "fast": {
+        "accepted": 56,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 21,
+        "expected": 42875,
+        "gaps": 35,
+        "groups": 21,
+        "verified": 56,
+        "windows": 378
+      },
+      "keyed": {
+        "accepted": 704,
+        "any_exact": 45,
+        "detected": 48,
+        "exact_groups": 161,
+        "expected": 69578,
+        "gaps": 534,
+        "groups": 166,
+        "verified": 698,
+        "windows": 1134,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "level:-2": {
+        "accepted": 12,
+        "any_exact": 2,
+        "detected": 2,
+        "exact_groups": 4,
+        "expected": 9952,
+        "gaps": 8,
+        "groups": 4,
+        "verified": 12,
+        "windows": 162
+      },
+      "level:-5": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9908,
+        "windows": 162
+      },
+      "level:-8": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9915,
+        "windows": 162
+      },
+      "level:1": {
+        "accepted": 64,
+        "any_exact": 7,
+        "detected": 7,
+        "exact_groups": 12,
+        "expected": 9955,
+        "gaps": 50,
+        "groups": 13,
+        "verified": 63,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "level:12": {
+        "accepted": 182,
+        "any_exact": 13,
+        "detected": 14,
+        "exact_groups": 47,
+        "expected": 9952,
+        "gaps": 134,
+        "groups": 48,
+        "verified": 181,
+        "windows": 162,
+        "wrong_symbol": 1
+      },
+      "level:23": {
+        "accepted": 228,
+        "any_exact": 11,
+        "detected": 12,
+        "exact_groups": 44,
+        "expected": 9921,
+        "gaps": 180,
+        "groups": 46,
+        "verified": 225,
+        "windows": 162,
+        "wrong_extent": 2,
+        "wrong_symbol": 1
+      },
+      "level:5": {
+        "accepted": 218,
+        "any_exact": 12,
+        "detected": 13,
+        "exact_groups": 54,
+        "expected": 9975,
+        "gaps": 162,
+        "groups": 55,
+        "verified": 217,
+        "windows": 162,
+        "wrong_extent": 1
+      },
+      "negative": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 225
+      },
+      "negative:fsk": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:impulse": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:noise": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:qrm": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "negative:steady": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 0,
+        "windows": 45
+      },
+      "slow": {
+        "accepted": 136,
+        "any_exact": 13,
+        "detected": 13,
+        "exact_groups": 26,
+        "expected": 2918,
+        "gaps": 110,
+        "groups": 26,
+        "verified": 136,
+        "windows": 252
+      },
+      "speed:16": {
+        "accepted": 76,
+        "any_exact": 4,
+        "detected": 5,
+        "exact_groups": 18,
+        "expected": 3339,
+        "gaps": 55,
+        "groups": 19,
+        "verified": 74,
+        "windows": 126,
+        "wrong_extent": 2
+      },
+      "speed:23": {
+        "accepted": 71,
+        "any_exact": 8,
+        "detected": 9,
+        "exact_groups": 18,
+        "expected": 4834,
+        "gaps": 50,
+        "groups": 20,
+        "verified": 69,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:31": {
+        "accepted": 297,
+        "any_exact": 9,
+        "detected": 10,
+        "exact_groups": 60,
+        "expected": 6533,
+        "gaps": 234,
+        "groups": 62,
+        "verified": 295,
+        "windows": 126,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "speed:43": {
+        "accepted": 68,
+        "any_exact": 6,
+        "detected": 6,
+        "exact_groups": 18,
+        "expected": 9079,
+        "gaps": 50,
+        "groups": 18,
+        "verified": 68,
+        "windows": 126
+      },
+      "speed:5": {
+        "accepted": 68,
+        "any_exact": 8,
+        "detected": 8,
+        "exact_groups": 12,
+        "expected": 1055,
+        "gaps": 56,
+        "groups": 12,
+        "verified": 68,
+        "windows": 126
+      },
+      "speed:55": {
+        "accepted": 10,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 11663,
+        "gaps": 6,
+        "groups": 4,
+        "verified": 10,
+        "windows": 126
+      },
+      "speed:68": {
+        "accepted": 46,
+        "any_exact": 1,
+        "detected": 1,
+        "exact_groups": 17,
+        "expected": 14330,
+        "gaps": 29,
+        "groups": 17,
+        "verified": 46,
+        "windows": 126
+      },
+      "speed:80": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 16882,
+        "windows": 126
+      },
+      "speed:9": {
+        "accepted": 68,
+        "any_exact": 5,
+        "detected": 5,
+        "exact_groups": 14,
+        "expected": 1863,
+        "gaps": 54,
+        "groups": 14,
+        "verified": 68,
+        "windows": 126
+      },
+      "timing:bug": {
+        "accepted": 26,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 9993,
+        "gaps": 18,
+        "groups": 8,
+        "verified": 25,
+        "windows": 189,
+        "wrong_symbol": 1
+      },
+      "timing:erratic": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 9931,
+        "windows": 189
+      },
+      "timing:free": {
+        "accepted": 364,
+        "any_exact": 14,
+        "detected": 14,
+        "exact_groups": 70,
+        "expected": 15595,
+        "gaps": 291,
+        "groups": 72,
+        "verified": 362,
+        "windows": 189,
+        "wrong_extent": 1,
+        "wrong_symbol": 1
+      },
+      "timing:hesitation": {
+        "accepted": 14,
+        "any_exact": 3,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 8232,
+        "gaps": 7,
+        "groups": 5,
+        "verified": 12,
+        "windows": 189,
+        "wrong_extent": 2
+      },
+      "timing:regular": {
+        "accepted": 290,
+        "any_exact": 21,
+        "detected": 22,
+        "exact_groups": 76,
+        "expected": 15629,
+        "gaps": 212,
+        "groups": 77,
+        "verified": 289,
+        "windows": 189,
+        "wrong_extent": 1
+      },
+      "timing:swing": {
+        "accepted": 10,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 4,
+        "expected": 10198,
+        "gaps": 6,
+        "groups": 4,
+        "verified": 10,
+        "windows": 189
+      },
+      "total": {
+        "accepted": 704,
+        "any_exact": 45,
+        "detected": 48,
+        "exact_groups": 161,
+        "expected": 69578,
+        "gaps": 534,
+        "groups": 166,
+        "verified": 698,
+        "windows": 1359,
+        "wrong_extent": 4,
+        "wrong_symbol": 2
+      },
+      "very-weak": {
+        "any_exact": 0,
+        "detected": 0,
+        "expected": 19823,
+        "windows": 324
+      },
+      "weak": {
+        "accepted": 76,
+        "any_exact": 9,
+        "detected": 9,
+        "exact_groups": 16,
+        "expected": 39730,
+        "gaps": 58,
+        "groups": 17,
+        "verified": 75,
+        "windows": 648,
+        "wrong_extent": 1
+      },
+      "weak-at-speed-extremes": {
+        "accepted": 40,
+        "any_exact": 4,
+        "detected": 4,
+        "exact_groups": 7,
+        "expected": 26116,
+        "gaps": 33,
+        "groups": 7,
+        "verified": 40,
+        "windows": 360
+      }
+    }
+  ],
+  "points": [
+    [
+      0.999,
+      0.999
+    ],
+    [
+      0.998,
+      0.997
+    ],
+    [
+      0.996,
+      0.995
+    ],
+    [
+      0.994,
+      0.993
+    ],
+    [
+      0.992,
+      0.99
+    ],
+    [
+      0.99,
+      0.985
+    ],
+    [
+      0.985,
+      0.98
+    ],
+    [
+      0.98,
+      0.98
+    ],
+    [
+      0.975,
+      0.975
+    ],
+    [
+      0.97,
+      0.97
+    ],
+    [
+      0.96,
+      0.96
+    ],
+    [
+      0.95,
+      0.95
+    ]
+  ],
+  "veto": "f4f1e4d4994ea4043f086c68aa32e3b47ab96bfe0c04dc30de253f0aaad53350"
+}
