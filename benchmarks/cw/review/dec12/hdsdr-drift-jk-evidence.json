@@ -1,0 +1,19 @@
+{
+  "parts": [
+    {
+      "asset": "hdsdr-drift-jk-evidence-01.zip",
+      "members": {
+        "hdsdr-drift-jk-read-lock.json": "4b34f4e6dc518a489cb8fa3187525922d58c3a70abbaddc0011c2a4f2a59f7a0",
+        "reader-j/reads.jsonl.gz": "5dd137cd742f8e743b011eb323d9cc3e716bc7c4c90715596ca7399fc3f1fb0c",
+        "reader-k/reads.jsonl.gz": "0cb9f68a08bc9d5368e50ea6e62ae9727ad52702a18aebb832e788d8bf3a2e63",
+        "swing-proposed.json": "c7e460c82568b50a05ed0dcf182dd82bcec45c3aa777b4577a5a917c61456ed1",
+        "swing-proposed.jsonl.gz": "44a844f93b45f74f9617c8084df3aa98c056b35d3062ee3e825003bb341e5d55",
+        "swing.json": "cd56e28a3267bd9a37991b07e9dcf63b4a92e8f80cafa27eb380c5d236564f01",
+        "swing.jsonl.gz": "2e6e4485df42dfb813b683afd08604052dc042144f6d0133dea3d6af8c01e260"
+      },
+      "sha256": "1965dc1bd87d988846631c4b2510c9f0650b760d68d9d29d18173fe5a7318764",
+      "size": 17752674
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
