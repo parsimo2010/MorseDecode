@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 from pathlib import Path
 
-from . import quiet_retest
+from . import integrated_review, quiet_retest
 from . import quiet_review as study
 from .adjudicate import open_db
 from .consensus import end, start
@@ -27,7 +27,13 @@ def confirmation(cfg):
 
 
 def verified(cfg):
+    if cfg == integrated_review.STUDY:
+        return integrated_review.verify_test()
     return quiet_retest.checked() if cfg == study.LOW else study.verified_model(cfg)
+
+
+def methods(cfg):
+    return integrated_review.methods() if cfg == integrated_review.STUDY else study.methods(cfg)
 
 
 def initialize(cfg, directory):
@@ -41,9 +47,16 @@ def initialize(cfg, directory):
 
 def reconcile(ident):
     duration, first, second = lookup(CONNECTION, ident)
-    row = study.quiet_features.review(first, second, duration, BLIND / (ident + ".wav"), STUDY.pair)
+    path = BLIND / (ident + ".wav")
+    if STUDY == integrated_review.STUDY:
+        row = integrated_review.review(first, second, duration, path)
+        kept = integrated_review.retained(row, PAIR)
+    else:
+        row = study.quiet_features.review(first, second, duration, path, STUDY.pair)
+        kept = (
+            quiet_retest.retained(row, PAIR) if STUDY == study.LOW else study.retained(STUDY, row, PAIR)
+        )
     row["attempts"] = [len(first["chars"]), len(second["chars"])]
-    kept = quiet_retest.retained(row, PAIR) if STUDY == study.LOW else study.retained(STUDY, row, PAIR)
     return row, kept
 
 
@@ -82,7 +95,7 @@ def process(cfg, work, pack, reader_root, workers):
         name=pack,
         reader_lock=digest(lock),
         items=len(ids),
-        methods=study.methods(cfg),
+        methods=methods(cfg),
         coordinator=digest(Path(__file__)),
         confirmation=digest(confirmation(cfg)),
     )
@@ -113,7 +126,7 @@ def check_data(cfg, work, pack, archived):
         if (
             data["name"] != pack
             or data["reader_lock"] != digest(lock)
-            or data["methods"] != study.methods(cfg)
+            or data["methods"] != methods(cfg)
             or data["coordinator"] != digest(Path(__file__))
             or data["confirmation"] != digest(confirmation(cfg))
             or not data["items"] == data["totals"]["windows"] == meta["channels"]
@@ -254,9 +267,10 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--readers", type=Path)
-    parser.add_argument("--pair", choices=study.STUDIES, default="yz")
+    studies = {**study.STUDIES, "mn": integrated_review.STUDY}
+    parser.add_argument("--pair", choices=studies, default="yz")
     options = parser.parse_args()
-    cfg = study.STUDIES[options.pair]
+    cfg = studies[options.pair]
     if len(set(options.packs)) != len(options.packs):
         parser.error("Duplicate survey pack")
     if options.action == "judge":

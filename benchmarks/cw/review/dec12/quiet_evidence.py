@@ -49,7 +49,15 @@ def method_files(cfg, work, registry):
                     raise ValueError("Expected reader source only")
                 if not member.endswith("/"):
                     check(folder / "frozen" / member, hashlib.sha256(z.read(member)).hexdigest())
-        entries = [path, folder / "evaluation.md", folder / "evaluation.json"]
+        entries = [path]
+        if "evaluation" in method:
+            for filename, stamp in method["evaluation"].items():
+                if Path(filename).name != filename or Path(filename).suffix not in {".md", ".json"}:
+                    raise ValueError("Expected evaluation files in the reader directory")
+                check(folder / filename, stamp)
+                entries.append(folder / filename)
+        else:
+            entries.extend([folder / "evaluation.md", folder / "evaluation.json"])
         if label == "z":
             entries.append(folder / "RUN.md")
         if label == "y":
@@ -59,10 +67,12 @@ def method_files(cfg, work, registry):
     return sources
 
 
-def trial_files(cfg, work, registry):
+def trial_files(cfg, work, registry, *, expected=None):
     dev = load_json(cfg.development)
     test = load_json(cfg.confirmation)
-    if any(test[k] != v for k, v in study.settings(cfg).items()):
+    if expected is None:
+        expected = study.settings(cfg)
+    if any(test[k] != v for k, v in expected.items()):
         raise ValueError("Unregistered check")
     if bool(test["passed"]) != study.eligible(study.minimum(test["measurements"]["retained"])):
         raise ValueError("Invalid verdict")
@@ -114,12 +124,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
     p.add_argument("assets", type=Path)
-    p.add_argument("--pair", choices=study.STUDIES, default="yz")
+    p.add_argument("--pair", choices=[*study.STUDIES, "mn"], default="yz")
     a = p.parse_args()
-    cfg = study.STUDIES[a.pair]
+    expected = None
+    if a.pair == "mn":
+        from .integrated_review import STUDY, settings
+
+        cfg = STUDY
+        expected = settings()
+    else:
+        cfg = study.STUDIES[a.pair]
     registry = load_json(ROOT / f"{cfg.name}-methods.json")
     src = method_files(cfg, a.work, registry)
-    controls = trial_files(cfg, a.work, registry)
+    controls = trial_files(cfg, a.work, registry, expected=expected)
     parts = [
         write_part(a.assets / f"review-cw-readers-{cfg.pair}.zip", src),
         write_part(a.assets / f"review-cw-{cfg.pair}-calibration.zip", controls),

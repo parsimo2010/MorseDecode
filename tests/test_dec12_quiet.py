@@ -163,3 +163,34 @@ def test_followup_interruptions():
     scores = [0.99] * 4
     assert truncate(keys, scores) == [0.99, 0.0, 0.0, 0.99]
     assert scores == [0.99] * 4
+
+
+def test_low_power_support_and_independent_witness(tmp_path):
+    from copy import deepcopy
+
+    from benchmarks.cw.review.dec12 import integrated_review as ir
+
+    path = tmp_path / "pulse.wav"
+    a = keyed(path, db=-5, dit=0.15)
+    b = deepcopy(a)
+    row = ir.review(a, b, 10, path)
+    assert len(row["agreed"]) == 1
+    assert row["agreed"][0]["readers"] == "mn"
+    assert row["agreed"][0]["text"] == "KYNR"
+    assert all(np.isfinite(x["support_focus_min"]) for x in row["measurements"][0])
+    b["chars"][2]["ok"] = False
+    split = ir.review(a, b, 10, path)
+    assert [k["symbol"] for r in split["agreed"] for k in r["keys"]] == ["K", "Y"]
+
+
+def test_low_power_comparison_is_separate():
+    from benchmarks.cw.review.dec12 import integrated_review as ir
+    from benchmarks.cw.review.dec12 import quiet_field as judge
+
+    assert len(ir.POINTS) == len(study.POINTS) + 4
+    assert judge.methods(study.HAND) == study.methods(study.HAND)
+    assert judge.methods(study.LOW) == study.methods(study.LOW)
+    assert judge.methods(ir.STUDY) == ir.methods()
+    assert judge.verified(study.LOW)[1]
+    for setting in (study.HAND, study.LOW, ir.STUDY):
+        assert setting.start + 6 * study.N <= setting.test or setting.test + 2 * study.N <= setting.start

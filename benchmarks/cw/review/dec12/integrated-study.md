@@ -1,0 +1,13 @@
+# Independent low-speed integration study
+
+## Purpose
+
+The [low-power comparison](quiet-results.md) established poor recall on difficult simulated audio at −5 and −8 dB, even with a channel already tuned. M and N are new independent readers. Each works on anonymous audio, has the review instructions, and may develop independent methods on separate self-generated simulations. Neither has access to the other's readings or the answers. Prior field proposals and CWformer are excluded. Require deterministic reproduction from the sealed reader sources and separate, complete attempts including their own confidence for every waveform.
+
+Use the two literal readings only where both mark themselves confident. Preserve agreement on every dot and dash and compatible measured mark boundaries. Measure the central tone, key-up valleys and local change using a longer integration at the slower speeds. Test the presence of each pulse against neighboring silence, measure support on its two halves and compare its boundaries with nearby shifted fits. Retain the slower reader time scale independently of receiver tuning. A trained veto can split an agreement or reject it. It cannot create text. Stop at every disputed or word gap and at any gap longer than 4.6 local dots. Require at least two complete agreeing symbols spanning at least five pulses and both element sizes. Short runs need additional physical support.
+
+## Evidence required
+
+Use six full [cycles](reader_controls.py) starting at 1147453 for fitting and calibration. Reserve both full cycles starting at 1168397 for confirmation. The first five cycles fit two rejection models for timed symbols and gaps. Use the sixth cycle to select from the eight pairs of thresholds in the [low-power study](quiet-study.md) and four stricter settings. Require 99.8% correct accepted timed keys, at most 0.25% wrong gaps, zero skipped intermediate symbols and no detections on negative controls. Rank eligible points by the [timing score](timing_extension.py) plus ten votes for each verified key at −5 dB or below, using the earlier stricter point on ties. Reject the comparison if no setting qualifies.
+
+Lock both methods, model, choice and calibration hashes before opening confirmation. Require 99.6% correct accepted timed keys, at most 0.5% wrong gaps, zero intermediate skipped keys and no detections on the 450 negative controls. Require 99% timed precision at or below 1 dB if any such observations survive. Report −5 and −8 dB separately, including complete misses. If successful, read all five HDSDR packs, archive both independent attempts and the reasons for rejected groups, remove duplicate transmissions and inspect a blind draw from the remaining training material.
