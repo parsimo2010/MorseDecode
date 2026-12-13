@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot10": {
+        "3": "6463c5517274713016bff4f1d35197f9ea78d3bf726d8328938cafbde5533599",
+        "4": "b0d34b52cb413d6d464bc3e5eac07a5d753531160fc76112458e739ce6ab005e",
+    },
     "spot9": {
         "1": "9266d2ac5818d87ea9522b61ba4a1b04bd17a5cb4be8e04f15b1c21783fb1a03",
         "2": "f8be83cf50b4ec12431aecd4c0ab368780c3e7cdbbd16e12615574daface43a6",
@@ -39,6 +43,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot10": "a9d0c2c973fd097bb84922abc76988a149da1fb6c9dad761b3a59fbb739382ef",
     "spot9": "622d10eb7ffc539e21a32fe71ff6eb364f831dae0b97689096dc148487d9cc47",
     "spot8": "be2f3a80f6ccdd6b3d4152714d128f4a911ea6942f42d83b295317565d7e62d1",
     "spot7": "da71b597f479c2ebe2fb350f692603ef23f41b667b6eb4bc2c48c4f5f334aa49",

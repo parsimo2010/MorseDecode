@@ -203,6 +203,7 @@ def audit_stages(names):
         ("wide", ["spot7"]),
         ("wide-sweeps", ["spot8"]),
         ("hdsdr-burst", ["spot9"]),
+        ("historical-extra", ["spot10"]),
     ]
     return cumulative_stages(names, rounds)
 

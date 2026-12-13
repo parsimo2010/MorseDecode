@@ -1,0 +1,159 @@
+{
+  "catalog": "78dce2e257e6b8104e2862558d27170bb3c3a3c4adbb22578c7b1e7a4567fa90",
+  "checked": 1139,
+  "evidence": "128788f83be8fe7aa654f883f2215a8a3babd0478c349d90c87d4f81b7f555bc",
+  "flags": [
+    {
+      "contrast_db": 10.64,
+      "correlation": -0.4042,
+      "delta": -74.91,
+      "flag": true,
+      "id": "r12-85de62d75c14dcab400d",
+      "relative_db": 2.08,
+      "split": "train"
+    },
+    {
+      "contrast_db": 17.64,
+      "correlation": -0.4886,
+      "delta": -74.96,
+      "flag": true,
+      "id": "r12-773eb99db863d75d13fb",
+      "relative_db": 3.46,
+      "split": "train"
+    }
+  ],
+  "ledger": "a841d2a9571983f34a395ca9d269a5efbc9cbcd94c07a89dd11e8e137bb8e5dd",
+  "report": {
+    "test": {
+      "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+        "clips": 34,
+        "competing-peak": 1,
+        "deep": 1,
+        "frames": 470105,
+        "low-snr": 22,
+        "nearby-carrier": 1,
+        "primary": 33,
+        "symbols": 72,
+        "unclassified": 11
+      }
+    },
+    "train": {
+      "2127534b588722e4b9c1be1eea470774ea8c22afd717aae9694ada5183e87cb8": {
+        "clips": 3,
+        "frames": 40066,
+        "primary": 3,
+        "symbols": 6,
+        "unclassified": 3
+      },
+      "2f23e0560d6424f92e44539a26f1fef7c8b09f51276f7827f4e0fdea8015f2a6": {
+        "clips": 3,
+        "frames": 66960,
+        "low-snr": 3,
+        "primary": 3,
+        "symbols": 8
+      },
+      "2f9cc6e431ef622bc9af07bae8f52cdc443f4d5060f0c9f0db8e2e81efa9a720": {
+        "clips": 90,
+        "deep": 16,
+        "frames": 922363,
+        "low-snr": 16,
+        "nearby-carrier": 6,
+        "primary": 73,
+        "stronger-neighbour": 2,
+        "symbols": 202,
+        "transient": 1,
+        "unclassified": 68,
+        "varying-level": 4
+      },
+      "4d66a49c12c24ec09fbf66c26668ae900749cb93e443b290c88eda50ec137efc": {
+        "clips": 70,
+        "deep": 15,
+        "frames": 850624,
+        "low-snr": 19,
+        "primary": 55,
+        "symbols": 218,
+        "unclassified": 49,
+        "varying-level": 2
+      },
+      "4f034931a6eef628b68c78d48fb1071bb227d94d94e4a52e0a670847fc2aca8d": {
+        "clips": 150,
+        "competing-peak": 1,
+        "deep": 11,
+        "fast": 2,
+        "frames": 1441200,
+        "low-snr": 82,
+        "nearby-carrier": 17,
+        "primary": 139,
+        "stronger-neighbour": 7,
+        "symbols": 338,
+        "unclassified": 59
+      },
+      "5150cc378264b8e2da0a691c0101ee80e7ff0b3348ac0afa4119022adb1f3286": {
+        "clips": 106,
+        "competing-peak": 2,
+        "deep": 7,
+        "fast": 3,
+        "frames": 1020937,
+        "low-snr": 41,
+        "nearby-carrier": 9,
+        "primary": 99,
+        "stronger-neighbour": 6,
+        "symbols": 258,
+        "unclassified": 61,
+        "uneven-elements": 1
+      },
+      "aa50fb94789580c05c6b77c63431d413b8a83755e72a98a072f3da5c23c37433": {
+        "clips": 334,
+        "competing-peak": 3,
+        "deep": 14,
+        "fast": 4,
+        "frames": 3203462,
+        "low-snr": 160,
+        "nearby-carrier": 37,
+        "primary": 320,
+        "stronger-neighbour": 15,
+        "symbols": 774,
+        "unclassified": 146,
+        "uneven-elements": 1
+      },
+      "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4": {
+        "clips": 166,
+        "deep": 7,
+        "fast": 9,
+        "frames": 2476423,
+        "low-snr": 54,
+        "nearby-carrier": 5,
+        "primary": 159,
+        "symbols": 362,
+        "unclassified": 94,
+        "varying-level": 5
+      },
+      "bdf1661c3563ca82653e3b3c6278156c91d8cbdee584a784d199590e926b8bd0": {
+        "clips": 129,
+        "competing-peak": 1,
+        "deep": 8,
+        "frames": 1270450,
+        "low-snr": 75,
+        "nearby-carrier": 12,
+        "primary": 121,
+        "stronger-neighbour": 6,
+        "symbols": 296,
+        "unclassified": 47
+      }
+    },
+    "valid": {
+      "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd": {
+        "clips": 54,
+        "deep": 8,
+        "frames": 827532,
+        "low-snr": 10,
+        "nearby-carrier": 2,
+        "primary": 46,
+        "symbols": 119,
+        "unclassified": 40,
+        "uneven-elements": 1,
+        "varying-level": 1
+      }
+    }
+  }
+}

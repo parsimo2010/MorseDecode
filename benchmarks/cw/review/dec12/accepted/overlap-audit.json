@@ -375,6 +375,70 @@
         "keys": 143
       }
     },
+    "historical-extra-selected": {
+      "by_source": {
+        "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
+          "clips": 34,
+          "images": 0,
+          "keys": 72
+        },
+        "2127534b588722e4b9c1be1eea470774ea8c22afd717aae9694ada5183e87cb8": {
+          "clips": 3,
+          "images": 0,
+          "keys": 6
+        },
+        "2f23e0560d6424f92e44539a26f1fef7c8b09f51276f7827f4e0fdea8015f2a6": {
+          "clips": 3,
+          "images": 0,
+          "keys": 8
+        },
+        "2f9cc6e431ef622bc9af07bae8f52cdc443f4d5060f0c9f0db8e2e81efa9a720": {
+          "clips": 90,
+          "images": 0,
+          "keys": 202
+        },
+        "4d66a49c12c24ec09fbf66c26668ae900749cb93e443b290c88eda50ec137efc": {
+          "clips": 70,
+          "images": 0,
+          "keys": 218
+        },
+        "4f034931a6eef628b68c78d48fb1071bb227d94d94e4a52e0a670847fc2aca8d": {
+          "clips": 150,
+          "images": 0,
+          "keys": 338
+        },
+        "5150cc378264b8e2da0a691c0101ee80e7ff0b3348ac0afa4119022adb1f3286": {
+          "clips": 106,
+          "images": 0,
+          "keys": 258
+        },
+        "aa50fb94789580c05c6b77c63431d413b8a83755e72a98a072f3da5c23c37433": {
+          "clips": 334,
+          "images": 0,
+          "keys": 774
+        },
+        "b3215c5ae23473bb014541c8edb9322c641e60aaa392ab09f8fcdaec4e29d3a4": {
+          "clips": 166,
+          "images": 0,
+          "keys": 362
+        },
+        "bdf1661c3563ca82653e3b3c6278156c91d8cbdee584a784d199590e926b8bd0": {
+          "clips": 129,
+          "images": 0,
+          "keys": 296
+        },
+        "f554c3eafae6f617b22a23ba6ef6b5476d228d1ec1382e7a68e629dbb95b1ebd": {
+          "clips": 54,
+          "images": 0,
+          "keys": 119
+        }
+      },
+      "choices": "268f8101eab4acebfa6fe51ec9d789711e6356d4f655bc3431f8bc25ac35a47e",
+      "counts": {
+        "clips": 1139,
+        "keys": 2653
+      }
+    },
     "historical-selected": {
       "by_source": {
         "0cc40ca0a4a88ccf34d5f911716a1a0beff5641cdb80dcb926a60f083dc05c73": {
