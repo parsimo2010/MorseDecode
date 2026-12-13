@@ -9,6 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
 from pathlib import Path
 
+from . import quiet_retest
 from . import quiet_review as study
 from .adjudicate import open_db
 from .consensus import end, start
@@ -21,12 +22,20 @@ from .resolve import folder, history, index_prior, load_json, select
 from .survey import RATE, ROOT, digest
 
 
+def confirmation(cfg):
+    return quiet_retest.CHECK if cfg == study.LOW else cfg.confirmation
+
+
+def verified(cfg):
+    return quiet_retest.checked() if cfg == study.LOW else study.verified_model(cfg)
+
+
 def initialize(cfg, directory):
     global BLIND, CONNECTION, PAIR, STUDY
     CONNECTION = open_db(directory / f"frozen-{cfg.pair}.sqlite3")
     CONNECTION.execute("PRAGMA cache_size=-20000")
     BLIND = directory / "blind/audio"
-    PAIR = study.verified_model(cfg)
+    PAIR = verified(cfg)
     STUDY = cfg
 
 
@@ -34,7 +43,8 @@ def reconcile(ident):
     duration, first, second = lookup(CONNECTION, ident)
     row = study.quiet_features.review(first, second, duration, BLIND / (ident + ".wav"), STUDY.pair)
     row["attempts"] = [len(first["chars"]), len(second["chars"])]
-    return row, study.retained(STUDY, row, PAIR)
+    kept = quiet_retest.retained(row, PAIR) if STUDY == study.LOW else study.retained(STUDY, row, PAIR)
+    return row, kept
 
 
 def locks(cfg, work, name):
@@ -55,7 +65,7 @@ def output_paths(cfg, directory):
 def process(cfg, work, pack, reader_root, workers):
     # Do not compare the private reads, label any file, or invoke a confidence
     # model until the entire fixed control experiment has passed.
-    study.verified_model(cfg)
+    verified(cfg)
     directory, lock, _ = locks(cfg, work, pack)
     readers(
         argparse.Namespace(name=pack, out=work, pair=cfg.pair, reads=inputs(reader_root, pack, cfg.pair))
@@ -74,7 +84,7 @@ def process(cfg, work, pack, reader_root, workers):
         items=len(ids),
         methods=study.methods(cfg),
         coordinator=digest(Path(__file__)),
-        confirmation=digest(cfg.confirmation),
+        confirmation=digest(confirmation(cfg)),
     )
     write(
         directory / f"{cfg.name}-proposed.json",
@@ -105,7 +115,7 @@ def check_data(cfg, work, pack, archived):
             or data["reader_lock"] != digest(lock)
             or data["methods"] != study.methods(cfg)
             or data["coordinator"] != digest(Path(__file__))
-            or data["confirmation"] != digest(cfg.confirmation)
+            or data["confirmation"] != digest(confirmation(cfg))
             or not data["items"] == data["totals"]["windows"] == meta["channels"]
         ):
             raise ValueError("Unsealed decisions")
@@ -128,7 +138,7 @@ def check_data(cfg, work, pack, archived):
 
 def archive(cfg, work, pack, reader_root, assets):
     directory, lock, manifest = locks(cfg, work, pack)
-    study.verified_model(cfg)
+    verified(cfg)
     check_data(cfg, work, pack, False)
     meta = load_json(lock)
     paths = [lock]
@@ -208,7 +218,7 @@ def index(cfg, db, work, pack):
 
 
 def resolve(cfg, args):
-    study.verified_model(cfg)
+    verified(cfg)
     args.out.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(args.out / "witnesses.sqlite3")) as db:
         db.execute("PRAGMA cache_size=-200000")

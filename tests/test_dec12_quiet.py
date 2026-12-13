@@ -151,3 +151,15 @@ def test_hand_and_weak_priorities():
     b["very-weak"]["verified"] = 80
     assert study.choose(study.HAND, [b, a]) == 1
     assert study.choose(study.LOW, [b, a]) == 0
+
+
+def test_followup_interruptions():
+    from benchmarks.cw.review.dec12.quiet_retest import truncate
+
+    keys = [
+        dict(unit=0.06, marks=[[t, t + 0.06]], space=s)
+        for t, s in [(0.0, False), (0.24, True), (0.49, False), (0.99, False)]
+    ]
+    scores = [0.99] * 4
+    assert truncate(keys, scores) == [0.99, 0.0, 0.0, 0.99]
+    assert scores == [0.99] * 4
