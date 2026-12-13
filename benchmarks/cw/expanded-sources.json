@@ -104,12 +104,19 @@
       "path": "review/dec12/accepted/historical-faint-catalog.jsonl.gz",
       "recordings": 1158,
       "sha256": "7ef06c4b7be31d47c2e18d37d8280a48d958a7163ed468a00610778edf74dd82"
+    },
+    {
+      "clips": 661,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/historical-timing-catalog.jsonl.gz",
+      "recordings": 537,
+      "sha256": "f0b5c5d5f13faa36e9bfdc2573c401991158048c605532950c41c732fecfc8ea"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 233,
-    "path": "review/dec12/spot14/withhold.json",
-    "sha256": "3ac2dc1a91365190476d7acba7c03eb3e57d159638dd14c635b5999d73a86b91"
+    "clips": 252,
+    "path": "review/dec12/spot15/withhold.json",
+    "sha256": "f0f04aee6ce2b17756fe1db738fd2977778a397368289266a260ef017bd705a5"
   }
 }

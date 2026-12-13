@@ -1,0 +1,159 @@
+{
+  "results": {
+    "local": {
+      "counts": {
+        "checked": 661,
+        "possible": 13,
+        "strong": 5,
+        "three_marks": 661
+      },
+      "examples": [
+        {
+          "contrast_db": 11.45,
+          "delta_hz": -153.87,
+          "gap_fraction": 0.8333,
+          "id": "r12-e69b6e853053d56e9acc",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -5.36,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.9,
+          "delta_hz": -134.26,
+          "gap_fraction": 0.8571,
+          "id": "r12-2410dcc914bbd9d0e954",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -8.01,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 10.57,
+          "delta_hz": -139.5,
+          "gap_fraction": 1.0,
+          "id": "r12-b8276280e6632228c058",
+          "mark_fraction": 1.0,
+          "marks": 5,
+          "relative_db": -8.23,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.4,
+          "delta_hz": 143.62,
+          "gap_fraction": 1.0,
+          "id": "r12-95aa2aa2ce38f8b19f7c",
+          "mark_fraction": 1.0,
+          "marks": 5,
+          "relative_db": -8.9,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.56,
+          "delta_hz": 198.48,
+          "gap_fraction": 1.0,
+          "id": "r12-35b8544c578350f7a8f4",
+          "mark_fraction": 0.875,
+          "marks": 8,
+          "relative_db": -7.39,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.23,
+          "delta_hz": 222.83,
+          "gap_fraction": 0.8333,
+          "id": "r12-f9f5080ef5d0d3e9e8b9",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -8.55,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 6.36,
+          "delta_hz": -138.19,
+          "gap_fraction": 0.8,
+          "id": "r12-957070b78da516f0cb97",
+          "mark_fraction": 0.8333,
+          "marks": 6,
+          "relative_db": -9.01,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.89,
+          "delta_hz": -200.09,
+          "gap_fraction": 1.0,
+          "id": "r12-397703b804a368eba72a",
+          "mark_fraction": 1.0,
+          "marks": 5,
+          "relative_db": -7.11,
+          "trigger": true,
+          "width": 68
+        },
+        {
+          "contrast_db": 11.25,
+          "delta_hz": -106.3,
+          "gap_fraction": 1.0,
+          "id": "r12-703f7b046b2cfb77a9c6",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -7.87,
+          "trigger": true,
+          "width": 160
+        },
+        {
+          "contrast_db": 8.44,
+          "delta_hz": -137.67,
+          "gap_fraction": 0.75,
+          "id": "r12-8be91847fd7fe949bf55",
+          "mark_fraction": 0.8,
+          "marks": 5,
+          "relative_db": -7.54,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.78,
+          "delta_hz": 65.82,
+          "gap_fraction": 0.75,
+          "id": "r12-b1c8acbf2f199b3c755f",
+          "mark_fraction": 0.8889,
+          "marks": 9,
+          "relative_db": -6.08,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.17,
+          "delta_hz": 112.5,
+          "gap_fraction": 0.8333,
+          "id": "r12-6f13656adf24e917a758",
+          "mark_fraction": 0.8571,
+          "marks": 7,
+          "relative_db": -8.01,
+          "trigger": false,
+          "width": 160
+        },
+        {
+          "contrast_db": 7.89,
+          "delta_hz": -121.87,
+          "gap_fraction": 0.8571,
+          "id": "r12-31103a0c696335285ab3",
+          "mark_fraction": 0.75,
+          "marks": 8,
+          "relative_db": -8.18,
+          "trigger": false,
+          "width": 160
+        }
+      ],
+      "lock": "b0b67053ba5b66ea853367c419c3f5baac91a65d2770d4b0e1e9dcb06b494f5a"
+    }
+  },
+  "script": "d844287d37566a452b88c2966ce9ec4d39fec88a11e46224f1c2f37aeba10704"
+}

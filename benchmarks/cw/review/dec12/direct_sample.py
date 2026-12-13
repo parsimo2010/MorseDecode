@@ -48,6 +48,12 @@ def draw(folder, count, seed, below=None):
         if report["catalog"] != digest(catalog):
             raise ValueError("Screen and survey differ")
         flags = {r["id"] for r in report["flags"]}
+    fast = folder / "fast-context.json"
+    if fast.is_file():
+        results = load_json(fast)
+        if results["screen"] != digest(folder / "fast.json"):
+            raise ValueError("Fast alternation evidence mismatch")
+        flags.update(r["id"] for r in results["results"]["local"]["observations"] if r["priority"])
     pools = defaultdict(list)
     required = {}
     for r in read_line(catalog):
@@ -90,6 +96,8 @@ def draw(folder, count, seed, below=None):
         clips=sorted(result),
         groups=result,
     )
+    if fast.is_file():
+        audit.update(fast_context=digest(fast))
     if below is not None:
         audit.update(include_all_at_or_below_db=below, required=len(required))
     return audit

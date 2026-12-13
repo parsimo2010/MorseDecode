@@ -1,0 +1,12 @@
+{
+  "catalog": "f0b5c5d5f13faa36e9bfdc2573c401991158048c605532950c41c732fecfc8ea",
+  "files": [
+    {
+      "asset": "historical-timing-audio-001.zip",
+      "count": 661,
+      "sha256": "f0a973fc85071cff892e60fe13eb61ef45353c6aea159046746cdb18c6674151",
+      "size": 15255099
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

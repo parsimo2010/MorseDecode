@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot15": {
+        "cc": "e5d400bf7172bd16c009d6bcfa3a37a8ca77cc8831e5ed366dc8ca865836eaf3",
+        "dd": "a731a143d89c127205fbd2ae28005bc8800fd4bb32d4915bad634aa538c1329d",
+    },
     "spot14": {
         "aa": "b7cc6e0e324df18064f60f29d6247d6895a2bceeefedc0c7f087d1929593b75a",
         "bb": "5e4ac43a4f0e7cbf983f0558d26942d024372f3992aa3904d9a6e0b9d3885001",
@@ -59,6 +63,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot15": "a2e9b79c21d29d5ec6b5ecdfa8d0ca7b503037a58adbe606e744eedff1d26feb",
     "spot14": "e347575fa667a0f18bda79727682977fb84632065020d085768bfa46a83e6353",
     "spot13": "2fc32e044043403f4714add8930053d7de455e1b20d2c18c17c0faf6d23cd75c",
     "spot12": "27ed3aab068a1acf3f9d38b2c3d8ef00a8d7b98eac9e73195ebb4c78fb41d605",
@@ -73,6 +78,12 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-648c5ddfa80056522387": "Faint taps at 1025 and 1170 ms change two possible groups and the 181 ms pause does not resolve the word boundary.",
+    "r12-397703b804a368eba72a": "Both observers identify complementary 500 and 700 Hz switching at 10 ms boundaries including the short holes. Withhold as probable FSK.",
+    "r12-1084a8bb829aaf5dd19a": "Both readings find a six-unit pause between the digit and four dots, supporting a word break absent from the initial text.",
+    "r12-bf595577580bfdfb540d": "Three short taps versus a null across a longer dash change the second group. The separator and BT share a code, but Q is also proposed.",
+    "r12-885bc6eff3b8a11c10f6": "An ambiguous tap near 230 ms fills the second slot of a five-dot group. Its phase reverses so neither interpretation is reliable.",
+    "r12-ed18853c4fb26e58e51f": "Weak aligned tap at 305 ms may complete a G after the two long marks. The word split depends on its inclusion.",
     "r12-13ef904df651bc5b17aa": "Both direct copies hear separate weak rises through the first group where the longer interpretation would require one sustained mark. A brief depression at 785 to 825 ms and a possible split near 1725 ms leave both groups uncertain.",
     "r12-9afced4192e76692c680": "A 200 ms break after the first 37 ms mark measures about 5.5 units. Both rechecks favor a word break and one flags ambiguity.",
     "r12-cc0db82e1a2c18ac5af6": "The 569–654 ms hold stays in phase at 700 Hz across a brief dip once the 642–645 Hz interference is separated. Both rechecks favor a single long mark where the initial copy split it.",

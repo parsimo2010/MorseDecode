@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "historical-timing-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "366e42b3c198d437b218dde364b86ec05e6d3a0393d129b1ea78dddbe3f600e7",
+        "overlaps.jsonl.gz": "a82773baf7a43569d52c439f5a1c2a655af8458e199a9f9f161f75bc7a491c85",
+        "screen.json": "bc36d174df0ab298d9053cf1859366f762ac2042526f8813172236e18c0d873c",
+        "screen.jsonl.gz": "e6e8aae30b58936c9ed6018a9ee199064825e67e6568d44f607eb0782dbc4590",
+        "summary.json": "f4662896f88c449e6a6ceae601147bf5e7900fae4fbbdf300cfbafbfb4c053bc"
+      },
+      "sha256": "f0cacf1fdf0f30af0c997f267de715b30a00786e07336c2725fabe9751d0355d",
+      "size": 1661821
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
