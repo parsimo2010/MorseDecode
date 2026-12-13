@@ -1,0 +1,26 @@
+{
+  "parts": [
+    {
+      "asset": "expanded-database.zip",
+      "members": {
+        "corpus.sqlite3": "20dcf0720ffb77b2e806625cdbe47da784c4e0da7d03bc076bb775515f16ec96",
+        "inputs.jsonl": "5b3de2df1f62c4dd825fa520633d8d9d4ba111d3c06fea8a6b64b193f7ab48f1",
+        "verified.json": "e6268c0cff4248cbdff779988d704717cc59f6c6240f03b02eb62c55ec4cfe5e"
+      },
+      "sha256": "9186dadd7d530efd4813f70dcb224ddc408805dcd1e890f175afc9ba89f4a19a",
+      "size": 35781277
+    }
+  ],
+  "tag": "cw-survey-20261212",
+  "verified": {
+    "catalog": "50dce953d97cd8a88f5065463fb5f14f4feab6ba8a9b08e3df7c55378095f9c4",
+    "db": "20dcf0720ffb77b2e806625cdbe47da784c4e0da7d03bc076bb775515f16ec96",
+    "index": "03e0dd81ec71f4ccd9ea6b4f6b9a8561c9543b38c08d7232cceae95866e56a03",
+    "inputs": "5b3de2df1f62c4dd825fa520633d8d9d4ba111d3c06fea8a6b64b193f7ab48f1",
+    "rows": {
+      "clip_measurements": 131740,
+      "clips": 131740,
+      "recordings": 62121
+    }
+  }
+}

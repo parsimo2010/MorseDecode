@@ -1,5 +1,7 @@
 # CW recording benchmark
 
+The [December 2026 expansion](review/dec12/README.md) adds a 131,740-clip local benchmark and a 224,222-clip catalog with externally sourced references. Both include the 7,740 original cases. Use the [release databases](https://github.com/parsimo2010/MorseDecode/releases/tag/cw-survey-20261212) or the multipart catalogs. The original catalog remains available for earlier comparisons.
+
 Each WAV contains one reviewed passage in mono 8 kHz, 16-bit PCM audio. The catalog records its reference text, sample rate, source-file SHA-256, sample bounds and clip PCM SHA-256, plus receiver, UTC time and frequency where available. The field catalog has 7,740 clips. A separate synthetic catalog contains 516 controlled derivatives. The original 242 field clips include 95 from ten WebSDR recordings, 141 from 42 Gqrx channels, and six from CC0 practice and off-air sources. The first 33 clips came from the Northern Utah WebSDR. [Catalog](corpus.json) · [WAV files](audio) · [CC0 sources and review](public-audio.md) · [Utah morning transcripts and exclusions](../../docs/utah-morning.md) · [Earlier Utah transcripts](../../docs/utah-websdr.md)
 
 ## December 6 Gqrx and 20 m HDSDR review
