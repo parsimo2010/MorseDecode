@@ -1,0 +1,22 @@
+{
+  "survey": "deep",
+  "passes": [
+    "b6309deb4ad7a22da4d4248842a69d02e91f1d7ff26a925080e737d1193872b0",
+    "2507ff4684a311f9a1e2951638a45642b67bddd644166dccefd74d211b5d9fbf"
+  ],
+  "readers": "jk",
+  "channels": 206563,
+  "ids_sha256": "de8815ed70dfbc5bf4c3104df03a329f6e555a03875b9cc2abf906a5fd3131d1",
+  "observations": [
+    {
+      "windows": 206563,
+      "keys": 328789,
+      "credible": 145628
+    },
+    {
+      "windows": 206563,
+      "keys": 779114,
+      "credible": 47109
+    }
+  ]
+}
