@@ -112,3 +112,42 @@ def test_complete_coverage_and_precision_are_required():
         x = deepcopy(data)
         x[group][key] = value
         assert not acceptable(x, False)
+
+
+def test_joint_literal_witnesses(tmp_path):
+    from benchmarks.cw.review.dec12.joint_field import supported
+
+    path, duration, copies = signal(tmp_path)
+    for i, r in enumerate(copies):
+        r["chars"][i % 3]["ok"] = False
+    group = assess((path, duration, copies))["agreed"][0]
+    assert supported(group)
+    assert len(set(k["pair"] for k in group["keys"])) > 1
+    for slot, value in (("pair", "tt"), ("certain", "g"), ("b", 999)):
+        invalid = deepcopy(group)
+        invalid["keys"][0][slot] = value
+        assert not supported(invalid)
+    group["witnesses"].pop()
+    assert not supported(group)
+
+
+def test_joint_rejects_missing_and_mixed_reads(tmp_path):
+    import gzip
+    import json
+
+    from benchmarks.cw.review.dec12.joint_field import observations
+
+    def example(path, ids):
+        with gzip.open(path, "wb") as f:
+            for ident in ids:
+                f.write(json.dumps(dict(id=ident)).encode() + b"\n")
+        return path
+
+    a = example(tmp_path / "left", "abc")
+    durations = dict(a=10, b=None, c=12)
+    rows = list(observations([a, a], durations, tmp_path))
+    assert [(p.name, d) for p, d, _ in rows] == [("a.wav", 10), ("c.wav", 12)]
+    for wrong in ("ac", "ab", "abcd", "bac", "aac"):
+        b = example(tmp_path / "right", wrong)
+        with pytest.raises(ValueError):
+            list(observations([a, b], durations, tmp_path))

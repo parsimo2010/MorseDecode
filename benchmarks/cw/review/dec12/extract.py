@@ -239,6 +239,10 @@ def annotate(job):
                 unfiltered_group=row["unfiltered_group"],
             )
             notes[-1]["indices_pair"] = notes[-1].pop("indices_ab")
+            if any("positions" in k for k in row["keys"]):
+                notes[-1]["reader_pairs"] = [k["pair"] for k in row["keys"]]
+                notes[-1]["reader_indices"] = [k["positions"] for k in row["keys"]]
+                notes[-1]["reader_certain"] = [k["certain"] for k in row["keys"]]
     benchmark.validate(dict(version=1, recordings=[r]))
     return r, notes
 
