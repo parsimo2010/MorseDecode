@@ -1,0 +1,24 @@
+{
+  "survey": "transient",
+  "passes": [
+    "f4d49cbcc69e3e94d6b24f108cbba4ef83d81a0dc6e6b6c76b9a199d20f41e3b",
+    "8658420302a7675aed5c4ec333fb6b11e61c818cd311b5733414d714c6794cd9"
+  ],
+  "readers": "jk",
+  "channels": 118523,
+  "controls": 672,
+  "controls_sha256": "49064c6a64238cb3893e45f7cade2976e89f4eb8fb2dc9719c8453b17283f060",
+  "ids_sha256": "8551fc1c084b53227d57df93f688009a9323df764df1381f6fe34d9154e10246",
+  "observations": [
+    {
+      "windows": 119195,
+      "keys": 34200,
+      "credible": 15991
+    },
+    {
+      "windows": 119195,
+      "keys": 773283,
+      "credible": 9935
+    }
+  ]
+}
