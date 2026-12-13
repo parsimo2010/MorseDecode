@@ -36,3 +36,7 @@ python -m benchmarks.cw.review.dec12.archive_index WORK/hdsdr-drift
 ```
 
 For the other recordings, replace `legacy` with `wide`, `public`, `noise` or `external` and supply the corresponding directory of originals or registered conversions. For a new recording start with the skill and use `--drift-pass` in a single run. The separate [incremental script](drift.py) binds the prior survey hashes, verifies the original source, time boundaries and all earlier frequency tiles, and delivers only the additional WAVs. Use the blind review skill with the same separation and independent freezes as for the original packs.
+
+## Local recording coverage
+
+The incremental [search map](hdsdr-drift-survey.jsonl.gz) adds **69,096** distinct channels across all 2,363 HDSDR time tiles, including the earlier partially searched files. The [recipe](hdsdr-drift-recipe.json) binds the original four passes and the [coverage file](hdsdr-drift-coverage.json) includes the full PCM verification. The fifth pass brings HDSDR to 624,986 candidate windows. Frequencies and guards follow the original recording clock. A separate [timed reference check](https://github.com/parsimo2010/CWformer/tree/master/benchmarks/field5) found that the three of 22,032 previously witnessed character intervals still outside a 10 Hz match now have complete coverage at that tolerance. This check tests frequency and time coverage only.

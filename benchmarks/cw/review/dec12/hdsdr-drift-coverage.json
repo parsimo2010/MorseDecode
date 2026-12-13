@@ -1,0 +1,123 @@
+{
+  "total": {
+    "tiles": 2363,
+    "time_frequency_cells": 173416415232000,
+    "drift": 69096,
+    "channels": 69096
+  },
+  "files": {
+    "HDSDR_20261205_231012Z_14056kHz_RF_pcm16_001.raw": {
+      "tiles": 2,
+      "time_frequency_cells": 108478464000,
+      "drift": 55,
+      "channels": 55
+    },
+    "HDSDR_20261205_231402Z_14056kHz_RF.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 92798976000,
+      "drift": 48,
+      "channels": 48
+    },
+    "HDSDR_20261206_231422Z_14040kHz_RF.wav": {
+      "tiles": 136,
+      "time_frequency_cells": 9993388032000,
+      "drift": 3992,
+      "channels": 3992
+    },
+    "HDSDR_20261207_002720Z_7014kHz_RF.wav": {
+      "tiles": 2,
+      "time_frequency_cells": 92307456000,
+      "drift": 58,
+      "channels": 58
+    },
+    "HDSDR_20261207_002831Z_7040kHz_RF.wav": {
+      "tiles": 188,
+      "time_frequency_cells": 13755432960000,
+      "drift": 6214,
+      "channels": 6214
+    },
+    "HDSDR_20261207_215346Z_14044kHz_RF.wav": {
+      "tiles": 229,
+      "time_frequency_cells": 16827924480000,
+      "drift": 5993,
+      "channels": 5993
+    },
+    "HDSDR_20261207_235733Z_7040kHz_RF.wav": {
+      "tiles": 58,
+      "time_frequency_cells": 4217733120000,
+      "drift": 1771,
+      "channels": 1771
+    },
+    "HDSDR_20261208_003122Z_7045kHz_RF.wav": {
+      "tiles": 326,
+      "time_frequency_cells": 23995613184000,
+      "drift": 9512,
+      "channels": 9512
+    },
+    "HDSDR_20261208_032449Z_7045kHz_RF.wav": {
+      "tiles": 79,
+      "time_frequency_cells": 5768380416000,
+      "drift": 2269,
+      "channels": 2269
+    },
+    "HDSDR_20261209_015825Z_7044kHz_RF.wav": {
+      "tiles": 90,
+      "time_frequency_cells": 6573441024000,
+      "drift": 2473,
+      "channels": 2473
+    },
+    "HDSDR_20261209_024616Z_7044kHz_RF.wav": {
+      "tiles": 95,
+      "time_frequency_cells": 6937706496000,
+      "drift": 2583,
+      "channels": 2583
+    },
+    "HDSDR_20261210_010759Z_7044kHz_RF.wav": {
+      "tiles": 326,
+      "time_frequency_cells": 23995613184000,
+      "drift": 12319,
+      "channels": 12319
+    },
+    "HDSDR_20261210_040135Z_7044kHz_RF.wav": {
+      "tiles": 326,
+      "time_frequency_cells": 23995613184000,
+      "drift": 8209,
+      "channels": 8209
+    },
+    "HDSDR_20261210_065511Z_7044kHz_RF.wav": {
+      "tiles": 48,
+      "time_frequency_cells": 3535257600000,
+      "drift": 1106,
+      "channels": 1106
+    },
+    "HDSDR_20261212_155045Z_14041kHz_RF.wav": {
+      "tiles": 26,
+      "time_frequency_cells": 1904738304000,
+      "drift": 720,
+      "channels": 720
+    },
+    "HDSDR_20261212_160450Z_14047kHz_RF.wav": {
+      "tiles": 124,
+      "time_frequency_cells": 9130278912000,
+      "drift": 3415,
+      "channels": 3415
+    },
+    "HDSDR_20261212_171109Z_14049kHz_RF.wav": {
+      "tiles": 185,
+      "time_frequency_cells": 13611515904000,
+      "drift": 5181,
+      "channels": 5181
+    },
+    "HDSDR_20261212_185001Z_14051kHz_RF.wav": {
+      "tiles": 121,
+      "time_frequency_cells": 8880193536000,
+      "drift": 3178,
+      "channels": 3178
+    }
+  },
+  "unique_wavs": 69096,
+  "verified_pcm": true,
+  "survey_sha256": "bc0def6a4906f8e48fb8915c733329c8f3afffaf11d2ccbe69b1798eb0a1e1ea",
+  "source_lock": "be7257288ee9dbb2b37a0c24172adb316aa178ae6581b8fb0d884d4d6397440a",
+  "sorted_ids_sha256": "2a33a4ec0326c11ed458703bfc5f07d477660c5e90dd9a6e40758e46071568ea"
+}

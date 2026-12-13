@@ -1,0 +1,12 @@
+{
+  "previous": {
+    "primary": "0406237e2a4084a648c4c59a743fbf149008b000a83e1c720f3b063697665b6b",
+    "deep": "3b22560d830a7a614e3dc8b8aaf68b93acbd0b10f89dd353d580414af7c70543",
+    "transient": "862683e5ce8cbd66d60258d3d3c5cc767e2e013ea5a17b04c4408136267cfe12",
+    "burst": "0952d7cec2d2ac3160f81e988b03c5de7328848f3fc15ce6d4c6798c728f15c0"
+  },
+  "registry": "be7257288ee9dbb2b37a0c24172adb316aa178ae6581b8fb0d884d4d6397440a",
+  "threshold": 16,
+  "width": 184,
+  "implementation": "8d7ddf59d3eb18e66a10ddd8eed7d8d7fbdc977e94b17226e0136f8b2ceaeb4c"
+}
