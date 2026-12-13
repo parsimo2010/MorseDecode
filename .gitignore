@@ -117,3 +117,5 @@ config.local.toml
 /benchmarks/cw/audio/r12-*.wav
 /recordings/benchmark-expanded-20261212/
 /recordings/benchmark-all-20261212/
+/recordings/benchmark-f97e40a/
+/recordings/tmp????????/bundle/
