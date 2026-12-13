@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "asset": "primary-rs-evidence-01.zip",
+      "members": {
+        "controls.jsonl": "4422ece53d597376e32659aa44dfa8509489082f7476d383ef553ab8f1e2a174",
+        "primary-rs-read-lock.json": "2f07369a7e76eda707e5072dd54b7c19f97217c7a88185d0491cd4b5022db8d2",
+        "reader-r/reads.jsonl.gz": "53b5181deb38d4f9d8d89f43ebf7e7bfcd1bd697264e227317355ce8821bdf0c",
+        "reader-s/reads.jsonl.gz": "8b0ff5985334df225859e683eb4f7226bbbde31e512ac408be2d3a45a0a7eb96",
+        "tracked-proposed.json": "995199c274c17bd68999218b8d52dba63973f8a2cc75bdcb30ee1119ffa2e746",
+        "tracked-proposed.jsonl.gz": "7a061283cf6b8932588c10fc0afc904667f2d419c5f31c3a68902c90cc23b6f4",
+        "tracked.json": "369c3bc6d00b85f7727f1f7cab6eb0b56eb353b7058d868b986849c01c12af0e",
+        "tracked.jsonl.gz": "c0dda009ec8b2d7c6eb6e1d219d5de417b03a61ee8acb54b28b2d77416bc6129"
+      },
+      "sha256": "beb512f24453159368a10876d3ce3def6f3530d5e195539a10c49fbcf5752f11",
+      "size": 473026694
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
