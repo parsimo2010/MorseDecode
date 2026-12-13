@@ -90,12 +90,19 @@
       "path": "review/dec12/accepted/hdsdr-timing-catalog.jsonl.gz",
       "recordings": 2393,
       "sha256": "0e378fa67bbb8419ec9e82ba432f7753eff7e8fa9af43443867b3cbfd83a3647"
+    },
+    {
+      "clips": 1334,
+      "format": "jsonl.gz",
+      "path": "review/dec12/accepted/historical-faint-catalog.jsonl.gz",
+      "recordings": 1158,
+      "sha256": "7ef06c4b7be31d47c2e18d37d8280a48d958a7163ed468a00610778edf74dd82"
     }
   ],
   "version": 1,
   "withhold": {
-    "clips": 141,
-    "path": "review/dec12/spot13/local-only.json",
-    "sha256": "3e921bae36795bbbeeb23a12ee712dcac96c2a9b5098622f8bd39c496c6f6596"
+    "clips": 161,
+    "path": "review/dec12/spot14/local-only.json",
+    "sha256": "8990e943dca8ee2330c69815e9a2323526b904ff1810084e5986c6a4168c78af"
   }
 }

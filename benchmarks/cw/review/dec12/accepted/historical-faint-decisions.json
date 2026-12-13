@@ -1,0 +1,17 @@
+{
+  "parts": [
+    {
+      "asset": "historical-faint-decisions.zip",
+      "members": {
+        "choices.jsonl.gz": "fc0cfc22fcd49efb3be1d67cfb088b27b47af42aa5e4c8e3af5dcb928974028d",
+        "overlaps.jsonl.gz": "109f62d761ab43dee47860991f7d8ddb36883f8a1b286f26947b35f2b3fe792c",
+        "screen.json": "7f3e9ec6bd94ca1c305f61cdba77662d2b18a6241a8e9b7a3a6a702ef0989c1d",
+        "screen.jsonl.gz": "90e1b7c1a698a43ed4e119db7ad5b7edd91651cdb61bffa14a0bc946afe54492",
+        "summary.json": "ba6463ae0a66f2e22d5b32a36d7405c2cb490d39dff97e376a2a1eed283c533f"
+      },
+      "sha256": "75f8d36e9ffa8a25eab1a29891052768912e5688543e99fcd6fd3ca0322e226e",
+      "size": 1425055
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}

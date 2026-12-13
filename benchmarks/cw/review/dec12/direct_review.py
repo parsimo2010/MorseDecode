@@ -12,6 +12,10 @@ from .publish import write
 from .survey import ROOT, digest, save_wave
 
 LEDGERS = {
+    "spot14": {
+        "aa": "b7cc6e0e324df18064f60f29d6247d6895a2bceeefedc0c7f087d1929593b75a",
+        "bb": "5e4ac43a4f0e7cbf983f0558d26942d024372f3992aa3904d9a6e0b9d3885001",
+    },
     "spot13": {
         "0": "3894a1843275c8b5eba674a9219a346edf51f45787d433976a0f195577acab41",
         "9": "b8fbb59d74cbc1089aa94917829df23072ebb0d51022cf5f72765d067348e5c5",
@@ -55,6 +59,7 @@ LEDGERS = {
 }
 
 KEYS = {
+    "spot14": "e347575fa667a0f18bda79727682977fb84632065020d085768bfa46a83e6353",
     "spot13": "2fc32e044043403f4714add8930053d7de455e1b20d2c18c17c0faf6d23cd75c",
     "spot12": "27ed3aab068a1acf3f9d38b2c3d8ef00a8d7b98eac9e73195ebb4c78fb41d605",
     "spot11": "2e764829d33861669b0bdf5c52eed1aed38c6c5f53b644813fcda2d8dfc94c0c",
@@ -68,6 +73,7 @@ KEYS = {
 }
 
 REASONS = {
+    "r12-13ef904df651bc5b17aa": "Both direct copies hear separate weak rises through the first group where the longer interpretation would require one sustained mark. A brief depression at 785 to 825 ms and a possible split near 1725 ms leave both groups uncertain.",
     "r12-9afced4192e76692c680": "A 200 ms break after the first 37 ms mark measures about 5.5 units. Both rechecks favor a word break and one flags ambiguity.",
     "r12-cc0db82e1a2c18ac5af6": "The 569–654 ms hold stays in phase at 700 Hz across a brief dip once the 642–645 Hz interference is separated. Both rechecks favor a single long mark where the initial copy split it.",
     "r12-b2a282d86a04b75ad9a7": "An 82–83 ms gap among 48–50 ms units permits either four longs followed by a short, or two groups. Both rechecks flag the boundary.",
@@ -201,6 +207,15 @@ def adjudicate(stage, answers, spec, prior):
                 )
             )
     extra = {}
+    if stage == "spot14":
+        from .boundary_review import recompute
+
+        challenge = ROOT / "boundaries/audit.json"
+        result = recompute()
+        if result != json.loads(challenge.read_bytes()):
+            raise ValueError("Changed word boundary or pulse evidence")
+        clips.extend(result["clips"])
+        extra["boundaries"] = dict(excluded=len(result["clips"]), sha256=digest(challenge))
     if stage == "spot11":
         from .modulation_decisions import adjudicated
 

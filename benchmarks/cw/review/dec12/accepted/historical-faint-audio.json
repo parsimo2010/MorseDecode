@@ -1,0 +1,12 @@
+{
+  "catalog": "7ef06c4b7be31d47c2e18d37d8280a48d958a7163ed468a00610778edf74dd82",
+  "files": [
+    {
+      "asset": "historical-faint-audio-001.zip",
+      "count": 1334,
+      "sha256": "a7b614f8df61f7ddcb50cde4319fd1277af77b4ba2143cc5ffce063246ec2b0f",
+      "size": 30409649
+    }
+  ],
+  "tag": "cw-survey-20261212"
+}
