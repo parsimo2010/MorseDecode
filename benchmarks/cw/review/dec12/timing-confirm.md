@@ -1,0 +1,9 @@
+# Independent confirmation of a conservative timing filter
+
+The [additional calibration](timing-expansion.md) on 67,445 proposed marks and 55,321 verified pairs used the unchanged independent O and P algorithms. Its [development sweep](timing-development.json) selected 0.88 and 0.88. This gave 10,523 verified characters of 10,559 accepted, 34 wrong gaps of 9,322 measured and no negative window with a retained symbol.
+
+The [sixth cycle](timing-expanded-check.json) starting at 915146 recovered 10,332 of 10,380 accepted, 37 wrong gaps of 9,135, no skipped intermediate character and zero detections on 225 negatives. That 99.54% timed precision misses the study target of 99.6%. Reject those cutoffs for field use.
+
+Retain the same fitted coefficients, proposal algorithm and rejection rules. Apply both cutoffs at 0.98, the fourth development point. On development this gave 9,468 verified characters of 9,475, five wrong gaps of 8,128 and zero negative detections. This point is well inside the original tolerances with a larger number of verified symbols than the original veto's 6,073. Only use it on the field recordings if it passes the original tolerances on two fresh cycles starting with seed 941231. This is a follow-up experiment after a failed check. Do not pool the previous results into this confirmation or select by any off-air transcription.
+
+Run the independent readers on all 2,718 new anonymous waveforms, then use [timing_confirm.py](timing_confirm.py) on both entire locked ledgers. Keep the input hashes and report all the attempted, retained, missed and incorrectly spaced observations by group. The reader control program, with the same parameters as the previous study except the new seed and cycle count, produces the challenges. Challenge audio and text do not enter the off-air catalog or CWformer.
